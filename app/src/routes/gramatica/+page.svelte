@@ -27,7 +27,7 @@
   {#each g.categorias as c}
     {@const temas = g.temas.filter((t) => t.categoria === c.id)}
     {#if temas.length}
-      <section class="cat">
+      <section class="cat" data-zona={c.titulo}>
         <h2>{c.titulo}</h2>
         {#if c.descripcion}<p class="desc">{c.descripcion}</p>{/if}
         <div class="temas">

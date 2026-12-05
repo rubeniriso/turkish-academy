@@ -3,9 +3,11 @@
   import { page } from "$app/state";
   import { onMount } from "svelte";
   import { dominadas } from "#lib/dominadas.svelte.ts";
+  import Buscador from "#lib/components/Buscador.svelte";
 
   let { children } = $props();
   let tema = $state("light");
+  let principal: HTMLElement | undefined = $state();
 
   onMount(() => {
     tema = document.documentElement.dataset.theme ?? "light";
@@ -44,9 +46,10 @@
       {tema === "dark" ? "Modo claro" : "Modo oscuro"}
     </button>
   </aside>
-  <main>
+  <main bind:this={principal}>
     {@render children()}
   </main>
+  <Buscador raiz={principal} />
 </div>
 
 <style>

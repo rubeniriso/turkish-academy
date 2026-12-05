@@ -131,7 +131,7 @@
   </nav>
 
   {#if paso === "intro"}
-    <div class="intro">
+    <div class="intro" data-zona="Introducción">
       {#each dia.intro_es as p}
         <p>{#each p.split("*") as trozo, i}{#if i % 2}<em>{trozo}</em>{:else}{trozo}{/if}{/each}</p>
       {/each}
@@ -139,8 +139,8 @@
     </div>
   {:else if paso === "historia"}
     <div class="reading">
-      <div>
-        <article class="story" lang="tr">
+      <div data-zona="Historia">
+        <article class="story" lang="tr" data-zona="Historia">
           {#each dia.historia as b}
             {#if b.tipo === "parrafo"}
               <p><Texto tokens={b.tokens} onpalabra={abrirPop} /></p>
@@ -152,7 +152,7 @@
             {/if}
           {/each}
         </article>
-        <details class="trad">
+        <details class="trad" data-zona="Traducción">
           <summary>Traducción · léela cuando hayas entendido el turco</summary>
           {#each dia.historia as b}{#if b.tipo === "parrafo" && b.es}<p>{b.es}</p>{/if}{/each}
         </details>
@@ -160,7 +160,7 @@
           <button class="btn primary" onclick={terminarHistoria}>He terminado la historia → {dia.guia?.length ? "guía" : "ejercicios"}</button>
         </div>
       </div>
-      <aside class="card vocab">
+      <aside class="card vocab" data-zona="Kelimeler">
         <h3>Kelimeler · {porAprender} por aprender</h3>
         <p class="note" style="margin:0 0 8px">Marca las que ya dominas. Dejan de subrayarse y no saldrán en las listas de días siguientes.</p>
         {#each vocab as v (v.lema)}
@@ -172,13 +172,13 @@
       </aside>
     </div>
   {:else if paso === "guia"}
-    <div class="guia">
+    <div class="guia" data-zona="Guía">
       <p class="note">Antes del drill: cómo se forma cada sufijo que vas a practicar. Todo está también en <a href="/gramatica">Gramática</a>.</p>
       <nav class="indice">
         {#each guia as g}<a href="#g-{g.tema.id}">{g.tema.titulo}</a>{/each}
       </nav>
       {#each guia as g}
-        <section class="card tema" id="g-{g.tema.id}">
+        <section class="card tema" id="g-{g.tema.id}" data-zona={g.tema.titulo}>
           <h2>{g.tema.titulo}</h2>
           <Markdown md={g.cuerpo} />
         </section>
@@ -186,7 +186,7 @@
       <button class="btn primary" disabled={!leido} onclick={() => ir("ejercicios")}>Ir a los ejercicios →</button>
     </div>
   {:else}
-    <div class="ex">
+    <div class="ex" data-zona="Ejercicios">
       <Ejercicios dia={n} bloques={dia.ejercicios} bind:respuestas />
       <div class="actions">
         <button class="btn primary" onclick={exportar}>⇩ Exportar respuestas (.json)</button>

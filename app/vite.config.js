@@ -8,7 +8,7 @@ import path from "node:path";
 
 const host = process.env.TAURI_DEV_HOST;
 const REPO = path.resolve(process.cwd(), "..");
-const PERMITIDO = /^(dias|analitica|programa|gramatica)\/[\w\-./ çğıöşüÇĞİÖŞÜ]+$/;
+const PERMITIDO = /^(dias|analitica|programa|gramatica|dia-\d+|output)\/[\w\-./ çğıöşüÇĞİÖŞÜ]+$/;
 
 /** Solo en `vite dev` fuera de Tauri: sirve el contenido del repo en /repo/ para probar en el navegador. */
 /** @returns {import("vite").Plugin} */

@@ -31,6 +31,8 @@
   const frases = $derived(prog?.estado?.frases_escritas ?? 0);
   const meta = $derived(prog?.estado?.frases_meta ?? 1000);
   const ultimo = $derived(dias[0]);
+  const notas = $derived(dias.map((d) => d.nota).filter((x): x is number => x != null));
+  const media = $derived(notas.length ? notas.reduce((a, b) => a + b, 0) / notas.length : null);
   const temaDe = $derived(new Map((gram?.temas ?? []).filter((t) => t.foco).reverse().map((t) => [t.foco!, t.id])));
 </script>
 
@@ -44,7 +46,7 @@
 
 <div class="grid4">
   <div class="card tile"><div class="num">{dias.length}</div><div class="lbl">{dias.length === 1 ? "Día escrito" : "Días escritos"}</div></div>
-  <div class="card tile"><div class="num">—</div><div class="lbl">Nota media · llega con las correcciones</div></div>
+  <div class="card tile"><div class="num">{media == null ? "—" : media.toLocaleString("es-ES", { maximumFractionDigits: 1 })}</div><div class="lbl">{media == null ? "Nota media · aún no hay correcciones" : `Nota media · ${notas.length} ${notas.length === 1 ? "día corregido" : "días corregidos"}`}</div></div>
   <div class="card tile">
     <div class="num">{frases} / {meta}</div><div class="lbl">Frases de historia</div>
     <div class="bar" role="progressbar" aria-valuenow={frases} aria-valuemax={meta}><i style="width:{Math.min(100, (frases / meta) * 100)}%"></i></div>

@@ -120,4 +120,12 @@ Este es el archivo que pegas en el chat. Basta con decir «corrige esto».
 - `nota` de 0 a 10, con un decimal.
 - `tipo_error` usa los tipos de `AGENTS.md`: vocal de atrás, vocal de delante, consonante sorda, buffer y, persona del verbo. Se pueden añadir tipos nuevos cuando entren otros focos.
 - `progreso` aplica la regla de `AGENTS.md`: sube un nivel con 4 fallos o menos y cierre «estoy a gusto»; baja si ese punto es el error más frecuente.
-- La app importa este archivo, pinta la hoja corregida y guarda todo en SQLite.
+- `items` lleva una entrada por cada id de `dias/NN/dia.json`, menos el bloque de cierre (`nota`, `cierre`). En los aciertos basta `{ "ok": true }`; la app enseña la respuesta de Rubén o, si no la tiene, la correcta.
+
+### Dónde la busca la app
+
+1. Una corrección importada en la app (paso «Corrección»: elegir archivo o pegar el JSON). Se guarda en SQLite y manda sobre las del repositorio. «Quitar la importada» vuelve a la del repositorio.
+2. `dia-NN/correccion-dia-NN.json`: **la ruta oficial**, donde la escriben Claude y Cursor.
+3. `dias/NN/correccion.json` y `output/dia-NN/correccion-dia-NN.json`, por compatibilidad.
+
+La app solo acepta el archivo si `formato` empieza por `turkish-academy/correccion@`, `dia` coincide con el día, `nota` está entre 0 y 10 y `items` es un objeto. Con la corrección, la app enseña por fin las soluciones (`respuesta` y `explicacion` de `dia.json`), que antes oculta.

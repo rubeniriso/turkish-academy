@@ -54,6 +54,36 @@ export interface DiaResumen {
   tematica?: string | null;
   frases?: number | null;
   portada?: string | null;
+  nota?: number | null;
+}
+
+/** correccion-dia-NN.json (docs/formato-json.md §3). */
+export interface ItemCorregido {
+  ok: boolean;
+  dada?: string | null;
+  correcta?: string | null;
+  tipo_error?: string | null;
+  comentario?: string | null;
+}
+
+export interface Correccion {
+  formato: string;
+  dia: number;
+  corregido_por?: string;
+  nota: number;
+  aciertos?: number;
+  total?: number;
+  items: Record<string, ItemCorregido>;
+  error_mas_frecuente?: string | null;
+  progreso?: Record<string, { antes: string; despues: string }>;
+  siguiente_foco?: string | null;
+  comentario_general?: string | null;
+}
+
+export interface DiaCorregido {
+  correccion: Correccion;
+  soluciones: Record<string, { respuesta: unknown; explicacion?: string | null }>;
+  origen: "importada" | "repositorio";
 }
 
 export interface Progreso {

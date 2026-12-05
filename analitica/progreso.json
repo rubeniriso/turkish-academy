@@ -1,9 +1,15 @@
 {
-  "escala": ["desconocido", "difícil", "medio", "fácil", "dominado"],
+  "escala": [
+    "desconocido",
+    "difícil",
+    "medio",
+    "fácil",
+    "dominado"
+  ],
   "puntos": {
     "-iyor": "medio",
     "aoristo": "medio",
-    "armonía vocálica": "medio",
+    "armonía vocálica": "difícil",
     "-di": "medio",
     "-ecek": "medio",
     "-miş": "desconocido",

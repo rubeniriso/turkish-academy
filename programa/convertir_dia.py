@@ -135,12 +135,16 @@ def tokenizar(texto: str, lexico: dict, vocab: set[str], faltan: set[str]) -> li
     return tokens
 
 
-def ejercicios(soluciones: dict) -> list[dict]:
+def ejercicios(soluciones: dict, instrucciones: dict | None = None) -> list[dict]:
+    instrucciones = instrucciones or {}
     bloques: dict[str, dict] = {}
     for id_, v in soluciones.items():
         b = v["bloque"]
         if b not in bloques:
             titulo, instr = BLOQUES[b]
+            propio = instrucciones.get(b) or {}
+            titulo = propio.get("titulo", titulo)
+            instr = propio.get("instruccion", instr)
             bloques[b] = {"bloque": b, "titulo": titulo, "instruccion": instr, "items": []}
         item = {"id": id_, "enunciado": v["enunciado"], "tipo": v["tipo"], "respuesta": v["respuesta"]}
         if v.get("explicacion"):
@@ -219,7 +223,7 @@ def main(argv=None) -> int:
         "guia": guia or None,
         "historia": historia,
         "vocabulario": [{"lema": l, "es": es} for l, es in sorted(h.gloss, key=lambda g: tr_key(g[0]))],
-        "ejercicios": ejercicios(soluciones),
+        "ejercicios": ejercicios(soluciones, meta.get("instrucciones")),
     }
     dia = {k: v for k, v in dia.items() if v is not None}
 

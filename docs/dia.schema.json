@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "turkish-academy/dia@1",
+  "$id": "https://github.com/rubeniriso/turkish-academy/blob/main/docs/dia.schema.json",
   "title": "Día de Turkish Academy",
   "type": "object",
   "required": ["formato", "dia", "titulo", "foco", "intro_es", "historia", "vocabulario", "ejercicios"],

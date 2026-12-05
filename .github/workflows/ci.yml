@@ -32,13 +32,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: app/package-lock.json
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: app/src-tauri
-      - run: npm ci
+      - run: npm install
       - run: npm run check
       - run: npm run build
       - run: cargo test

@@ -35,7 +35,7 @@ npm run tauri dev
 
 La app busca el repositorio subiendo desde la carpeta actual (tiene que haber `AGENTS.md` y `dias/`). También se puede fijar con `TURKISH_ACADEMY_REPO=/ruta/al/repo` o en **Ajustes**.
 
-Tu progreso (palabras dominadas, respuestas, eventos) va en SQLite, en `~/.local/share/com.rubeniriso.turkishacademy/academy.db`. Las dominadas se copian además a `analitica/dominadas.json` para que Claude y Cursor las tengan en cuenta.
+Tu progreso (palabras dominadas, respuestas, eventos) va en SQLite, en `~/.local/share/com.rubeniriso.turkishacademy/academy.db`. Las dominadas se copian además a `analitica/dominadas.json` (local, ignorado por git) y viajan en el JSON exportado, campo `dominadas`, para que Claude y Cursor las tengan en cuenta.
 
 ## Empaquetar
 

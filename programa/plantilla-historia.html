@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Día {{DIA}} · Historia · {{TITULO}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Nunito:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="academy.css" />
+</head>
+<body>
+  <header class="sheet-head">
+    <p class="kicker">Turkish Academy · Día {{DIA}} · {{TIPO}} · {{TEMATICA}}</p>
+    <h1>{{TITULO}}</h1>
+    <p class="clock">0:00 a 0:15 introducción. 0:15 a 0:40 lectura. La traducción va al final: se mira después.</p>
+  </header>
+
+  <section class="intro">
+    <h2>Antes de leer · {{FOCO}}</h2>
+    <p>{{COMO_LO_PIENSA_UN_TURCO}}</p>
+    <p>{{PUENTE_CORTO_CON_EL_ESPANOL}}</p>
+    <p>Ejemplos que salen en el texto: {{EJEMPLOS_DEL_TEXTO}}</p>
+  </section>
+
+  <section class="story page-break" lang="tr">
+    <h2>{{TITULO_TR}}</h2>
+    <p>{{PARRAFO_1}}</p>
+    <figure>
+      <img src="{{IMAGEN_1}}" alt="{{ALT_1}}" />
+      <figcaption>{{PIE_1_EN_TURCO}}</figcaption>
+    </figure>
+    <p>{{PARRAFO_2}}</p>
+    <figure>
+      <img src="{{IMAGEN_2}}" alt="{{ALT_2}}" />
+      <figcaption>{{PIE_2_EN_TURCO}}</figcaption>
+    </figure>
+    <p>{{PARRAFO_3}}</p>
+    <figure>
+      <img src="{{IMAGEN_3}}" alt="{{ALT_3}}" />
+      <figcaption>{{PIE_3_EN_TURCO}}</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Kelimeler</h2>
+    <div class="gloss">
+      <div><strong>{{PALABRA}}</strong><span>{{GLOSA}}</span></div>
+    </div>
+  </section>
+
+  <section class="translation page-break">
+    <h2>Traducción</h2>
+    <p class="note">Léela cuando hayas entendido el turco, no antes.</p>
+    <p>{{TRADUCCION_PARRAFO_1}}</p>
+    <p>{{TRADUCCION_PARRAFO_2}}</p>
+    <p>{{TRADUCCION_PARRAFO_3}}</p>
+  </section>
+</body>
+</html>

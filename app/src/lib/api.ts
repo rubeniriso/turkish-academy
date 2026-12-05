@@ -2,7 +2,7 @@
 // En `npm run dev` abierto en un navegador normal, lee el repo por /repo/ (vite.config.js)
 // y guarda lo del alumno en localStorage, para poder probar la interfaz sin compilar Rust.
 
-import type { Dia, DiaResumen, Progreso } from "./types";
+import type { Dia, DiaResumen, Gramatica, Progreso, Tema } from "./types";
 
 const enTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -28,6 +28,30 @@ async function getJSON<T>(rel: string): Promise<T> {
   const r = await fetch(`/repo/${rel}`);
   if (!r.ok) throw new Error(`${rel}: ${r.status}`);
   return r.json();
+}
+
+/** Frontmatter `clave: valor` entre `---`, como en src-tauri/src/repo.rs. */
+function partirTema(id: string, md: string): { tema: Tema; cuerpo: string } {
+  const m: Record<string, string> = {};
+  let cuerpo = md;
+  const r = md.match(/^---\n([\s\S]*?)\n---\n/);
+  if (r) {
+    for (const l of r[1].split("\n")) {
+      const i = l.indexOf(":");
+      if (i > 0) m[l.slice(0, i).trim()] = l.slice(i + 1).trim();
+    }
+    cuerpo = md.slice(r[0].length).trimStart();
+  }
+  return {
+    tema: { id, titulo: m.titulo ?? id, categoria: m.categoria ?? "", orden: Number(m.orden ?? 99), nivel: m.nivel, estado: m.estado, foco: m.foco },
+    cuerpo,
+  };
+}
+
+async function getText(rel: string): Promise<string> {
+  const r = await fetch(`/repo/${rel}`);
+  if (!r.ok) throw new Error(`${rel}: ${r.status}`);
+  return r.text();
 }
 
 function sinSoluciones(d: Dia): Dia {
@@ -71,6 +95,19 @@ export const api = {
       getJSON("programa/estado.json"),
     ]);
     return { progreso, fallos, estado } as Progreso;
+  },
+
+  async gramatica(): Promise<Gramatica> {
+    if (enTauri) return invoke("list_gramatica");
+    const [categorias, ids] = await Promise.all([getJSON<Gramatica["categorias"]>("gramatica/categorias.json"), getJSON<string[]>("gramatica/")]);
+    const temas = (await Promise.all(ids.map(async (id) => partirTema(id, await getText(`gramatica/${id}.md`)).tema)))
+      .sort((a, b) => a.categoria.localeCompare(b.categoria) || a.orden - b.orden || a.id.localeCompare(b.id));
+    return { categorias, temas };
+  },
+
+  async tema(id: string): Promise<{ tema: Tema; cuerpo: string }> {
+    if (enTauri) return invoke("get_gramatica", { id });
+    return partirTema(id, await getText(`gramatica/${id}.md`));
   },
 
   async dominadas(): Promise<string[]> {

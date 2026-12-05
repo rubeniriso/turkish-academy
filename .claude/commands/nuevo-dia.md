@@ -9,5 +9,6 @@ Escribe el día siguiente siguiendo AGENTS.md.
 3. Decide el foco con la regla de AGENTS.md. Elige tipo y temática siguiendo la rotación.
 4. Escribe la historia para ese foco. Frases largas y habladas. Vuelve a usar las palabras con más hovers del resumen.
 5. El listado de vocabulario va en orden alfabético turco y no incluye ninguna palabra dominada.
-6. Genera `dias/NN/dia.json` con el formato de docs/formato-json.md. Mientras la app no exista, genera también la historia HTML y el PDF como hasta ahora.
-7. Suma las frases a `frases_escritas` en `programa/estado.json`.
+6. Escribe `dia-NN/meta.json` con `fecha` y `guia`: los temas de `gramatica/` que practica el drill. Amplía a `completo` los que estén en `resumen`. Revisa que cada transformación sea una frase con sentido (AGENTS.md, «Reglas de los ejercicios»).
+7. Genera `dias/NN/dia.json` con el formato de docs/formato-json.md. Mientras la app no exista, genera también la historia HTML y el PDF como hasta ahora.
+8. Suma las frases a `frases_escritas` en `programa/estado.json`.

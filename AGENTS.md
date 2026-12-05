@@ -71,6 +71,21 @@ Temáticas, en orden: casa y mañana, comer y quedar, fin de semana, ciudad y tr
 
 Los libros ya hechos en la raíz se quedan. No entran en las 1000 frases.
 
+## Reglas de los ejercicios
+
+- **Transformación: frases con sentido.** La frase de partida y la transformada tienen que ser frases que un turco diría y que encajen en la historia. La palabra nueva se elige para que la escena siga siendo lógica: *Çantam kapıda duruyor* → *Çantam masada duruyor*, no *Çantam pencerede duruyor*; *Montumu giyiyorum, çünkü montum kalın* → *Gömleğimi…*, no *Yüzüm dağınık*. Si la palabra sale dos veces, cambian las dos. Antes de dar por buena una transformación, leerla en voz alta y preguntarse si tiene sentido.
+- Se mantiene el caso o el sufijo que se practica; solo cambia la palabra indicada. Mejor si la palabra nueva obliga a aplicar otra regla del foco (vocal distinta, consonante sorda, k → ğ, y de unión).
+- La explicación de cada respuesta dice la regla entera: vocal y, si toca, consonante (*yatak acaba en a… y tras k sorda la d pasa a t: yatakta*).
+
+## Guía de gramática antes de los ejercicios
+
+Cada día lleva una guía que se lee entre la historia y los ejercicios. Va en `dia-NN/meta.json`, campo `guia`, como lista de temas de [gramatica/](gramatica/) (el nombre del archivo sin `.md`). `programa/convertir_dia.py` la copia a `dias/NN/dia.json` y falla si un tema no existe.
+
+- Incluye cada sufijo que aparece en el drill. Si el foco es armonía y sufijos, la guía lleva armonía vocálica, consonantes y cada caso que se practica (locativo, ablativo, dativo, acusativo…).
+- La gramática vive en `gramatica/`, un archivo por tema, con `titulo`, `categoria`, `orden`, `foco` (el nombre del punto en `progreso.json`), `nivel` y `estado` (`completo` o `resumen`). Las categorías están en `gramatica/categorias.json`. La app las enseña en la sección Gramática.
+- Cuando un tema en `resumen` pasa a ser foco, se amplía a `completo` antes de escribir el día: cómo se forma (tabla), usos, ejemplos sacados de las historias y excepciones.
+- Explicación en español, ejemplos en turco en cursiva.
+
 ## Corrección por JSON (app de escritorio)
 
 Cuando Rubén pega un `respuestas-dia-NN.json` en el chat, se corrige con `dia-NN/soluciones.json` (o `dias/NN/dia.json` cuando exista) y se devuelve un `correccion-dia-NN.json` con nota de 0 a 10. El formato exacto de los tres archivos está en [docs/formato-json.md](docs/formato-json.md). Las mismas reglas de niveles y fallos de arriba se aplican igual.

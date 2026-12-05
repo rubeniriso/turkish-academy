@@ -143,6 +143,76 @@ pub fn escribir_dominadas(repo: &Path, lemas: &[String]) -> Result<(), String> {
     fs::write(&p, s).map_err(|e| format!("{}: {e}", p.display()))
 }
 
+#[derive(Serialize, Clone)]
+pub struct Tema {
+    pub id: String,
+    pub titulo: String,
+    pub categoria: String,
+    pub orden: i64,
+    pub nivel: Option<String>,
+    pub estado: Option<String>,
+    pub foco: Option<String>,
+}
+
+/// Separa el frontmatter (`clave: valor` entre `---`) del cuerpo en Markdown.
+fn partir_frontmatter(s: &str) -> (Map<String, Value>, &str) {
+    let mut m = Map::new();
+    let Some(resto) = s.strip_prefix("---\n") else { return (m, s) };
+    let Some(fin) = resto.find("\n---\n") else { return (m, s) };
+    for linea in resto[..fin].lines() {
+        if let Some((k, v)) = linea.split_once(':') {
+            m.insert(k.trim().into(), Value::String(v.trim().into()));
+        }
+    }
+    (m, resto[fin + 5..].trim_start())
+}
+
+fn id_valido(id: &str) -> bool {
+    !id.is_empty() && id.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+}
+
+fn leer_tema(p: &Path, id: &str) -> Result<(Tema, String), String> {
+    let s = fs::read_to_string(p).map_err(|e| format!("{}: {e}", p.display()))?;
+    let (m, cuerpo) = partir_frontmatter(&s);
+    let g = |k: &str| m.get(k).and_then(Value::as_str).map(str::to_string);
+    Ok((
+        Tema {
+            id: id.into(),
+            titulo: g("titulo").unwrap_or_else(|| id.into()),
+            categoria: g("categoria").unwrap_or_default(),
+            orden: g("orden").and_then(|o| o.parse().ok()).unwrap_or(99),
+            nivel: g("nivel"),
+            estado: g("estado"),
+            foco: g("foco"),
+        },
+        cuerpo.to_string(),
+    ))
+}
+
+/// Categorías (gramatica/categorias.json) y todos los temas, ordenados.
+pub fn listar_gramatica(repo: &Path) -> Result<Value, String> {
+    let dir = repo.join("gramatica");
+    let categorias = leer_json(&dir.join("categorias.json"))?;
+    let mut temas = Vec::new();
+    for e in fs::read_dir(&dir).map_err(|e| format!("{}: {e}", dir.display()))? {
+        let p = e.map_err(|e| e.to_string())?.path();
+        let Some(id) = p.file_name().and_then(|n| n.to_str()).and_then(|n| n.strip_suffix(".md")) else { continue };
+        if id_valido(id) {
+            temas.push(leer_tema(&p, id)?.0);
+        }
+    }
+    temas.sort_by(|a, b| (a.categoria.as_str(), a.orden, a.id.as_str()).cmp(&(b.categoria.as_str(), b.orden, b.id.as_str())));
+    Ok(serde_json::json!({ "categorias": categorias, "temas": temas }))
+}
+
+pub fn leer_gramatica(repo: &Path, id: &str) -> Result<Value, String> {
+    if !id_valido(id) {
+        return Err(format!("tema no válido: {id}"));
+    }
+    let (t, cuerpo) = leer_tema(&repo.join("gramatica").join(format!("{id}.md")), id)?;
+    Ok(serde_json::json!({ "tema": t, "cuerpo": cuerpo }))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -175,6 +245,27 @@ mod tests {
     fn imagen_no_sale_de_la_carpeta() {
         assert!(leer_imagen(&repo(), 1, "../../AGENTS.md").is_err());
         assert!(leer_imagen(&repo(), 1, "images/kalkiyor.jpg").unwrap().starts_with("data:image/jpeg;base64,"));
+    }
+
+    #[test]
+    fn gramatica_por_categorias() {
+        let g = listar_gramatica(&repo()).unwrap();
+        let cats: Vec<&str> = g["categorias"].as_array().unwrap().iter().map(|c| c["id"].as_str().unwrap()).collect();
+        let temas = g["temas"].as_array().unwrap();
+        assert!(temas.len() > 10);
+        assert!(temas.iter().all(|t| cats.contains(&t["categoria"].as_str().unwrap())), "tema con categoría desconocida");
+        let t = leer_gramatica(&repo(), "caso-locativo").unwrap();
+        assert_eq!(t["tema"]["categoria"], "casos");
+        assert!(t["cuerpo"].as_str().unwrap().starts_with("Significa"));
+        assert!(leer_gramatica(&repo(), "../AGENTS").is_err());
+    }
+
+    #[test]
+    fn la_guia_del_dia_1_existe() {
+        let d = leer_dia(&repo(), 1).unwrap();
+        for id in d["guia"].as_array().unwrap() {
+            leer_gramatica(&repo(), id.as_str().unwrap()).unwrap();
+        }
     }
 
     #[test]

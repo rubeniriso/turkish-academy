@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { api } from "$lib/api";
-  import { dominadas } from "$lib/dominadas.svelte";
-  import { trCompare, trLower } from "$lib/tr";
+  import { api } from "#lib/api.ts";
+  import { dominadas } from "#lib/dominadas.svelte.ts";
+  import { trCompare, trLower } from "#lib/tr.ts";
 
   type Fila = { lema: string; es: string; dias: number[] };
   let filas = $state<Fila[]>([]);

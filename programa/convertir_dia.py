@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Convierte un día del formato antiguo al formato de la app.
 
-Lee dia-NN/historia.html, dia-NN/soluciones.json y programa/lexico/dia-NN.json
-y escribe dias/NN/dia.json (más las imágenes). Falla si alguna palabra de la
+Lee dia-NN/historia.html, dia-NN/soluciones.json, dia-NN/meta.json (fecha y
+guía de gramática) y programa/lexico/dia-NN.json, y escribe dias/NN/dia.json
+(más las imágenes). Falla si alguna palabra de la
 historia no está en el léxico, para que ningún hover quede vacío.
 
 Uso: programa/convertir_dia.py 1 [--tipo "..."] [--tematica "..."] [--fecha AAAA-MM-DD]
@@ -168,6 +169,13 @@ def main(argv=None) -> int:
     estado = json.loads((ROOT / "programa" / "estado.json").read_text(encoding="utf-8"))
     lexico = json.loads((ROOT / "programa" / "lexico" / f"dia-{nn}.json").read_text(encoding="utf-8"))
     soluciones = json.loads((src / "soluciones.json").read_text(encoding="utf-8"))
+    meta_p = src / "meta.json"
+    meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.is_file() else {}
+    guia = meta.get("guia", [])
+    faltan_guia = [g for g in guia if not (ROOT / "gramatica" / f"{g}.md").is_file()]
+    if faltan_guia:
+        print("La guía cita temas que no están en gramatica/:", " ".join(faltan_guia), file=sys.stderr)
+        return 1
 
     h = Historia()
     h.feed((src / "historia.html").read_text(encoding="utf-8"))
@@ -200,14 +208,15 @@ def main(argv=None) -> int:
     dia = {
         "formato": "turkish-academy/dia@1",
         "dia": args.dia,
-        "fecha": args.fecha,
+        "fecha": args.fecha or meta.get("fecha"),
         "titulo": h.titulo,
         "foco": estado.get("foco_drill"),
-        "tipo": args.tipo or estado.get(f"tipo_dia_{args.dia}"),
-        "tematica": args.tematica or estado.get(f"tematica_dia_{args.dia}"),
+        "tipo": args.tipo or meta.get("tipo") or estado.get(f"tipo_dia_{args.dia}"),
+        "tematica": args.tematica or meta.get("tematica") or estado.get(f"tematica_dia_{args.dia}"),
         "nivel_cefr": "B1",
         "frases": frases,
         "intro_es": h.intro,
+        "guia": guia or None,
         "historia": historia,
         "vocabulario": [{"lema": l, "es": es} for l, es in sorted(h.gloss, key=lambda g: tr_key(g[0]))],
         "ejercicios": ejercicios(soluciones),

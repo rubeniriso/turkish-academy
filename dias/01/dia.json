@@ -16,6 +16,16 @@
   "Hoy el foco es solo eso. Los tiempos ya los conoces. No hace falta dominarlos. Hace falta que la vocal salga sola. Lee hasta el verbo: en turco el verbo cierra la frase.",
   "En este texto: *evden* (e → -den) y *yataktan* (k sorda, -tan); *banyoya* (o → -a, con y) y *banyoda*; *dişlerimi*, *yüzümü*, *gömleğimi* (la e de gömlek pide -im, y la k se ablanda) y *saçımı*; *mutfağa*, *mutfakta* y *mutfağı*; *tabağa*, *tabağı* y *bardağı*; *ışığı*; *dokuzda* (z sonora, -da) frente a *buçukta*, *yastıkta* y *durakta*; *otobüse* y *otobüste*; *ofiste*; *Sena'ya*; *kapıyı*; *çantamda*; *merdivenlerden*. La pregunta va suelta y armoniza: *hazır mı*. En el verbo, la vocal alta delante de -yor sigue a la última vocal: *kalkıyorum* (a → ı), *gidiyorum* (i → i; la t de git pasa a d), *içiyorum*, *giyiyorum*, *yıkıyorum* (a → ı), *koyuyorum* (o → u), *yürüyorum* (ü → ü)."
  ],
+ "guia": [
+  "armonia-vocalica",
+  "consonantes",
+  "caso-locativo",
+  "caso-ablativo",
+  "caso-dativo",
+  "caso-acusativo",
+  "posesivos",
+  "presente-iyor"
+ ],
  "historia": [
   {
    "tipo": "parrafo",
@@ -3118,67 +3128,67 @@
    "items": [
     {
      "id": "tr_01",
-     "enunciado": "«Çantam kapıda duruyor.» Cambia kapı por pencere.",
+     "enunciado": "«Çantam kapıda duruyor.» Cambia kapı por masa.",
      "tipo": "locativo",
-     "respuesta": "Çantam pencerede duruyor.",
-     "explicacion": "La vocal no cuadra: pencere acaba en e, así que el locativo lleva e.",
-     "raiz": "pencere"
+     "respuesta": "Çantam masada duruyor.",
+     "explicacion": "La vocal no cuadra: masa acaba en a, así que el locativo lleva a: masada.",
+     "raiz": "masa"
     },
     {
      "id": "tr_02",
-     "enunciado": "«Aynada yüzüm yorgun ama iyiyim.» Cambia ayna por pencere.",
+     "enunciado": "«Elbiselerim sandalyede duruyor.» Cambia sandalye por yatak.",
      "tipo": "locativo",
-     "respuesta": "Pencerede yüzüm yorgun ama iyiyim.",
-     "explicacion": "La vocal no cuadra: pencere acaba en e, así que el locativo lleva e.",
-     "raiz": "pencere"
+     "respuesta": "Elbiselerim yatakta duruyor.",
+     "explicacion": "La vocal no cuadra: yatak acaba en a, así que el locativo lleva a; y tras k sorda la d pasa a t: yatakta.",
+     "raiz": "yatak"
     },
     {
      "id": "tr_03",
-     "enunciado": "«Saat dokuzda evden çıkıyorum.» Cambia dokuz por bir.",
+     "enunciado": "«Saat dokuzda evden çıkıyorum.» Cambia dokuz por sekiz.",
      "tipo": "locativo",
-     "respuesta": "Saat birde evden çıkıyorum.",
-     "explicacion": "La vocal no cuadra: bir acaba en i, así que el locativo lleva e.",
-     "raiz": "bir"
+     "respuesta": "Saat sekizde evden çıkıyorum.",
+     "explicacion": "La vocal no cuadra: sekiz acaba en i, así que el locativo lleva e: sekizde.",
+     "raiz": "sekiz"
     },
     {
      "id": "tr_04",
-     "enunciado": "«Sonra banyoya gidiyorum.» Cambia banyo por pencere.",
+     "enunciado": "«Sonra banyoya gidiyorum.» Cambia banyo por mutfak.",
      "tipo": "dativo",
-     "respuesta": "Sonra pencereye gidiyorum.",
-     "explicacion": "La vocal no cuadra: pencere acaba en e, así que el dativo lleva e.",
-     "raiz": "pencere"
+     "respuesta": "Sonra mutfağa gidiyorum.",
+     "explicacion": "La vocal no cuadra: mutfak acaba en a, así que el dativo lleva a; ante vocal la k se ablanda en ğ: mutfağa.",
+     "raiz": "mutfak"
     },
     {
      "id": "tr_05",
-     "enunciado": "«Kapıya yürüyorum ve çantamı alıyorum.» Cambia kapı por pencere.",
+     "enunciado": "«Kapıya yürüyorum ve çantamı alıyorum.» Cambia kapı por masa.",
      "tipo": "dativo",
-     "respuesta": "Pencereye yürüyorum ve çantamı alıyorum.",
-     "explicacion": "La vocal no cuadra: pencere acaba en e, así que el dativo lleva e.",
-     "raiz": "pencere"
+     "respuesta": "Masaya yürüyorum ve çantamı alıyorum.",
+     "explicacion": "La vocal no cuadra: masa acaba en vocal a: el dativo lleva a y entra la y de unión: masaya.",
+     "raiz": "masa"
     },
     {
      "id": "tr_06",
      "enunciado": "«Kapıyı kapatıyorum, sonra merdivenlerden iniyorum.» Cambia kapı por pencere.",
      "tipo": "acusativo",
      "respuesta": "Pencereyi kapatıyorum, sonra merdivenlerden iniyorum.",
-     "explicacion": "La vocal no cuadra: pencere acaba en e, así que el acusativo lleva i.",
+     "explicacion": "La vocal no cuadra: pencere acaba en vocal e: el acusativo lleva i y entra la y de unión: pencereyi.",
      "raiz": "pencere"
     },
     {
      "id": "tr_07",
-     "enunciado": "«Saçım dağınık, çünkü yastıkta uyudum.» Cambia saç por yüz.",
+     "enunciado": "«Montumu giyiyorum, çünkü montum kalın.» Cambia mont por gömlek.",
      "tipo": "posesivo",
-     "respuesta": "Yüzüm dağınık, çünkü yastıkta uyudum.",
-     "explicacion": "La vocal no cuadra: yüz acaba en ü, así que el posesivo lleva ü.",
-     "raiz": "yüz"
+     "respuesta": "Gömleğimi giyiyorum, çünkü gömleğim kalın.",
+     "explicacion": "La vocal no cuadra: gömlek acaba en e, así que el posesivo lleva i; ante vocal la k se ablanda en ğ: gömleğim, gömleğimi.",
+     "raiz": "gömlek"
     },
     {
      "id": "tr_08",
-     "enunciado": "«Saat dokuzda evden çıkıyorum.» Cambia ev por oda.",
+     "enunciado": "«Saat dokuzda evden çıkıyorum.» Cambia ev por ofis.",
      "tipo": "ablativo",
-     "respuesta": "Saat dokuzda odadan çıkıyorum.",
-     "explicacion": "La vocal no cuadra: oda acaba en a, así que el ablativo lleva a.",
-     "raiz": "oda"
+     "respuesta": "Saat dokuzda ofisten çıkıyorum.",
+     "explicacion": "La vocal no cuadra: ofis acaba en i, así que el ablativo lleva e; tras s sorda la d pasa a t: ofisten.",
+     "raiz": "ofis"
     }
    ]
   },

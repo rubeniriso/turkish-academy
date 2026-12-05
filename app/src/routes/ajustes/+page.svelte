@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { api } from "$lib/api";
+  import { api } from "#lib/api.ts";
 
   let repo = $state<string | null>(null);
   let ruta = $state("");

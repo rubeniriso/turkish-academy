@@ -1,17 +1,19 @@
 <script lang="ts">
   import { page } from "$app/state";
   import { onDestroy } from "svelte";
-  import { api } from "$lib/api";
-  import { dominadas } from "$lib/dominadas.svelte";
-  import { trCompare } from "$lib/tr";
-  import type { Dia, Token } from "$lib/types";
-  import Texto from "$lib/components/Texto.svelte";
-  import Ejercicios from "$lib/components/Ejercicios.svelte";
+  import { api } from "#lib/api.ts";
+  import { dominadas } from "#lib/dominadas.svelte.ts";
+  import { trCompare } from "#lib/tr.ts";
+  import type { Dia, Tema, Token } from "#lib/types.ts";
+  import Texto from "#lib/components/Texto.svelte";
+  import Ejercicios from "#lib/components/Ejercicios.svelte";
+  import Markdown from "#lib/components/Markdown.svelte";
 
-  type Paso = "intro" | "historia" | "ejercicios";
+  type Paso = "intro" | "historia" | "guia" | "ejercicios";
   const n = $derived(Number(page.params.n));
   let dia = $state<Dia | null>(null);
   let imagenes = $state<Record<string, string>>({});
+  let guia = $state<{ tema: Tema; cuerpo: string }[]>([]);
   let respuestas = $state<Record<string, string>>({});
   let paso = $state<Paso>("intro");
   let leido = $state(false);
@@ -32,6 +34,7 @@
   $effect(() => {
     const num = n;
     dia = null;
+    guia = [];
     error = "";
     tiempos = JSON.parse(localStorage.getItem(`ta-tiempos-${num}`) ?? "{}");
     leido = localStorage.getItem(`ta-leido-${num}`) === "1";
@@ -40,6 +43,7 @@
         dia = d;
         respuestas = r;
         if (Object.keys(r).length) leido = true;
+        Promise.all((d.guia ?? []).map((id) => api.tema(id))).then((g) => (guia = g));
         for (const b of d.historia)
           if (b.tipo === "imagen") api.imagen(num, b.src).then((u) => (imagenes[b.src] = u));
       })
@@ -61,7 +65,7 @@
   function terminarHistoria() {
     leido = true;
     localStorage.setItem(`ta-leido-${n}`, "1");
-    ir("ejercicios");
+    ir(dia?.guia?.length ? "guia" : "ejercicios");
   }
 
   function abrirPop(t: Token, el: HTMLElement) {
@@ -119,8 +123,11 @@
   <nav class="steps">
     <button class:on={paso === "intro"} onclick={() => ir("intro")}>1 · Antes de leer</button>
     <button class:on={paso === "historia"} onclick={() => ir("historia")}>2 · Historia</button>
-    <button class:on={paso === "ejercicios"} disabled={!leido} title={leido ? "" : "Termina la historia primero"} onclick={() => ir("ejercicios")}>3 · Ejercicios</button>
-    <button disabled title="Llega con el issue #10">4 · Corrección</button>
+    {#if dia.guia?.length}
+      <button class:on={paso === "guia"} onclick={() => ir("guia")}>3 · Guía</button>
+    {/if}
+    <button class:on={paso === "ejercicios"} disabled={!leido} title={leido ? "" : "Termina la historia primero"} onclick={() => ir("ejercicios")}>{dia.guia?.length ? 4 : 3} · Ejercicios</button>
+    <button disabled title="Llega con el issue #10">{dia.guia?.length ? 5 : 4} · Corrección</button>
   </nav>
 
   {#if paso === "intro"}
@@ -150,7 +157,7 @@
           {#each dia.historia as b}{#if b.tipo === "parrafo" && b.es}<p>{b.es}</p>{/if}{/each}
         </details>
         <div class="finish">
-          <button class="btn primary" onclick={terminarHistoria}>He terminado la historia → ejercicios</button>
+          <button class="btn primary" onclick={terminarHistoria}>He terminado la historia → {dia.guia?.length ? "guía" : "ejercicios"}</button>
         </div>
       </div>
       <aside class="card vocab">
@@ -163,6 +170,20 @@
           </div>
         {/each}
       </aside>
+    </div>
+  {:else if paso === "guia"}
+    <div class="guia">
+      <p class="note">Antes del drill: cómo se forma cada sufijo que vas a practicar. Todo está también en <a href="/gramatica">Gramática</a>.</p>
+      <nav class="indice">
+        {#each guia as g}<a href="#g-{g.tema.id}">{g.tema.titulo}</a>{/each}
+      </nav>
+      {#each guia as g}
+        <section class="card tema" id="g-{g.tema.id}">
+          <h2>{g.tema.titulo}</h2>
+          <Markdown md={g.cuerpo} />
+        </section>
+      {/each}
+      <button class="btn primary" disabled={!leido} onclick={() => ir("ejercicios")}>Ir a los ejercicios →</button>
     </div>
   {:else}
     <div class="ex">
@@ -215,5 +236,12 @@
   .lemma { font-family: var(--read); font-size: 20px; font-weight: 600; }
   .gram { color: var(--muted); font-size: 12px; margin: 2px 0 10px; }
   .ex { max-width: 900px; }
+  .guia { max-width: 900px; }
+  .guia .note a { color: var(--accent); }
+  .indice { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; }
+  .indice a { font-size: 13px; text-decoration: none; border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 4px 12px; color: var(--ink-2); }
+  .indice a:hover { border-color: var(--accent); }
+  .tema { margin-bottom: 16px; scroll-margin-top: 16px; }
+  .tema h2 { font-family: var(--read); font-size: 24px; margin: 0 0 6px; }
   .actions { display: flex; gap: 10px; align-items: center; position: sticky; bottom: 0; background: var(--bg); padding: 14px 0; border-top: 1px solid var(--line); margin-top: 20px; }
 </style>

@@ -1,12 +1,14 @@
 import { defineConfig } from "vite";
 import { sveltekit } from "@sveltejs/kit/vite";
+// Tauri no tiene servidor Node: SPA con fallback a index.html.
+import adapter from "@sveltejs/adapter-static";
 import process from "node:process";
 import fs from "node:fs";
 import path from "node:path";
 
 const host = process.env.TAURI_DEV_HOST;
 const REPO = path.resolve(process.cwd(), "..");
-const PERMITIDO = /^(dias|analitica|programa)\/[\w\-./ çğıöşüÇĞİÖŞÜ]+$/;
+const PERMITIDO = /^(dias|analitica|programa|gramatica)\/[\w\-./ çğıöşüÇĞİÖŞÜ]+$/;
 
 /** Solo en `vite dev` fuera de Tauri: sirve el contenido del repo en /repo/ para probar en el navegador. */
 /** @returns {import("vite").Plugin} */
@@ -21,10 +23,16 @@ function repoEnNavegador() {
           res.setHeader("Content-Type", "application/json");
           return res.end(JSON.stringify(dias));
         }
+        if (rel === "gramatica/") {
+          const temas = fs.readdirSync(path.join(REPO, "gramatica")).filter((/** @type {string} */ f) => f.endsWith(".md"));
+          res.setHeader("Content-Type", "application/json");
+          return res.end(JSON.stringify(temas.map((/** @type {string} */ f) => f.slice(0, -3))));
+        }
         if (!PERMITIDO.test(rel) || rel.includes("..")) return next();
         const f = path.join(REPO, rel);
         if (!fs.existsSync(f)) return next();
-        res.setHeader("Content-Type", f.endsWith(".json") ? "application/json" : f.endsWith(".png") ? "image/png" : "image/jpeg");
+        const tipos = { json: "application/json", png: "image/png", md: "text/markdown; charset=utf-8" };
+        res.setHeader("Content-Type", tipos[/** @type {"json"|"png"|"md"} */ (f.split(".").pop())] ?? "image/jpeg");
         fs.createReadStream(f).pipe(res);
       });
     },
@@ -33,7 +41,7 @@ function repoEnNavegador() {
 
 // https://vite.dev/config/
 export default defineConfig(() => ({
-  plugins: [sveltekit(), repoEnNavegador()],
+  plugins: [sveltekit({ adapter: adapter({ fallback: "index.html" }) }), repoEnNavegador()],
   clearScreen: false,
   server: {
     port: 1420,

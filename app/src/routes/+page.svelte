@@ -1,16 +1,18 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { api } from "$lib/api";
-  import { dominadas } from "$lib/dominadas.svelte";
-  import type { DiaResumen, Progreso } from "$lib/types";
+  import { api } from "#lib/api.ts";
+  import { dominadas } from "#lib/dominadas.svelte.ts";
+  import type { DiaResumen, Gramatica, Progreso } from "#lib/types.ts";
 
   let prog = $state<Progreso | null>(null);
   let dias = $state<DiaResumen[]>([]);
+  let gram = $state<Gramatica | null>(null);
   let error = $state("");
 
   onMount(async () => {
     try {
       [prog, dias] = await Promise.all([api.progreso(), api.dias()]);
+      gram = await api.gramatica().catch(() => null);
     } catch (e) {
       error = String(e);
     }
@@ -29,6 +31,7 @@
   const frases = $derived(prog?.estado?.frases_escritas ?? 0);
   const meta = $derived(prog?.estado?.frases_meta ?? 1000);
   const ultimo = $derived(dias[0]);
+  const temaDe = $derived(new Map((gram?.temas ?? []).filter((t) => t.foco).reverse().map((t) => [t.foco!, t.id])));
 </script>
 
 <h1>Hoş geldin, Rubén</h1>
@@ -55,7 +58,7 @@
     <div class="levels">
       {#each puntos as p}
         <div class="lv-row" title="{p.k}: {escala[p.nivel]}">
-          <span>{p.k}</span>
+          {#if temaDe.get(p.k)}<a class="lnk" href="/gramatica/{temaDe.get(p.k)}">{p.k}</a>{:else}<span>{p.k}</span>{/if}
           <span class="lv-track">{#each [1, 2, 3, 4] as i}<i class={p.nivel >= i ? `f${Math.min(p.nivel, 4)}` : ""}></i>{/each}</span>
           <span class="lv-name">{escala[p.nivel] ?? "—"}</span>
         </div>
@@ -100,6 +103,8 @@
   .lv-track i { height: 10px; border-radius: 3px; background: var(--l0); }
   .lv-track i.f1 { background: var(--l1); } .lv-track i.f2 { background: var(--l2); } .lv-track i.f3 { background: var(--l3); } .lv-track i.f4 { background: var(--l4); }
   .lv-name { color: var(--muted); text-align: right; }
+  .lnk { text-decoration: none; }
+  .lnk:hover { color: var(--accent); text-decoration: underline; }
   .legend { display: flex; gap: 4px; align-items: center; color: var(--muted); font-size: 12px; margin-top: 12px; }
   .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
   .errs { display: grid; gap: 8px; }

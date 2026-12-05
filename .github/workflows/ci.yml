@@ -16,7 +16,7 @@ jobs:
       - run: pip install jsonschema
       - name: Regenera dias/01/dia.json y comprueba que no cambia
         run: |
-          python3 programa/convertir_dia.py 1 --fecha 2026-12-05
+          python3 programa/convertir_dia.py 1
           git diff --exit-code dias/
 
   app:

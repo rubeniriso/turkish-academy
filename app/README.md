@@ -4,12 +4,26 @@ Tauri 2 + SvelteKit (Svelte 5) + TypeScript + SQLite. Por qué este stack: [docs
 
 ## Preparar Fedora (una vez)
 
-```sh
-sudo dnf group install "c-development"
-sudo dnf install webkit2gtk4.1-devel openssl-devel curl wget file \
-  libappindicator-gtk3-devel librsvg2-devel libxdo-devel nodejs
-curl https://sh.rustup.rs -sSf | sh
-```
+Hacen falta tres cosas: Rust (compila la parte nativa), Node.js 22 o más (compila la interfaz) y las librerías de WebKitGTK.
+
+1. **Rust**, con rustup. No uses el paquete `cargo` de dnf: suele ir por detrás de lo que pide Tauri.
+
+   ```sh
+   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+   source "$HOME/.cargo/env"     # o abre una terminal nueva
+   cargo --version               # debe responder, p. ej. cargo 1.9x
+   ```
+
+2. **Librerías del sistema y Node.js**:
+
+   ```sh
+   sudo dnf group install "c-development"
+   sudo dnf install webkit2gtk4.1-devel openssl-devel curl wget file \
+     libappindicator-gtk3-devel librsvg2-devel libxdo-devel nodejs
+   node --version                # debe ser v22 o más
+   ```
+
+Si `npm run tauri dev` dice `failed to run 'cargo metadata'`, es que la terminal no encuentra `cargo`: falta el paso 1 o el `source "$HOME/.cargo/env"`.
 
 ## Arrancar
 

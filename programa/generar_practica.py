@@ -217,41 +217,47 @@ def paradigma():
 
 
 def transformaciones():
+    # Cada frase transformada tiene que tener sentido por sí sola (AGENTS.md).
     rows = [
         (
             "tr_01",
-            "«Çantam kapıda duruyor.» Cambia kapı por pencere.",
-            "Çantam pencerede duruyor.",
+            "«Çantam kapıda duruyor.» Cambia kapı por masa.",
+            "Çantam masada duruyor.",
             "locativo",
-            "pencere",
+            "masa",
+            "masa acaba en a, así que el locativo lleva a: masada.",
         ),
         (
             "tr_02",
-            "«Aynada yüzüm yorgun ama iyiyim.» Cambia ayna por pencere.",
-            "Pencerede yüzüm yorgun ama iyiyim.",
+            "«Elbiselerim sandalyede duruyor.» Cambia sandalye por yatak.",
+            "Elbiselerim yatakta duruyor.",
             "locativo",
-            "pencere",
+            "yatak",
+            "yatak acaba en a, así que el locativo lleva a; y tras k sorda la d pasa a t: yatakta.",
         ),
         (
             "tr_03",
-            "«Saat dokuzda evden çıkıyorum.» Cambia dokuz por bir.",
-            "Saat birde evden çıkıyorum.",
+            "«Saat dokuzda evden çıkıyorum.» Cambia dokuz por sekiz.",
+            "Saat sekizde evden çıkıyorum.",
             "locativo",
-            "bir",
+            "sekiz",
+            "sekiz acaba en i, así que el locativo lleva e: sekizde.",
         ),
         (
             "tr_04",
-            "«Sonra banyoya gidiyorum.» Cambia banyo por pencere.",
-            "Sonra pencereye gidiyorum.",
+            "«Sonra banyoya gidiyorum.» Cambia banyo por mutfak.",
+            "Sonra mutfağa gidiyorum.",
             "dativo",
-            "pencere",
+            "mutfak",
+            "mutfak acaba en a, así que el dativo lleva a; ante vocal la k se ablanda en ğ: mutfağa.",
         ),
         (
             "tr_05",
-            "«Kapıya yürüyorum ve çantamı alıyorum.» Cambia kapı por pencere.",
-            "Pencereye yürüyorum ve çantamı alıyorum.",
+            "«Kapıya yürüyorum ve çantamı alıyorum.» Cambia kapı por masa.",
+            "Masaya yürüyorum ve çantamı alıyorum.",
             "dativo",
-            "pencere",
+            "masa",
+            "masa acaba en vocal a: el dativo lleva a y entra la y de unión: masaya.",
         ),
         (
             "tr_06",
@@ -259,25 +265,28 @@ def transformaciones():
             "Pencereyi kapatıyorum, sonra merdivenlerden iniyorum.",
             "acusativo",
             "pencere",
+            "pencere acaba en vocal e: el acusativo lleva i y entra la y de unión: pencereyi.",
         ),
         (
             "tr_07",
-            "«Saçım dağınık, çünkü yastıkta uyudum.» Cambia saç por yüz.",
-            "Yüzüm dağınık, çünkü yastıkta uyudum.",
+            "«Montumu giyiyorum, çünkü montum kalın.» Cambia mont por gömlek.",
+            "Gömleğimi giyiyorum, çünkü gömleğim kalın.",
             "posesivo",
-            "yüz",
+            "gömlek",
+            "gömlek acaba en e, así que el posesivo lleva i; ante vocal la k se ablanda en ğ: gömleğim, gömleğimi.",
         ),
         (
             "tr_08",
-            "«Saat dokuzda evden çıkıyorum.» Cambia ev por oda.",
-            "Saat dokuzda odadan çıkıyorum.",
+            "«Saat dokuzda evden çıkıyorum.» Cambia ev por ofis.",
+            "Saat dokuzda ofisten çıkıyorum.",
             "ablativo",
-            "oda",
+            "ofis",
+            "ofis acaba en i, así que el ablativo lleva e; tras s sorda la d pasa a t: ofisten.",
         ),
     ]
     out = []
-    for fid, enunciado, respuesta, tipo, raiz in rows:
-        item = campo(fid, enunciado, respuesta, tipo, raiz)
+    for fid, enunciado, respuesta, tipo, raiz, expl in rows:
+        item = campo(fid, enunciado, respuesta, tipo, raiz, "La vocal no cuadra: " + expl)
         item["bloque"] = "transformacion"
         out.append(item)
     return out

@@ -39,6 +39,7 @@ export interface Dia {
   nivel_cefr?: string;
   frases?: number;
   intro_es: string[];
+  guia?: string[];
   historia: Bloque[];
   vocabulario: { lema: string; es: string }[];
   ejercicios: BloqueEjercicios[];
@@ -64,4 +65,25 @@ export interface Progreso {
     foco_drill: string;
     focos_restantes: string[];
   } | null;
+}
+
+export interface Tema {
+  id: string;
+  titulo: string;
+  categoria: string;
+  orden: number;
+  nivel?: string | null;
+  estado?: string | null;
+  foco?: string | null;
+}
+
+export interface Categoria {
+  id: string;
+  titulo: string;
+  descripcion?: string;
+}
+
+export interface Gramatica {
+  categorias: Categoria[];
+  temas: Tema[];
 }

@@ -14,6 +14,7 @@ El día abre con una introducción en español. Después va la historia en dos c
 | `analitica/fallos.json` | Tipos de error de las correcciones |
 | `AGENTS.md` | Cómo se escribe el día siguiente (Cursor y Claude) |
 | `CLAUDE.md`, `.claude/commands/` | Perfil de Claude: importa `AGENTS.md` y añade `/corregir` y `/nuevo-dia` |
+| `gramatica/` | Guía de gramática por categorías (un `.md` por tema). La app la enseña en Gramática y antes de los ejercicios |
 | `docs/` | Stack de la app, niveles B1→C1, analíticas y formatos JSON |
 | `mockups/` | Mockup navegable de la app de escritorio |
 

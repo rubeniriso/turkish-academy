@@ -3,41 +3,118 @@
   "$id": "https://github.com/rubeniriso/turkish-academy/blob/main/docs/dia.schema.json",
   "title": "Día de Turkish Academy",
   "type": "object",
-  "required": ["formato", "dia", "titulo", "foco", "intro_es", "historia", "vocabulario", "ejercicios"],
+  "required": [
+    "formato",
+    "dia",
+    "titulo",
+    "foco",
+    "intro_es",
+    "historia",
+    "vocabulario",
+    "ejercicios"
+  ],
   "properties": {
-    "formato": { "const": "turkish-academy/dia@1" },
-    "dia": { "type": "integer", "minimum": 1 },
-    "fecha": { "type": "string", "format": "date" },
-    "titulo": { "type": "string" },
-    "foco": { "type": "string" },
-    "tipo": { "type": "string" },
-    "tematica": { "type": "string" },
-    "nivel_cefr": { "enum": ["A2", "B1", "B2", "C1", "C2"] },
-    "frases": { "type": "integer", "minimum": 0 },
-    "intro_es": { "type": "array", "items": { "type": "string" } },
+    "formato": {
+      "const": "turkish-academy/dia@1"
+    },
+    "dia": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "foco": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string"
+    },
+    "tematica": {
+      "type": "string"
+    },
+    "nivel_cefr": {
+      "enum": [
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ]
+    },
+    "frases": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "intro_es": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "guia": {
+      "type": "array",
+      "description": "Temas de gramatica/ (ids) que se enseñan antes de los ejercicios",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      }
+    },
     "historia": {
       "type": "array",
       "items": {
         "oneOf": [
           {
             "type": "object",
-            "required": ["tipo", "tokens"],
+            "required": [
+              "tipo",
+              "tokens"
+            ],
             "properties": {
-              "tipo": { "const": "parrafo" },
-              "tokens": { "type": "array", "items": { "$ref": "#/$defs/token" } },
-              "es": { "type": "string" }
+              "tipo": {
+                "const": "parrafo"
+              },
+              "tokens": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/token"
+                }
+              },
+              "es": {
+                "type": "string"
+              }
             },
             "additionalProperties": false
           },
           {
             "type": "object",
-            "required": ["tipo", "src"],
+            "required": [
+              "tipo",
+              "src"
+            ],
             "properties": {
-              "tipo": { "const": "imagen" },
-              "src": { "type": "string" },
-              "alt": { "type": "string" },
-              "pie": { "type": "string" },
-              "pie_tokens": { "type": "array", "items": { "$ref": "#/$defs/token" } }
+              "tipo": {
+                "const": "imagen"
+              },
+              "src": {
+                "type": "string"
+              },
+              "alt": {
+                "type": "string"
+              },
+              "pie": {
+                "type": "string"
+              },
+              "pie_tokens": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/token"
+                }
+              }
             },
             "additionalProperties": false
           }
@@ -48,8 +125,18 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["lema", "es"],
-        "properties": { "lema": { "type": "string" }, "es": { "type": "string" } },
+        "required": [
+          "lema",
+          "es"
+        ],
+        "properties": {
+          "lema": {
+            "type": "string"
+          },
+          "es": {
+            "type": "string"
+          }
+        },
         "additionalProperties": false
       }
     },
@@ -57,25 +144,62 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["bloque", "titulo", "items"],
+        "required": [
+          "bloque",
+          "titulo",
+          "items"
+        ],
         "properties": {
-          "bloque": { "type": "string" },
-          "titulo": { "type": "string" },
-          "instruccion": { "type": "string" },
+          "bloque": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "instruccion": {
+            "type": "string"
+          },
           "items": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id", "enunciado", "tipo"],
+              "required": [
+                "id",
+                "enunciado",
+                "tipo"
+              ],
               "properties": {
-                "id": { "type": "string", "pattern": "^[a-z0-9_çğıöşü]+$" },
-                "enunciado": { "type": "string" },
-                "tipo": { "type": "string" },
-                "respuesta": { "type": ["string", "null"] },
-                "explicacion": { "type": "string" },
-                "raiz": { "type": "string" },
-                "opciones": { "type": "array", "items": { "type": "string" } },
-                "max": { "type": "number" }
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_çğıöşü]+$"
+                },
+                "enunciado": {
+                  "type": "string"
+                },
+                "tipo": {
+                  "type": "string"
+                },
+                "respuesta": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "explicacion": {
+                  "type": "string"
+                },
+                "raiz": {
+                  "type": "string"
+                },
+                "opciones": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "max": {
+                  "type": "number"
+                }
               },
               "additionalProperties": false
             }
@@ -89,15 +213,37 @@
   "$defs": {
     "token": {
       "type": "object",
-      "required": ["t"],
+      "required": [
+        "t"
+      ],
       "properties": {
-        "t": { "type": "string" },
-        "lema": { "type": "string" },
-        "es": { "type": "string" },
-        "gram": { "type": "string" },
-        "vocab": { "const": true }
+        "t": {
+          "type": "string"
+        },
+        "lema": {
+          "type": "string"
+        },
+        "es": {
+          "type": "string"
+        },
+        "gram": {
+          "type": "string"
+        },
+        "vocab": {
+          "const": true
+        }
       },
-      "dependentRequired": { "lema": ["es"], "es": ["lema"], "vocab": ["lema"] },
+      "dependentRequired": {
+        "lema": [
+          "es"
+        ],
+        "es": [
+          "lema"
+        ],
+        "vocab": [
+          "lema"
+        ]
+      },
       "additionalProperties": false
     }
   }

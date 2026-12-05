@@ -18,6 +18,7 @@ Esquema completo: [dia.schema.json](dia.schema.json). El día 1 se generó con `
   "nivel_cefr": "B1",
   "frases": 40,
   "intro_es": ["Un turco no elige la vocal del sufijo en una tabla...", "*Evde* es «en casa»..."],
+  "guia": ["armonia-vocalica", "consonantes", "caso-locativo", "caso-ablativo"],
   "historia": [
     {
       "tipo": "parrafo",
@@ -65,6 +66,7 @@ Reglas:
 - `vocab: true` marca las palabras cuyo lema está en `vocabulario`. La app las subraya con puntos, salvo que el lema esté en el diccionario de dominadas.
 - `es` de cada párrafo es su traducción; la app la enseña plegada al final.
 - En `intro_es`, `*palabra*` marca un ejemplo en turco.
+- `guia` lista temas de `gramatica/` (sin `.md`). La app los enseña en el paso «Guía», entre la historia y los ejercicios. Sale de `dia-NN/meta.json`.
 - `vocabulario` va en orden alfabético turco (a, b, c, ç, d, e, f, g, ğ, h, ı, i, j, k, l, m, n, o, ö, p, r, s, ş, t, u, ü, v, y, z). Al escribir un día nuevo, Claude o Cursor leen `analitica/dominadas.json` y no meten esos lemas en el listado.
 - Bloques de ejercicios que entiende la app: `sufijo` y `transformacion` (hueco de texto), `paradigma` (tabla verbo × persona, enunciado «verbo · persona»), `comprension` (opciones a, b, c, d) y `cierre` (`nota` con `max`, `cierre` con opciones).
 - `respuesta` y `explicacion` solo están en `dia.json`. La app no las enseña ni las exporta.

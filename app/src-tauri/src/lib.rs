@@ -87,6 +87,16 @@ fn get_progreso(app: State<App>) -> R<Value> {
 }
 
 #[tauri::command]
+fn list_gramatica(app: State<App>) -> R<Value> {
+    repo::listar_gramatica(&app.repo()?)
+}
+
+#[tauri::command]
+fn get_gramatica(app: State<App>, id: String) -> R<Value> {
+    repo::leer_gramatica(&app.repo()?, &id)
+}
+
+#[tauri::command]
 fn get_dominadas(app: State<App>) -> R<Vec<String>> {
     app.db.lock().unwrap().dominadas().map_err(err)
 }
@@ -171,6 +181,8 @@ pub fn run() {
             get_dia,
             get_imagen,
             get_progreso,
+            list_gramatica,
+            get_gramatica,
             get_dominadas,
             set_dominada,
             get_respuestas,

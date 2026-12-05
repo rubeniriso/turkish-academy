@@ -1,12 +1,12 @@
 <script lang="ts">
   import { page } from "$app/state";
   import { onDestroy } from "svelte";
-  import { api } from "$lib/api";
-  import { dominadas } from "$lib/dominadas.svelte";
-  import { trCompare } from "$lib/tr";
-  import type { Dia, Token } from "$lib/types";
-  import Texto from "$lib/components/Texto.svelte";
-  import Ejercicios from "$lib/components/Ejercicios.svelte";
+  import { api } from "#lib/api.ts";
+  import { dominadas } from "#lib/dominadas.svelte.ts";
+  import { trCompare } from "#lib/tr.ts";
+  import type { Dia, Token } from "#lib/types.ts";
+  import Texto from "#lib/components/Texto.svelte";
+  import Ejercicios from "#lib/components/Ejercicios.svelte";
 
   type Paso = "intro" | "historia" | "ejercicios";
   const n = $derived(Number(page.params.n));

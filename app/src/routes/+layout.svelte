@@ -2,7 +2,7 @@
   import "../app.css";
   import { page } from "$app/state";
   import { onMount } from "svelte";
-  import { dominadas } from "$lib/dominadas.svelte";
+  import { dominadas } from "#lib/dominadas.svelte.ts";
 
   let { children } = $props();
   let tema = $state("light");

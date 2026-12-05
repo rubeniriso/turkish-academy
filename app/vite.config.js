@@ -1,5 +1,7 @@
 import { defineConfig } from "vite";
 import { sveltekit } from "@sveltejs/kit/vite";
+// Tauri no tiene servidor Node: SPA con fallback a index.html.
+import adapter from "@sveltejs/adapter-static";
 import process from "node:process";
 import fs from "node:fs";
 import path from "node:path";
@@ -33,7 +35,7 @@ function repoEnNavegador() {
 
 // https://vite.dev/config/
 export default defineConfig(() => ({
-  plugins: [sveltekit(), repoEnNavegador()],
+  plugins: [sveltekit({ adapter: adapter({ fallback: "index.html" }) }), repoEnNavegador()],
   clearScreen: false,
   server: {
     port: 1420,

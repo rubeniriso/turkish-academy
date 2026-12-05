@@ -1,8 +1,8 @@
 <script lang="ts">
   // Pinta tokens: hover → traducción; subrayado de puntos si es vocabulario y no está dominada;
   // clic → popover con «Ya la domino».
-  import type { Token } from "$lib/types";
-  import { dominadas } from "$lib/dominadas.svelte";
+  import type { Token } from "#lib/types.ts";
+  import { dominadas } from "#lib/dominadas.svelte.ts";
 
   let { tokens, onpalabra }: { tokens: Token[]; onpalabra: (t: Token, el: HTMLElement) => void } = $props();
 </script>

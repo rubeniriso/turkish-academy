@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { api } from "$lib/api";
-  import type { BloqueEjercicios, Item } from "$lib/types";
+  import { api } from "#lib/api.ts";
+  import type { BloqueEjercicios, Item } from "#lib/types.ts";
 
   let { dia, bloques, respuestas = $bindable() }: { dia: number; bloques: BloqueEjercicios[]; respuestas: Record<string, string> } = $props();
 

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { api } from "$lib/api";
-  import { dominadas } from "$lib/dominadas.svelte";
-  import type { DiaResumen, Progreso } from "$lib/types";
+  import { api } from "#lib/api.ts";
+  import { dominadas } from "#lib/dominadas.svelte.ts";
+  import type { DiaResumen, Progreso } from "#lib/types.ts";
 
   let prog = $state<Progreso | null>(null);
   let dias = $state<DiaResumen[]>([]);

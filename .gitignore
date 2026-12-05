@@ -1,0 +1,26 @@
+# Archivos de guardado: el estado personal de cada uno no va al repositorio.
+# La app los escribe al usarla; Claude y Cursor los reciben dentro del JSON exportado.
+analitica/dominadas.json
+respuestas-dia-*.json
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# Dependencias y lockfiles de npm
+node_modules/
+package-lock.json
+
+# Compilación
+app/build/
+app/.svelte-kit/
+app/src-tauri/target/
+app/src-tauri/gen/schemas/
+
+# Sistema y editores
+.DS_Store
+*.swp
+.env
+.env.*
+!.env.example
+.claude/settings.local.json

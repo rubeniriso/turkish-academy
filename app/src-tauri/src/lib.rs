@@ -141,6 +141,8 @@ fn export_respuestas(
     let db = app.db.lock().unwrap();
     let mut resp = db.respuestas(dia).map_err(err)?;
     let cierre = resp.remove("cierre");
+    let mut dominadas = db.dominadas().map_err(err)?;
+    dominadas.sort();
     let out = json!({
         "formato": "turkish-academy/respuestas@1",
         "dia": dia,
@@ -149,6 +151,8 @@ fn export_respuestas(
         "cierre": cierre,
         "respuestas": resp,
         "dominadas_nuevas": dominadas_nuevas,
+        // Lista completa: analitica/dominadas.json no se sube al repo, así llega a Claude y Cursor.
+        "dominadas": dominadas,
     });
     let s = serde_json::to_string_pretty(&out).map_err(err)? + "\n";
     if let Some(r) = ruta {

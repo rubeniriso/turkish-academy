@@ -146,8 +146,9 @@ export const api = {
     if (enTauri)
       return invoke("export_respuestas", { dia, exportado, tiemposMin, dominadasNuevas, ruta: ruta ?? null });
     const { cierre = null, ...respuestas } = await api.respuestas(dia);
+    const dominadas = (await api.dominadas()).sort();
     return JSON.stringify(
-      { formato: "turkish-academy/respuestas@1", dia, exportado, tiempos_min: tiemposMin, cierre, respuestas, dominadas_nuevas: dominadasNuevas },
+      { formato: "turkish-academy/respuestas@1", dia, exportado, tiempos_min: tiemposMin, cierre, respuestas, dominadas_nuevas: dominadasNuevas, dominadas },
       null,
       2,
     ) + "\n";

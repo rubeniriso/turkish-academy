@@ -85,9 +85,12 @@ Reglas:
     "loc_banyo": "banyoda",
     "preg_01": "b"
   },
-  "dominadas_nuevas": ["ekmek", "çay"]
+  "dominadas_nuevas": ["ekmek", "çay"],
+  "dominadas": ["çay", "ekmek", "günaydın"]
 }
 ```
+
+`dominadas` es la lista completa del diccionario. `analitica/dominadas.json` no se sube al repositorio (está en `.gitignore`, como todos los archivos de guardado), así que es por aquí por donde Claude y Cursor la reciben.
 
 Este es el archivo que pegas en el chat. Basta con decir «corrige esto».
 

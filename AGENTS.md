@@ -90,4 +90,4 @@ Cada día lleva una guía que se lee entre la historia y los ejercicios. Va en `
 
 Cuando Rubén pega un `respuestas-dia-NN.json` en el chat, se corrige con `dia-NN/soluciones.json` (o `dias/NN/dia.json` cuando exista) y se devuelve un `correccion-dia-NN.json` con nota de 0 a 10. El formato exacto de los tres archivos está en [docs/formato-json.md](docs/formato-json.md). Las mismas reglas de niveles y fallos de arriba se aplican igual.
 
-Las palabras de `analitica/dominadas.json` no entran en el listado de vocabulario del día siguiente.
+Las palabras dominadas no entran en el listado de vocabulario del día siguiente. La lista completa llega en el campo `dominadas` del último `respuestas-dia-NN.json`; `analitica/dominadas.json` es solo la copia local de la app y no está en el repositorio (los archivos de guardado van en `.gitignore`). Si no hay ninguna de las dos, pedirla antes de escribir el día.

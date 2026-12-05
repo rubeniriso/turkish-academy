@@ -37,6 +37,8 @@ pub struct DiaResumen {
     pub tematica: Option<String>,
     pub frases: Option<i64>,
     pub portada: Option<String>,
+    /// Nota de la corrección (0–10), si existe.
+    pub nota: Option<f64>,
 }
 
 /// Todos los días, del más reciente al más antiguo.
@@ -65,10 +67,66 @@ pub fn listar_dias(repo: &Path) -> Result<Vec<DiaResumen>, String> {
             tematica: s("tematica"),
             frases: j["frases"].as_i64(),
             portada,
+            nota: None,
         });
     }
     v.sort_by(|a, b| b.dia.cmp(&a.dia));
     Ok(v)
+}
+
+/// Dónde puede estar la corrección de un día, en orden. La primera es la oficial (AGENTS.md).
+pub fn rutas_correccion(repo: &Path, dia: i64) -> [PathBuf; 3] {
+    let nn = format!("{dia:02}");
+    [
+        repo.join(format!("dia-{nn}")).join(format!("correccion-dia-{nn}.json")),
+        ruta_dia(repo, dia).join("correccion.json"),
+        repo.join("output").join(format!("dia-{nn}")).join(format!("correccion-dia-{nn}.json")),
+    ]
+}
+
+/// Comprueba que un JSON es un correccion-dia-NN.json (docs/formato-json.md).
+pub fn validar_correccion(v: &Value, dia: Option<i64>) -> Result<i64, String> {
+    let f = v["formato"].as_str().unwrap_or_default();
+    if !f.starts_with("turkish-academy/correccion@") {
+        return Err("No es una corrección: el campo formato debe ser turkish-academy/correccion@1.".into());
+    }
+    let d = v["dia"].as_i64().ok_or("La corrección no dice de qué día es (campo dia).")?;
+    if let Some(esperado) = dia {
+        if d != esperado {
+            return Err(format!("Esta corrección es del día {d}, no del día {esperado}."));
+        }
+    }
+    let nota = v["nota"].as_f64().ok_or("Falta la nota (0–10).")?;
+    if !(0.0..=10.0).contains(&nota) {
+        return Err(format!("La nota {nota} no está entre 0 y 10."));
+    }
+    if !v["items"].is_object() {
+        return Err("Faltan los items corregidos.".into());
+    }
+    Ok(d)
+}
+
+/// La corrección del día en el repositorio, si existe y es válida.
+pub fn leer_correccion(repo: &Path, dia: i64) -> Option<Value> {
+    rutas_correccion(repo, dia)
+        .iter()
+        .filter(|p| p.is_file())
+        .filter_map(|p| leer_json(p).ok())
+        .find(|v| validar_correccion(v, Some(dia)).is_ok())
+}
+
+/// Respuestas y explicaciones del día, por id. Solo se enseñan cuando el día está corregido.
+pub fn leer_soluciones(repo: &Path, dia: i64) -> Result<Value, String> {
+    let j = leer_json(&ruta_dia(repo, dia).join("dia.json"))?;
+    let mut m = Map::new();
+    for b in j["ejercicios"].as_array().into_iter().flatten() {
+        for it in b["items"].as_array().into_iter().flatten() {
+            if let Some(id) = it["id"].as_str() {
+                m.insert(id.into(), serde_json::json!({ "respuesta": it["respuesta"], "explicacion": it["explicacion"] }));
+            }
+        }
+    }
+    Ok(Value::Object(m))
 }
 
 /// El día sin soluciones: la app no enseña `respuesta` ni `explicacion` antes de la corrección.
@@ -224,6 +282,25 @@ mod tests {
     #[test]
     fn encuentra_el_repo() {
         assert_eq!(buscar_repo(Path::new(env!("CARGO_MANIFEST_DIR"))), Some(repo()));
+    }
+
+    #[test]
+    fn correccion_del_dia_1() {
+        let c = leer_correccion(&repo(), 1).expect("dia-01/correccion-dia-01.json");
+        assert_eq!(c["dia"], 1);
+        assert!(c["items"]["loc_ev"]["ok"].as_bool().unwrap());
+        assert!(leer_correccion(&repo(), 99).is_none());
+        let s = leer_soluciones(&repo(), 1).unwrap();
+        assert_eq!(s["loc_ev"]["respuesta"], "evde");
+    }
+
+    #[test]
+    fn correccion_de_otro_dia_no_vale() {
+        let v = serde_json::json!({"formato": "turkish-academy/correccion@1", "dia": 2, "nota": 8.0, "items": {}});
+        assert!(validar_correccion(&v, Some(1)).is_err());
+        assert_eq!(validar_correccion(&v, None), Ok(2));
+        let mal = serde_json::json!({"formato": "turkish-academy/respuestas@1", "dia": 2});
+        assert!(validar_correccion(&mal, None).is_err());
     }
 
     #[test]

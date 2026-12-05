@@ -25,7 +25,7 @@
 <div class="days">
   {#each dias as d (d.dia)}
     <a class="card day" href="/dia/{d.dia}">
-      <div class="top"><span>Día {d.dia}{d.fecha ? ` · ${fechaCorta(d.fecha)}` : ""}</span><span class="chip todo">Pendiente</span></div>
+      <div class="top"><span>Día {d.dia}{d.fecha ? ` · ${fechaCorta(d.fecha)}` : ""}</span>{#if d.nota != null}<span class="chip ok">Nota {d.nota.toLocaleString("es-ES", { maximumFractionDigits: 1 })}</span>{:else}<span class="chip todo">Pendiente</span>{/if}</div>
       {#if portadas[d.dia]}
         <div class="thumb" style="background-image:url({portadas[d.dia]})"></div>
       {:else}

@@ -90,4 +90,10 @@ Cada día lleva una guía que se lee entre la historia y los ejercicios. Va en `
 
 Cuando Rubén pega un `respuestas-dia-NN.json` en el chat, se corrige con `dia-NN/soluciones.json` (o `dias/NN/dia.json` cuando exista) y se devuelve un `correccion-dia-NN.json` con nota de 0 a 10. El formato exacto de los tres archivos está en [docs/formato-json.md](docs/formato-json.md). Las mismas reglas de niveles y fallos de arriba se aplican igual.
 
+Para que la app enseñe la corrección:
+
+- Se guarda en **`dia-NN/correccion-dia-NN.json`** (NN con dos cifras: `dia-02/correccion-dia-02.json`). La app la lee de ahí sola, en el paso «Corrección» del día, en la tarjeta del día y en la nota media del panel. La copia de `output/dia-NN/` es opcional.
+- `formato` es exactamente `turkish-academy/correccion@1`, `dia` es el número del día, `nota` va de 0 a 10 y `items` lleva una entrada por cada id de ejercicio de `dias/NN/dia.json` (menos el bloque de cierre). Si falta algo de esto, la app no la muestra.
+- Si Rubén solo copia la corrección del chat, la importa en la app (paso «Corrección» → elegir archivo o pegar el JSON).
+
 Las palabras dominadas no entran en el listado de vocabulario del día siguiente. La lista completa llega en el campo `dominadas` del último `respuestas-dia-NN.json`; `analitica/dominadas.json` es solo la copia local de la app y no está en el repositorio (los archivos de guardado van en `.gitignore`). Si no hay ninguna de las dos, pedirla antes de escribir el día.

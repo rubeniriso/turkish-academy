@@ -4,17 +4,19 @@
   import { api } from "#lib/api.ts";
   import { dominadas } from "#lib/dominadas.svelte.ts";
   import { trCompare } from "#lib/tr.ts";
-  import type { Dia, Tema, Token } from "#lib/types.ts";
+  import type { Dia, DiaCorregido, Tema, Token } from "#lib/types.ts";
   import Texto from "#lib/components/Texto.svelte";
   import Ejercicios from "#lib/components/Ejercicios.svelte";
   import Markdown from "#lib/components/Markdown.svelte";
+  import Correccion from "#lib/components/Correccion.svelte";
 
-  type Paso = "intro" | "historia" | "guia" | "ejercicios";
+  type Paso = "intro" | "historia" | "guia" | "ejercicios" | "correccion";
   const n = $derived(Number(page.params.n));
   let dia = $state<Dia | null>(null);
   let imagenes = $state<Record<string, string>>({});
   let guia = $state<{ tema: Tema; cuerpo: string }[]>([]);
   let respuestas = $state<Record<string, string>>({});
+  let corr = $state<DiaCorregido | null>(null);
   let paso = $state<Paso>("intro");
   let leido = $state(false);
   let error = $state("");
@@ -35,6 +37,7 @@
     const num = n;
     dia = null;
     guia = [];
+    corr = null;
     error = "";
     tiempos = JSON.parse(localStorage.getItem(`ta-tiempos-${num}`) ?? "{}");
     leido = localStorage.getItem(`ta-leido-${num}`) === "1";
@@ -42,6 +45,7 @@
       .then(([d, r]) => {
         dia = d;
         respuestas = r;
+        cargarCorreccion(num, true);
         if (Object.keys(r).length) leido = true;
         Promise.all((d.guia ?? []).map((id) => api.tema(id))).then((g) => (guia = g));
         for (const b of d.historia)
@@ -49,6 +53,16 @@
       })
       .catch((e) => (error = String(e)));
   });
+
+  function cargarCorreccion(num = n, abrir = false) {
+    api.correccion(num)
+      .then((c) => {
+        corr = c;
+        if (c) leido = true;
+        if (c && abrir) paso = "correccion";
+      })
+      .catch((e) => (aviso = `No se pudo leer la corrección: ${e}`));
+  }
 
   onDestroy(() => {
     anotarTiempo();
@@ -127,7 +141,7 @@
       <button class:on={paso === "guia"} onclick={() => ir("guia")}>3 · Guía</button>
     {/if}
     <button class:on={paso === "ejercicios"} disabled={!leido} title={leido ? "" : "Termina la historia primero"} onclick={() => ir("ejercicios")}>{dia.guia?.length ? 4 : 3} · Ejercicios</button>
-    <button disabled title="Llega con el issue #10">{dia.guia?.length ? 5 : 4} · Corrección</button>
+    <button class:on={paso === "correccion"} onclick={() => ir("correccion")}>{dia.guia?.length ? 5 : 4} · Corrección{#if corr}<span class="nota-chip">{corr.correccion.nota.toLocaleString("es-ES", { maximumFractionDigits: 1 })}</span>{/if}</button>
   </nav>
 
   {#if paso === "intro"}
@@ -185,6 +199,10 @@
       {/each}
       <button class="btn primary" disabled={!leido} onclick={() => ir("ejercicios")}>Ir a los ejercicios →</button>
     </div>
+  {:else if paso === "correccion"}
+    <div class="ex">
+      <Correccion {dia} {corr} {respuestas} oncambio={() => cargarCorreccion()} />
+    </div>
   {:else}
     <div class="ex" data-zona="Ejercicios">
       <Ejercicios dia={n} bloques={dia.ejercicios} bind:respuestas />
@@ -215,6 +233,7 @@
   .steps { display: flex; gap: 6px; margin: 6px 0 22px; }
   .steps button { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 6px 14px; font-weight: 600; font-size: 13px; color: var(--ink-2); }
   .steps button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .nota-chip { margin-left: 8px; background: var(--accent); color: var(--accent-ink); border-radius: 99px; padding: 0 7px; font-size: 12px; }
   .steps button:disabled { opacity: .45; cursor: not-allowed; }
   .intro { font-family: var(--read); font-size: 18px; line-height: 1.7; max-width: 70ch; }
   .intro em { font-style: normal; font-weight: 600; color: var(--accent); }

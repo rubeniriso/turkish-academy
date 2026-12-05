@@ -2,7 +2,7 @@
 // En `npm run dev` abierto en un navegador normal, lee el repo por /repo/ (vite.config.js)
 // y guarda lo del alumno en localStorage, para poder probar la interfaz sin compilar Rust.
 
-import type { Dia, DiaResumen, Gramatica, Progreso, Tema } from "./types";
+import type { Correccion, Dia, DiaCorregido, DiaResumen, Gramatica, Progreso, Tema } from "./types";
 
 const enTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -54,6 +54,38 @@ async function getText(rel: string): Promise<string> {
   return r.text();
 }
 
+const nn = (n: number) => String(n).padStart(2, "0");
+
+/** Misma comprobación que repo::validar_correccion en Rust. */
+export function validarCorreccion(v: unknown, dia?: number): Correccion {
+  const c = v as Correccion;
+  if (!c || typeof c !== "object" || !String(c.formato ?? "").startsWith("turkish-academy/correccion@"))
+    throw new Error("No es una corrección: el campo formato debe ser turkish-academy/correccion@1.");
+  if (typeof c.dia !== "number") throw new Error("La corrección no dice de qué día es (campo dia).");
+  if (dia != null && c.dia !== dia) throw new Error(`Esta corrección es del día ${c.dia}, no del día ${dia}.`);
+  if (typeof c.nota !== "number") throw new Error("Falta la nota (0–10).");
+  if (c.nota < 0 || c.nota > 10) throw new Error(`La nota ${c.nota} no está entre 0 y 10.`);
+  if (!c.items || typeof c.items !== "object") throw new Error("Faltan los items corregidos.");
+  return c;
+}
+
+/** Navegador: importada en localStorage, si no la del repo (rutas de repo::rutas_correccion). */
+async function correccionNavegador(n: number): Promise<{ c: Correccion; origen: DiaCorregido["origen"] } | null> {
+  const local = ls.get<Correccion | null>(`ta-corr-${n}`, null);
+  if (local) return { c: local, origen: "importada" };
+  for (const rel of [`dia-${nn(n)}/correccion-dia-${nn(n)}.json`, `dias/${nn(n)}/correccion.json`, `output/dia-${nn(n)}/correccion-dia-${nn(n)}.json`]) {
+    const v = await getJSON<unknown>(rel).catch(() => null);
+    if (v) {
+      try {
+        return { c: validarCorreccion(v, n), origen: "repositorio" };
+      } catch {
+        /* siguiente */
+      }
+    }
+  }
+  return null;
+}
+
 function sinSoluciones(d: Dia): Dia {
   for (const b of d.ejercicios) for (const it of b.items as unknown as Record<string, unknown>[]) {
     delete it.respuesta;
@@ -72,14 +104,46 @@ export const api = {
     if (enTauri) return invoke("list_dias");
     const nums = await getJSON<string[]>("dias/");
     const v = await Promise.all(nums.map((n) => getJSON<Dia>(`dias/${n}/dia.json`)));
+    const notas = await Promise.all(v.map(async (d) => (await correccionNavegador(d.dia))?.c.nota ?? null));
     return v
-      .map((d) => ({ ...d, portada: d.historia.find((b) => b.tipo === "imagen")?.src ?? null }) as DiaResumen)
+      .map((d, i) => ({ ...d, portada: d.historia.find((b) => b.tipo === "imagen")?.src ?? null, nota: notas[i] }) as DiaResumen)
       .sort((a, b) => b.dia - a.dia);
   },
 
   async dia(n: number): Promise<Dia> {
     if (enTauri) return invoke("get_dia", { dia: n });
     return sinSoluciones(await getJSON<Dia>(`dias/${String(n).padStart(2, "0")}/dia.json`));
+  },
+
+  /** Corrección y soluciones del día, o null si aún no está corregido. */
+  async correccion(n: number): Promise<DiaCorregido | null> {
+    if (enTauri) return invoke("get_correccion", { dia: n });
+    const r = await correccionNavegador(n);
+    if (!r) return null;
+    const d = await getJSON<Dia>(`dias/${nn(n)}/dia.json`);
+    const soluciones: DiaCorregido["soluciones"] = {};
+    for (const b of d.ejercicios) for (const it of b.items as unknown as { id: string; respuesta: unknown; explicacion?: string }[])
+      soluciones[it.id] = { respuesta: it.respuesta, explicacion: it.explicacion };
+    return { correccion: r.c, soluciones, origen: r.origen };
+  },
+
+  /** Guarda una corrección pegada o leída de un archivo. Devuelve el día. */
+  async importarCorreccion(texto: string, dia?: number): Promise<number> {
+    if (enTauri) return invoke("import_correccion", { dia: dia ?? null, texto });
+    let v: unknown;
+    try {
+      v = JSON.parse(texto.trim());
+    } catch (e) {
+      throw new Error(`No es un JSON válido: ${(e as Error).message}`);
+    }
+    const c = validarCorreccion(v, dia);
+    ls.set(`ta-corr-${c.dia}`, c);
+    return c.dia;
+  },
+
+  async borrarCorreccion(n: number): Promise<void> {
+    if (enTauri) return invoke("delete_correccion", { dia: n });
+    localStorage.removeItem(`ta-corr-${n}`);
   },
 
   imagen(dia: number, src: string): Promise<string> {

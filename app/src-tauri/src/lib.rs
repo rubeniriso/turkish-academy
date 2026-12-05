@@ -66,7 +66,49 @@ fn set_repo(app: State<App>, ruta: String) -> R<()> {
 
 #[tauri::command]
 fn list_dias(app: State<App>) -> R<Vec<repo::DiaResumen>> {
-    repo::listar_dias(&app.repo()?)
+    let r = app.repo()?;
+    let mut v = repo::listar_dias(&r)?;
+    for d in &mut v {
+        d.nota = correccion(&app, &r, d.dia)?.and_then(|(c, _)| c["nota"].as_f64());
+    }
+    Ok(v)
+}
+
+/// La importada en la app manda sobre la del repositorio. Devuelve también de dónde viene.
+fn correccion(app: &App, r: &std::path::Path, dia: i64) -> R<Option<(Value, &'static str)>> {
+    if let Some(s) = app.db.lock().unwrap().correccion(dia).map_err(err)? {
+        if let Ok(v) = serde_json::from_str::<Value>(&s) {
+            return Ok(Some((v, "importada")));
+        }
+    }
+    Ok(repo::leer_correccion(r, dia).map(|v| (v, "repositorio")))
+}
+
+/// Corrección del día con las soluciones, o null si aún no está corregido.
+#[tauri::command]
+fn get_correccion(app: State<App>, dia: i64) -> R<Value> {
+    let r = app.repo()?;
+    Ok(match correccion(&app, &r, dia)? {
+        Some((c, origen)) => json!({ "correccion": c, "soluciones": repo::leer_soluciones(&r, dia)?, "origen": origen }),
+        None => Value::Null,
+    })
+}
+
+/// Importa un correccion-dia-NN.json pegado o leído de un archivo. Devuelve el día.
+#[tauri::command]
+fn import_correccion(app: State<App>, dia: Option<i64>, texto: String) -> R<i64> {
+    let v: Value = serde_json::from_str(texto.trim()).map_err(|e| format!("No es un JSON válido: {e}"))?;
+    let d = repo::validar_correccion(&v, dia)?;
+    let db = app.db.lock().unwrap();
+    db.guardar_correccion(d, &v.to_string()).map_err(err)?;
+    db.evento("correccion_importada", Some(d), &json!({ "nota": v["nota"] }).to_string()).map_err(err)?;
+    Ok(d)
+}
+
+/// Quita la corrección importada; vuelve a verse la del repositorio, si hay.
+#[tauri::command]
+fn delete_correccion(app: State<App>, dia: i64) -> R<()> {
+    app.db.lock().unwrap().borrar_correccion(dia).map_err(err)
 }
 
 #[tauri::command]
@@ -192,7 +234,10 @@ pub fn run() {
             get_respuestas,
             save_respuesta,
             log_evento,
-            export_respuestas
+            export_respuestas,
+            get_correccion,
+            import_correccion,
+            delete_correccion
         ])
         .run(tauri::generate_context!())
         .expect("error al arrancar Turkish Academy");

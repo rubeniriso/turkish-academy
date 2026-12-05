@@ -78,4 +78,4 @@ Antes de escribir el día N+1, Claude o Cursor leen un resumen que la app export
 
 ## Privacidad
 
-Todo en `~/.local/share/turkish-academy/academy.db`. Copia de seguridad: exportar a JSON desde ajustes. Sin telemetría.
+Todo en `~/.local/share/com.rubeniriso.turkishacademy/academy.db`. Copia de seguridad: exportar a JSON desde ajustes. Sin telemetría.

@@ -6,6 +6,8 @@ El día abre con una introducción en español. Después va la historia en dos c
 
 | Dónde | Qué |
 | --- | --- |
+| `app/` | App de escritorio (Tauri + Svelte). Cómo arrancarla: [app/README.md](app/README.md) |
+| `dias/01/dia.json` | El día en el formato de la app (lo genera `programa/convertir_dia.py`) |
 | `dia-01/` | Historia, práctica y soluciones del día en curso |
 | `output/dia-01/` | Copia de lo que se entrega ese día |
 | `analitica/progreso.json` | Nivel de cada punto de lengua |

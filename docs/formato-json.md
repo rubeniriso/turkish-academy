@@ -4,8 +4,11 @@ Tres archivos. El primero lo escriben Claude o Cursor (el día). El segundo lo e
 
 ## 1. `dias/NN/dia.json`: el día
 
+Esquema completo: [dia.schema.json](dia.schema.json). El día 1 se generó con `programa/convertir_dia.py 1`, que parte de `dia-01/historia.html`, `dia-01/soluciones.json` y el léxico `programa/lexico/dia-01.json` (cada forma del texto con su lema, traducción y gramática).
+
 ```json
 {
+  "formato": "turkish-academy/dia@1",
   "dia": 1,
   "fecha": "2026-12-05",
   "titulo": "Sabah",
@@ -13,24 +16,22 @@ Tres archivos. El primero lo escriben Claude o Cursor (el día). El segundo lo e
   "tipo": "rutina de un personaje",
   "tematica": "casa y mañana",
   "nivel_cefr": "B1",
-  "intro_es": ["Un turco no elige la vocal del sufijo en una tabla..."],
+  "frases": 40,
+  "intro_es": ["Un turco no elige la vocal del sufijo en una tabla...", "*Evde* es «en casa»..."],
   "historia": [
     {
       "tipo": "parrafo",
-      "frases": [
-        {
-          "tokens": [
-            { "t": "Her", "lema": "her", "es": "cada" },
-            { "t": "sabah", "lema": "sabah", "es": "mañana" },
-            { "t": "erken", "lema": "erken", "es": "temprano", "vocab": true },
-            { "t": "kalkarım", "lema": "kalkmak", "es": "me levanto", "gram": "aoristo, 1.ª sg.", "vocab": true },
-            { "t": "," }
-          ],
-          "es": "Cada mañana me levanto temprano, ..."
-        }
-      ]
+      "tokens": [
+        { "t": "Her", "lema": "her", "es": "cada" },
+        { "t": " " },
+        { "t": "erken", "lema": "erken", "es": "temprano", "vocab": true },
+        { "t": " " },
+        { "t": "kalkarım", "lema": "kalkmak", "es": "me levanto", "gram": "aoristo · 1.ª sg.", "vocab": true },
+        { "t": ", " }
+      ],
+      "es": "Cada mañana me levanto temprano, ..."
     },
-    { "tipo": "imagen", "src": "images/kalkiyor.jpg", "pie": "Saat sekiz buçukta kalkıyorum." }
+    { "tipo": "imagen", "src": "images/kalkiyor.jpg", "alt": "...", "pie": "Saat sekiz buçukta kalkıyorum.", "pie_tokens": [] }
   ],
   "vocabulario": [
     { "lema": "alarm", "es": "alarma" },
@@ -39,18 +40,18 @@ Tres archivos. El primero lo escriben Claude o Cursor (el día). El segundo lo e
   "ejercicios": [
     {
       "bloque": "sufijo",
-      "titulo": "1. Sufijo suelto",
-      "instruccion": "Añade el locativo.",
+      "titulo": "1 · Sufijo suelto",
+      "instruccion": "Escribe la palabra entera...",
       "items": [
-        { "id": "loc_ev", "enunciado": "ev + locativo", "tipo": "locativo", "respuesta": "evde",
-          "explicacion": "ev acaba en e, así que el locativo lleva e." }
+        { "id": "loc_ev", "enunciado": "ev + locativo", "tipo": "locativo", "respuesta": "evde", "raiz": "ev",
+          "explicacion": "La vocal no cuadra: ev acaba en e, así que el locativo lleva e." }
       ]
     },
     {
       "bloque": "comprension",
-      "titulo": "Comprensión",
+      "titulo": "4 · Comprensión",
       "items": [
-        { "id": "preg_01", "enunciado": "Rubén bugün saat kaçta kalkıyor?",
+        { "id": "preg_01", "enunciado": "Rubén bugün saat kaçta kalkıyor?", "tipo": "comprensión",
           "opciones": ["Yedide", "Sekiz buçukta", "Dokuzda", "On birde"], "respuesta": "b" }
       ]
     }
@@ -60,10 +61,13 @@ Tres archivos. El primero lo escriben Claude o Cursor (el día). El segundo lo e
 
 Reglas:
 
-- Cada token de palabra lleva `t` (forma en el texto), `lema` y `es` (traducción en contexto). La puntuación va como token sin `lema`.
-- `vocab: true` marca las palabras del listado de vocabulario. La app las subraya con puntos, salvo que el lema esté en el diccionario de dominadas.
+- Los tokens, unidos en orden, reproducen el texto exacto. Cada palabra lleva `t` (forma), `lema` y `es` (traducción en contexto), y si hace falta `gram`. Espacios y puntuación van como tokens solo con `t`.
+- `vocab: true` marca las palabras cuyo lema está en `vocabulario`. La app las subraya con puntos, salvo que el lema esté en el diccionario de dominadas.
+- `es` de cada párrafo es su traducción; la app la enseña plegada al final.
+- En `intro_es`, `*palabra*` marca un ejemplo en turco.
 - `vocabulario` va en orden alfabético turco (a, b, c, ç, d, e, f, g, ğ, h, ı, i, j, k, l, m, n, o, ö, p, r, s, ş, t, u, ü, v, y, z). Al escribir un día nuevo, Claude o Cursor leen `analitica/dominadas.json` y no meten esos lemas en el listado.
-- `respuesta` solo está en `dia.json`. Nunca se exporta.
+- Bloques de ejercicios que entiende la app: `sufijo` y `transformacion` (hueco de texto), `paradigma` (tabla verbo × persona, enunciado «verbo · persona»), `comprension` (opciones a, b, c, d) y `cierre` (`nota` con `max`, `cierre` con opciones).
+- `respuesta` y `explicacion` solo están en `dia.json`. La app no las enseña ni las exporta.
 
 ## 2. `respuestas-dia-NN.json`: lo que exporta la app
 

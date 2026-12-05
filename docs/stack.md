@@ -17,10 +17,10 @@ Funciona, pero tiene límites: la historia es HTML suelto sin datos de cada pala
 | Capa | Elección | Por qué |
 | --- | --- | --- |
 | Contenedor nativo | **Tauri 2** (Rust) | En Fedora usa WebKitGTK del sistema; en Windows, WebView2; en macOS, WKWebView. Mismo código para los tres. Binarios de pocos MB, frente a ~100 MB de Electron. Empaqueta `.rpm`, `.deb`, AppImage, `.msi` y `.dmg`. |
-| Interfaz | **Svelte 5 + TypeScript + Vite** | Lo que ya existe es HTML y CSS: se reutiliza casi tal cual. Svelte compila a JS sin runtime pesado y su reactividad encaja con hover, toggles y formularios. |
+| Interfaz | **SvelteKit (Svelte 5, modo SPA) + TypeScript + Vite** | Lo que ya existe es HTML y CSS: se reutiliza casi tal cual. Svelte compila a JS sin runtime pesado y su reactividad encaja con hover, toggles y formularios. |
 | Estilos | CSS propio con variables (tema claro y oscuro) | Ya hay `academy.css` con variables. Se amplía con un segundo juego de variables para dark mode. Sin framework CSS. |
 | Datos de contenido | **Archivos JSON en el repo** (`dias/NN/dia.json`) | Cursor y Claude escriben JSON fácil de revisar en un diff. El repo sigue siendo la fuente de verdad del contenido. |
-| Datos del alumno | **SQLite** local (`tauri-plugin-sql` o `rusqlite`) | Progreso, respuestas, palabras dominadas y eventos de analítica. Consultas para el dashboard. Un solo archivo en `~/.local/share/turkish-academy/`. |
+| Datos del alumno | **SQLite** local (`tauri-plugin-sql` o `rusqlite`) | Progreso, respuestas, palabras dominadas y eventos de analítica. Consultas para el dashboard. Un solo archivo en `~/.local/share/com.rubeniriso.turkishacademy/academy.db`. |
 | Gráficas | **Observable Plot** (o Chart.js) | Ligero, SVG, se adapta al tema. |
 | Fuentes | **Literata** (lectura) + **Inter** (interfaz), empaquetadas | Literata está diseñada para leer pantallas largas; Inter es neutra y muy legible en tamaños pequeños. Se incluyen en el binario: la app funciona sin internet. |
 | Tests | Vitest (UI) + `cargo test` (Rust) | |

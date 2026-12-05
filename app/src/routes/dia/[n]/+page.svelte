@@ -1,0 +1,219 @@
+<script lang="ts">
+  import { page } from "$app/state";
+  import { onDestroy } from "svelte";
+  import { api } from "$lib/api";
+  import { dominadas } from "$lib/dominadas.svelte";
+  import { trCompare } from "$lib/tr";
+  import type { Dia, Token } from "$lib/types";
+  import Texto from "$lib/components/Texto.svelte";
+  import Ejercicios from "$lib/components/Ejercicios.svelte";
+
+  type Paso = "intro" | "historia" | "ejercicios";
+  const n = $derived(Number(page.params.n));
+  let dia = $state<Dia | null>(null);
+  let imagenes = $state<Record<string, string>>({});
+  let respuestas = $state<Record<string, string>>({});
+  let paso = $state<Paso>("intro");
+  let leido = $state(false);
+  let error = $state("");
+  let aviso = $state("");
+  let pop = $state<{ t: Token; x: number; y: number } | null>(null);
+
+  // Minutos por sección, para tiempos_min del JSON exportado.
+  let tiempos: Record<string, number> = {};
+  let desde = Date.now();
+  function anotarTiempo() {
+    const ms = Date.now() - desde;
+    desde = Date.now();
+    if (ms < 5 * 60_000 * 6) tiempos[paso] = (tiempos[paso] ?? 0) + ms; // descarta saltos de más de 30 min
+    localStorage.setItem(`ta-tiempos-${n}`, JSON.stringify(tiempos));
+  }
+
+  $effect(() => {
+    const num = n;
+    dia = null;
+    error = "";
+    tiempos = JSON.parse(localStorage.getItem(`ta-tiempos-${num}`) ?? "{}");
+    leido = localStorage.getItem(`ta-leido-${num}`) === "1";
+    Promise.all([api.dia(num), api.respuestas(num)])
+      .then(([d, r]) => {
+        dia = d;
+        respuestas = r;
+        if (Object.keys(r).length) leido = true;
+        for (const b of d.historia)
+          if (b.tipo === "imagen") api.imagen(num, b.src).then((u) => (imagenes[b.src] = u));
+      })
+      .catch((e) => (error = String(e)));
+  });
+
+  onDestroy(() => {
+    anotarTiempo();
+    document.body.classList.remove("popping");
+  });
+
+  function ir(p: Paso) {
+    anotarTiempo();
+    paso = p;
+    cerrarPop();
+    scrollTo(0, 0);
+  }
+
+  function terminarHistoria() {
+    leido = true;
+    localStorage.setItem(`ta-leido-${n}`, "1");
+    ir("ejercicios");
+  }
+
+  function abrirPop(t: Token, el: HTMLElement) {
+    const r = el.getBoundingClientRect();
+    pop = { t, x: Math.min(r.left + scrollX, innerWidth - 280), y: r.bottom + scrollY + 8 };
+    document.body.classList.add("popping");
+    api.evento("palabra_clic", n, { lema: t.lema, forma: t.t });
+  }
+  function cerrarPop() {
+    pop = null;
+    document.body.classList.remove("popping");
+  }
+
+  const vocab = $derived(dia ? [...dia.vocabulario].sort((a, b) => trCompare(a.lema, b.lema)) : []);
+  const porAprender = $derived(vocab.filter((v) => !dominadas.tiene(v.lema)).length);
+  const glosa = $derived(new Map(vocab.map((v) => [v.lema, v.es])));
+
+  async function exportar() {
+    anotarTiempo();
+    const mins = Object.fromEntries(Object.entries(tiempos).map(([k, ms]) => [k, Math.round(ms / 60000)]));
+    const nombre = `respuestas-dia-${String(n).padStart(2, "0")}.json`;
+    try {
+      const r = await api.guardarComo(
+        nombre,
+        () => api.exportar(n, mins, [...dominadas.nuevas]),
+        (ruta) => api.exportar(n, mins, [...dominadas.nuevas], ruta),
+      );
+      if (r) aviso = `Guardado: ${r}. Pégalo en el chat con Claude o Cursor y pide que lo corrijan.`;
+    } catch (e) {
+      aviso = `No se pudo exportar: ${e}`;
+    }
+  }
+
+  async function copiar() {
+    anotarTiempo();
+    const mins = Object.fromEntries(Object.entries(tiempos).map(([k, ms]) => [k, Math.round(ms / 60000)]));
+    await navigator.clipboard.writeText(await api.exportar(n, mins, [...dominadas.nuevas]));
+    aviso = "JSON copiado. Pégalo en el chat con Claude o Cursor.";
+  }
+
+  const rellenas = $derived(Object.values(respuestas).filter((v) => v.trim()).length);
+  const total = $derived(dia ? dia.ejercicios.reduce((s, b) => s + b.items.length, 0) : 0);
+</script>
+
+<svelte:window onclick={(e) => pop && !(e.target as HTMLElement).closest(".pop, .w") && cerrarPop()} onkeydown={(e) => e.key === "Escape" && cerrarPop()} />
+
+{#if error}
+  <p class="error">{error}</p>
+{:else if !dia}
+  <p class="sub">Cargando…</p>
+{:else}
+  <p class="sub" style="margin:0">Día {dia.dia} · {[dia.tipo, dia.tematica].filter(Boolean).join(" · ")} · foco: {dia.foco}</p>
+  <h1 class="titulo">{dia.titulo}</h1>
+
+  <nav class="steps">
+    <button class:on={paso === "intro"} onclick={() => ir("intro")}>1 · Antes de leer</button>
+    <button class:on={paso === "historia"} onclick={() => ir("historia")}>2 · Historia</button>
+    <button class:on={paso === "ejercicios"} disabled={!leido} title={leido ? "" : "Termina la historia primero"} onclick={() => ir("ejercicios")}>3 · Ejercicios</button>
+    <button disabled title="Llega con el issue #10">4 · Corrección</button>
+  </nav>
+
+  {#if paso === "intro"}
+    <div class="intro">
+      {#each dia.intro_es as p}
+        <p>{#each p.split("*") as trozo, i}{#if i % 2}<em>{trozo}</em>{:else}{trozo}{/if}{/each}</p>
+      {/each}
+      <button class="btn primary" onclick={() => ir("historia")}>Empezar la historia →</button>
+    </div>
+  {:else if paso === "historia"}
+    <div class="reading">
+      <div>
+        <article class="story" lang="tr">
+          {#each dia.historia as b}
+            {#if b.tipo === "parrafo"}
+              <p><Texto tokens={b.tokens} onpalabra={abrirPop} /></p>
+            {:else}
+              <figure>
+                {#if imagenes[b.src]}<img src={imagenes[b.src]} alt={b.alt ?? ""} />{:else}<div class="img-ph"></div>{/if}
+                {#if b.pie_tokens}<figcaption><Texto tokens={b.pie_tokens} onpalabra={abrirPop} /></figcaption>{:else if b.pie}<figcaption>{b.pie}</figcaption>{/if}
+              </figure>
+            {/if}
+          {/each}
+        </article>
+        <details class="trad">
+          <summary>Traducción · léela cuando hayas entendido el turco</summary>
+          {#each dia.historia as b}{#if b.tipo === "parrafo" && b.es}<p>{b.es}</p>{/if}{/each}
+        </details>
+        <div class="finish">
+          <button class="btn primary" onclick={terminarHistoria}>He terminado la historia → ejercicios</button>
+        </div>
+      </div>
+      <aside class="card vocab">
+        <h3>Kelimeler · {porAprender} por aprender</h3>
+        <p class="note" style="margin:0 0 8px">Marca las que ya dominas. Dejan de subrayarse y no saldrán en las listas de días siguientes.</p>
+        {#each vocab as v (v.lema)}
+          <div class="row" class:mastered={dominadas.tiene(v.lema)}>
+            <div><b>{v.lema}</b><span>{v.es}</span></div>
+            <button class="toggle" class:on={dominadas.tiene(v.lema)} aria-pressed={dominadas.tiene(v.lema)} aria-label="Dominada: {v.lema}" onclick={() => dominadas.toggle(v.lema, n)}><span class="switch"></span></button>
+          </div>
+        {/each}
+      </aside>
+    </div>
+  {:else}
+    <div class="ex">
+      <Ejercicios dia={n} bloques={dia.ejercicios} bind:respuestas />
+      <div class="actions">
+        <button class="btn primary" onclick={exportar}>⇩ Exportar respuestas (.json)</button>
+        <button class="btn" onclick={copiar}>Copiar JSON</button>
+        <span class="sub" style="margin:0">{rellenas} de {total} rellenas</span>
+      </div>
+      {#if aviso}<p class="note">{aviso}</p>{/if}
+    </div>
+  {/if}
+{/if}
+
+{#if pop && pop.t.lema}
+  {@const l = pop.t.lema}
+  <div class="pop" style="left:{pop.x}px; top:{pop.y}px" role="dialog" aria-label={l}>
+    <div class="lemma">{l}</div>
+    <div class="gram">{glosa.get(l) ?? pop.t.es}{pop.t.gram ? ` · aquí: ${pop.t.es} (${pop.t.gram})` : ""}</div>
+    <button class="toggle" class:on={dominadas.tiene(l)} aria-pressed={dominadas.tiene(l)} onclick={() => dominadas.toggle(l, n)}><span class="switch"></span>Ya la domino</button>
+    <p class="note" style="margin:10px 0 0">
+      {dominadas.tiene(l) ? "En tu diccionario. No se subraya ni sale en próximas listas." : glosa.has(l) ? "Está en la lista de vocabulario de hoy." : "No está en la lista de hoy."}
+    </p>
+  </div>
+{/if}
+
+<style>
+  .titulo { font-family: var(--read); font-size: 34px; }
+  .steps { display: flex; gap: 6px; margin: 6px 0 22px; }
+  .steps button { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 6px 14px; font-weight: 600; font-size: 13px; color: var(--ink-2); }
+  .steps button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .steps button:disabled { opacity: .45; cursor: not-allowed; }
+  .intro { font-family: var(--read); font-size: 18px; line-height: 1.7; max-width: 70ch; }
+  .intro em { font-style: normal; font-weight: 600; color: var(--accent); }
+  .reading { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+  .story { font-family: var(--read); font-size: 20px; line-height: 1.75; max-width: 68ch; }
+  .story p { margin: 0 0 1.1em; }
+  .story figure { margin: 8px 0 22px; }
+  .story img, .img-ph { width: 100%; max-height: 300px; height: 300px; object-fit: cover; border-radius: 12px; background: var(--surface-2); display: block; }
+  .story figcaption { font-size: 15px; color: var(--muted); font-style: italic; margin-top: 6px; }
+  .trad { font-family: var(--read); color: var(--ink-2); max-width: 68ch; margin: 10px 0 20px; }
+  .trad summary { font-family: var(--ui); cursor: pointer; color: var(--muted); font-size: 14px; }
+  .finish { margin-top: 10px; }
+  .vocab { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .row b { font-family: var(--read); font-weight: 600; font-size: 15px; }
+  .row span { color: var(--muted); display: block; font-size: 13px; }
+  .row.mastered b { text-decoration: line-through; color: var(--muted); }
+  .pop { position: absolute; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.18); padding: 12px 14px; width: 260px; font-size: 14px; }
+  .lemma { font-family: var(--read); font-size: 20px; font-weight: 600; }
+  .gram { color: var(--muted); font-size: 12px; margin: 2px 0 10px; }
+  .ex { max-width: 900px; }
+  .actions { display: flex; gap: 10px; align-items: center; position: sticky; bottom: 0; background: var(--bg); padding: 14px 0; border-top: 1px solid var(--line); margin-top: 20px; }
+</style>

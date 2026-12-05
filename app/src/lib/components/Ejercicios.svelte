@@ -1,0 +1,129 @@
+<script lang="ts">
+  import { api } from "$lib/api";
+  import type { BloqueEjercicios, Item } from "$lib/types";
+
+  let { dia, bloques, respuestas = $bindable() }: { dia: number; bloques: BloqueEjercicios[]; respuestas: Record<string, string> } = $props();
+
+  let ultimo: HTMLInputElement | null = null;
+  const timers: Record<string, ReturnType<typeof setTimeout>> = {};
+
+  function guardar(id: string, valor: string, inmediato = false) {
+    respuestas[id] = valor;
+    clearTimeout(timers[id]);
+    const f = () => api.guardarRespuesta(dia, id, valor);
+    inmediato ? f() : (timers[id] = setTimeout(f, 400));
+  }
+
+  function letra(ch: string) {
+    if (!ultimo) return;
+    ultimo.setRangeText(ch, ultimo.selectionStart ?? 0, ultimo.selectionEnd ?? 0, "end");
+    ultimo.dispatchEvent(new Event("input", { bubbles: true }));
+    ultimo.focus();
+  }
+
+  // Paradigma: «kalkmak · ben» → filas por verbo, columnas por persona.
+  function tablaParadigma(items: Item[]) {
+    const verbos = new Map<string, Item[]>();
+    for (const it of items) {
+      const [v] = it.enunciado.split(" · ");
+      if (!verbos.has(v)) verbos.set(v, []);
+      verbos.get(v)!.push(it);
+    }
+    const personas = [...new Set(items.map((i) => i.enunciado.split(" · ")[1]))];
+    return { verbos: [...verbos], personas };
+  }
+</script>
+
+<div class="teclado" aria-label="Letras turcas">
+  {#each "çğıöşüÇĞİÖŞÜ".split("") as ch}
+    <button type="button" class="btn" onmousedown={(e) => (e.preventDefault(), letra(ch))}>{ch}</button>
+  {/each}
+</div>
+
+{#each bloques as b}
+  <section class="card bloque">
+    <h3>{b.titulo}</h3>
+    {#if b.instruccion}<p class="instr">{b.instruccion}</p>{/if}
+
+    {#if b.bloque === "paradigma"}
+      {@const t = tablaParadigma(b.items)}
+      <div class="paradigma" style="grid-template-columns: 120px repeat({t.personas.length}, 1fr)">
+        <span></span>{#each t.personas as p}<span class="pers">{p}</span>{/each}
+        {#each t.verbos as [verbo, items]}
+          <span class="verbo">{verbo}</span>
+          {#each items as it}
+            <input lang="tr" spellcheck="false" autocomplete="off" aria-label={it.enunciado} value={respuestas[it.id] ?? ""}
+              onfocus={(e) => (ultimo = e.currentTarget)} oninput={(e) => guardar(it.id, e.currentTarget.value)} />
+          {/each}
+        {/each}
+      </div>
+    {:else if b.bloque === "comprension"}
+      {#each b.items as it, i}
+        <div class="mc">
+          <div class="q">{i + 1}. {it.enunciado}</div>
+          <div class="opts">
+            {#each it.opciones ?? [] as op, j}
+              {@const v = "abcdefgh"[j]}
+              <label class:on={respuestas[it.id] === v}>
+                <input type="radio" name={it.id} value={v} checked={respuestas[it.id] === v} onchange={() => guardar(it.id, v, true)} />
+                {v}) {op}
+              </label>
+            {/each}
+          </div>
+        </div>
+      {/each}
+    {:else if b.bloque === "cierre"}
+      <div class="cierre">
+        {#each b.items as it}
+          <label>
+            <span>{it.enunciado}{it.max ? ` (sobre ${it.max})` : ""}</span>
+            {#if it.opciones}
+              <select value={respuestas[it.id] ?? ""} onchange={(e) => guardar(it.id, e.currentTarget.value, true)}>
+                <option value="" disabled>Elige…</option>
+                {#each it.opciones as op}<option>{op}</option>{/each}
+              </select>
+            {:else}
+              <input type="number" min="0" max={it.max} step="0.5" value={respuestas[it.id] ?? ""} oninput={(e) => guardar(it.id, e.currentTarget.value)} />
+            {/if}
+          </label>
+        {/each}
+      </div>
+    {:else}
+      <div class="items" class:largo={b.bloque === "transformacion"}>
+        {#each b.items as it}
+          <label class="item">
+            <span class="q">{it.enunciado}</span>
+            <input lang="tr" spellcheck="false" autocomplete="off" value={respuestas[it.id] ?? ""}
+              onfocus={(e) => (ultimo = e.currentTarget)} oninput={(e) => guardar(it.id, e.currentTarget.value)} />
+          </label>
+        {/each}
+      </div>
+    {/if}
+  </section>
+{/each}
+
+<style>
+  .teclado { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 14px; position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 8px 0; }
+  .teclado .btn { padding: 4px 10px; font-family: var(--read); }
+  .bloque { margin-bottom: 16px; }
+  .bloque h3 { font-size: 16px; color: var(--ink); margin-bottom: 4px; }
+  .instr { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  input, select { font: 15px var(--read); padding: 6px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; }
+  input:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 28px; }
+  .items.largo { grid-template-columns: 1fr; }
+  .item { display: grid; grid-template-columns: 1fr 190px; gap: 10px; align-items: center; font-size: 14px; }
+  .items.largo .item { grid-template-columns: 1fr; gap: 4px; }
+  .q { color: var(--ink-2); }
+  .paradigma { display: grid; gap: 6px 8px; align-items: center; }
+  .pers { color: var(--muted); font-size: 12px; text-align: center; }
+  .verbo { font-family: var(--read); font-weight: 600; }
+  .mc { margin-bottom: 14px; }
+  .mc .q { font-family: var(--read); font-size: 16px; margin-bottom: 6px; color: var(--ink); }
+  .opts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .opts label { border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: 14px; }
+  .opts label.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .opts input { position: absolute; opacity: 0; width: 0; }
+  .cierre { display: grid; grid-template-columns: 200px 1fr; gap: 16px; }
+  .cierre label { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
+</style>

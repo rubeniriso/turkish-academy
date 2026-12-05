@@ -70,3 +70,9 @@ Tipos, en rotación: diálogo entre dos, rutina de un personaje, relato de algo 
 Temáticas, en orden: casa y mañana, comer y quedar, fin de semana, ciudad y transporte, compras, familia y visitas, un día de trabajo, condicionales, viaje corto.
 
 Los libros ya hechos en la raíz se quedan. No entran en las 1000 frases.
+
+## Corrección por JSON (app de escritorio)
+
+Cuando Rubén pega un `respuestas-dia-NN.json` en el chat, se corrige con `dia-NN/soluciones.json` (o `dias/NN/dia.json` cuando exista) y se devuelve un `correccion-dia-NN.json` con nota de 0 a 10. El formato exacto de los tres archivos está en [docs/formato-json.md](docs/formato-json.md). Las mismas reglas de niveles y fallos de arriba se aplican igual.
+
+Las palabras de `analitica/dominadas.json` no entran en el listado de vocabulario del día siguiente.

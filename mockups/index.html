@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Turkish Academy · mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #f6f4ef; --surface: #ffffff; --surface-2: #f0ede6; --ink: #1d2125; --ink-2: #4a5057; --muted: #7a7f86;
+  --line: #e3dfd6; --accent: #2f6b5a; --accent-ink: #ffffff; --accent-soft: #e3efe9;
+  --ok: #2e7d4f; --ok-soft: #e4f3ea; --bad: #b4432d; --bad-soft: #f9e6e1; --warn: #9a6a12;
+  --dots: #2f6b5a; --tip-bg: #1d2125; --tip-ink: #f6f4ef;
+  --l0: #e6ebe8; --l1: #c4d8cf; --l2: #8fbcab; --l3: #4f9580; --l4: #2f6b5a;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+  --ui: "Inter", system-ui, sans-serif; --read: "Literata", "Source Serif 4", Georgia, serif;
+}
+[data-theme="dark"] {
+  --bg: #131518; --surface: #1b1e22; --surface-2: #22262b; --ink: #e7e4dd; --ink-2: #c3c0b8; --muted: #8c9198;
+  --line: #2d3137; --accent: #7cc2a9; --accent-ink: #10231c; --accent-soft: #1f3129;
+  --ok: #73c491; --ok-soft: #1c2e23; --bad: #ec8d76; --bad-soft: #35211c; --warn: #e3b25c;
+  --dots: #7cc2a9; --tip-bg: #e7e4dd; --tip-ink: #131518;
+  --l0: #262b2f; --l1: #2b4a3f; --l2: #3c6d5c; --l3: #5a9b84; --l4: #8fd1b8;
+  --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+aside.nav { border-right: 1px solid var(--line); padding: 22px 14px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; height: 100vh; }
+.brand { font-weight: 700; letter-spacing: -.01em; padding: 0 10px 18px; display: flex; gap: 10px; align-items: center; }
+.brand .mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 14px; }
+.nav a { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; color: var(--ink-2); text-decoration: none; font-weight: 500; }
+.nav a:hover { background: var(--surface-2); }
+.nav a.on { background: var(--accent-soft); color: var(--ink); }
+.nav .spacer { flex: 1; }
+.theme-btn { display: flex; gap: 8px; align-items: center; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 10px; }
+main { padding: 28px 40px 60px; max-width: 1240px; }
+h1 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.grid2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-top: 16px; }
+.tile .num { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+.tile .lbl { color: var(--muted); font-size: 13px; }
+.bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 10px; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); color: var(--ink-2); }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.todo { background: var(--accent-soft); color: var(--accent); }
+.chip.wait { background: var(--surface-2); color: var(--warn); }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 8px 14px; border-radius: 9px; font-weight: 600; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.levels { display: grid; gap: 7px; }
+.lv-row { display: grid; grid-template-columns: 150px 1fr 82px; gap: 10px; align-items: center; font-size: 13px; }
+.lv-track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.lv-track i { height: 10px; border-radius: 3px; background: var(--l0); }
+.lv-track i.f0 { background: var(--l1); } .lv-track i.f1 { background: var(--l2); } .lv-track i.f2 { background: var(--l3); } .lv-track i.f3, .lv-track i.f4 { background: var(--l4); }
+.lv-name { color: var(--muted); text-align: right; }
+.heat { display: grid; grid-template-rows: repeat(7, 12px); grid-auto-flow: column; grid-auto-columns: 12px; gap: 3px; }
+.heat i { border-radius: 3px; background: var(--l0); }
+.heat i.h1 { background: var(--l1); } .heat i.h2 { background: var(--l2); } .heat i.h3 { background: var(--l3); } .heat i.h4 { background: var(--l4); }
+.legend { display: flex; gap: 4px; align-items: center; color: var(--muted); font-size: 12px; margin-top: 10px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.cefr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; }
+.cefr svg { width: 96px; height: 96px; }
+.cefr .ring-bg { stroke: var(--l0); } .cefr .ring { stroke: var(--accent); }
+.cefr b { display: block; font-size: 15px; } .cefr span { color: var(--muted); font-size: 12px; }
+.errs { display: grid; gap: 8px; }
+.err-row { display: grid; grid-template-columns: 140px 1fr 24px; gap: 10px; align-items: center; font-size: 13px; }
+.err-row .bar { margin: 0; height: 10px; } .err-row .bar i { background: var(--l3); }
+.spark { width: 100%; height: 90px; }
+.spark path.line { fill: none; stroke: var(--accent); stroke-width: 2; }
+.spark .grid { stroke: var(--line); }
+.spark text { fill: var(--muted); font-size: 11px; font-family: var(--ui); }
+.spark circle { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+/* days grid */
+.days { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.day { cursor: pointer; transition: transform .12s, border-color .12s; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; }
+.day:hover { transform: translateY(-2px); border-color: var(--accent); }
+.day .top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.day h4 { margin: 0; font-family: var(--read); font-size: 22px; font-weight: 600; }
+.day .meta { color: var(--ink-2); font-size: 13px; }
+.day .thumb { height: 96px; border-radius: 10px; background: var(--surface-2) center/cover no-repeat; }
+.day.demo { opacity: .78; }
+.filters { display: flex; gap: 8px; margin-bottom: 18px; align-items: center; }
+.filters .chip { cursor: pointer; padding: 5px 12px; }
+.filters .chip.on { background: var(--ink); color: var(--bg); }
+/* day view */
+.steps { display: flex; gap: 6px; margin: 6px 0 22px; }
+.steps button { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 6px 14px; font-weight: 600; font-size: 13px; color: var(--ink-2); }
+.steps button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.steps button.done::before { content: "✓ "; color: var(--ok); }
+.steps button:disabled { opacity: .45; cursor: not-allowed; }
+.reading { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+.story { font-family: var(--read); font-size: 20px; line-height: 1.75; max-width: 68ch; }
+.story h2 { font-size: 30px; margin: 0 0 14px; font-weight: 600; }
+.story p { margin: 0 0 1.1em; }
+.story figure { margin: 8px 0 22px; } .story img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px; }
+.story figcaption { font-size: 15px; color: var(--muted); font-style: italic; margin-top: 6px; }
+.w { position: relative; border-radius: 3px; cursor: pointer; }
+.w:hover { background: var(--accent-soft); }
+.w.v { text-decoration: underline dotted var(--dots); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.w .tip { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); background: var(--tip-bg); color: var(--tip-ink); font-family: var(--ui); font-size: 13px; line-height: 1.35; padding: 7px 10px; border-radius: 8px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .1s; z-index: 5; }
+.w .tip small { display: block; opacity: .7; font-size: 11px; }
+.w:hover .tip { opacity: 1; }
+body.popping .w .tip { opacity: 0; }
+.thumb.ph { display: grid; place-items: center; font-family: var(--read); font-size: 40px; color: var(--muted); opacity: .6; }
+.pop { position: absolute; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.18); padding: 12px 14px; width: 250px; font-family: var(--ui); font-size: 14px; }
+.pop .lemma { font-family: var(--read); font-size: 20px; font-weight: 600; }
+.pop .gram { color: var(--muted); font-size: 12px; margin: 2px 0 10px; }
+.toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+.switch { width: 34px; height: 20px; border-radius: 99px; background: var(--l0); position: relative; flex: none; transition: background .15s; border: 1px solid var(--line); }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: left .15s; }
+.on > .switch, .switch.on { background: var(--accent); border-color: var(--accent); }
+.on > .switch::after, .switch.on::after { left: 16px; }
+.vocab { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; }
+.vocab .row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.vocab .row b { font-family: var(--read); font-weight: 600; font-size: 15px; } .vocab .row span { color: var(--muted); display: block; font-size: 13px; }
+.vocab .row.mastered b { text-decoration: line-through; color: var(--muted); }
+.note { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; color: var(--ink-2); font-size: 13px; }
+.intro { font-family: var(--read); font-size: 18px; line-height: 1.7; max-width: 70ch; }
+.intro em { font-style: normal; font-weight: 600; color: var(--accent); }
+.finish { display: flex; gap: 12px; align-items: center; margin-top: 10px; }
+/* exercises */
+.ex { max-width: 860px; }
+.block { margin-bottom: 18px; }
+.block h3 { font-size: 16px; color: var(--ink); }
+.items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; }
+.item { display: grid; grid-template-columns: 1fr 170px 22px; gap: 10px; align-items: center; font-size: 14px; }
+.item .q { color: var(--ink-2); }
+.item input, select { font: 15px var(--read); padding: 6px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; }
+.item input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.item.ok input { border-color: var(--ok); background: var(--ok-soft); }
+.item.bad input { border-color: var(--bad); background: var(--bad-soft); text-decoration: line-through; }
+.item .mk { font-weight: 700; } .item.ok .mk { color: var(--ok); } .item.bad .mk { color: var(--bad); }
+.item .fix { grid-column: 1 / -1; font-size: 13px; color: var(--bad); margin-top: -4px; }
+.mc { display: grid; gap: 8px; } .mc .q { font-family: var(--read); font-size: 16px; }
+.mc .opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.mc label { border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: 14px; }
+.mc input { display: none; } .mc input:checked + span { color: var(--accent); font-weight: 600; }
+.mc label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.actions { display: flex; gap: 10px; align-items: center; position: sticky; bottom: 0; background: var(--bg); padding: 14px 0; border-top: 1px solid var(--line); margin-top: 20px; }
+.score { display: flex; gap: 18px; align-items: center; }
+.score .big { font-size: 44px; font-weight: 700; letter-spacing: -.03em; color: var(--accent); }
+pre.json { background: var(--surface-2); border-radius: 10px; padding: 12px; font-size: 12px; overflow: auto; max-height: 260px; }
+.demo-badge { position: fixed; right: 16px; bottom: 16px; font-size: 12px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.hidden { display: none !important; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.search { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 8px 12px; width: 280px; color: var(--ink); font: inherit; }
+table.voc { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.voc th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding: 8px; border-bottom: 1px solid var(--line); }
+table.voc td { padding: 9px 8px; border-bottom: 1px solid var(--line); }
+table.voc td b { font-family: var(--read); font-size: 16px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="nav">
+    <div class="brand"><span class="mark">TA</span>Turkish Academy</div>
+    <a href="#dashboard" data-v="dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg> Panel</a>
+    <a href="#dias" data-v="dias"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Días</a>
+    <a href="#dia" data-v="dia"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg> Día de hoy</a>
+    <a href="#vocab" data-v="vocab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg> Vocabulario</a>
+    <div class="spacer"></div>
+    <button class="theme-btn" id="themeBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> <span>Modo oscuro</span></button>
+  </aside>
+  <main>
+    <!-- DASHBOARD -->
+    <section id="v-dashboard">
+      <h1>Hoş geldin, Rubén</h1>
+      <p class="sub">B1 → C1 · foco actual: <b>armonía vocálica</b> (medio)</p>
+      <div class="grid4">
+        <div class="card tile"><div class="num">6 días</div><div class="lbl">Racha actual · récord 11</div></div>
+        <div class="card tile"><div class="num">8,1</div><div class="lbl">Nota media (7 días)</div></div>
+        <div class="card tile"><div class="num">40 / 1000</div><div class="lbl">Frases de historia</div><div class="bar"><i style="width:4%"></i></div></div>
+        <div class="card tile"><div class="num" id="domCount">0</div><div class="lbl">Palabras dominadas</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Nivel por punto de gramática</h3>
+          <div class="levels" id="levels"></div>
+          <div class="legend">desconocido <i style="background:var(--l0)"></i><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i> dominado</div>
+        </div>
+        <div style="display:grid; gap:16px">
+          <div class="card">
+            <h3>Camino a C1 · casillas «puedo…» cumplidas</h3>
+            <div class="cefr" id="cefr"></div>
+          </div>
+          <div class="card">
+            <h3>Nota por día</h3>
+            <svg class="spark" id="spark" viewBox="0 0 400 90" preserveAspectRatio="none"></svg>
+          </div>
+          <div class="card">
+            <h3>Errores más frecuentes · 4 semanas</h3>
+            <div class="errs" id="errs"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid2" style="grid-template-columns: 1fr 1fr">
+        <div class="card">
+          <h3>Minutos de estudio · últimas 20 semanas</h3>
+          <div class="heat" id="heat"></div>
+          <div class="legend">menos <i style="background:var(--l0)"></i><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i> más</div>
+        </div>
+        <div class="card">
+          <h3>Seguir donde lo dejaste</h3>
+          <p style="font-family:var(--read); font-size:22px; margin:0 0 4px; font-weight:600">Día 1 · Sabah</p>
+          <p class="sub" style="margin-bottom:14px">Rutina · casa y mañana · historia leída, faltan los ejercicios</p>
+          <a class="btn primary" href="#dia" style="text-decoration:none">Continuar →</a>
+          <p class="note" style="margin-top:16px">Comprensión lectora: consultaste 9 de 112 palabras (92 % sin ayuda).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAYS GRID -->
+    <section id="v-dias" class="hidden">
+      <div class="toolbar"><div><h1>Días</h1><p class="sub">Del más reciente al más antiguo</p></div></div>
+      <div class="filters"><span class="chip on">Todos</span><span class="chip">Pendientes</span><span class="chip">Por corregir</span><span class="chip">Corregidos</span></div>
+      <div class="days" id="days"></div>
+    </section>
+
+    <!-- DAY VIEW -->
+    <section id="v-dia" class="hidden">
+      <p class="sub" style="margin:0">Día 1 · rutina de un personaje · casa y mañana · foco: armonía vocálica</p>
+      <h1 style="font-family:var(--read); font-size:34px">Sabah</h1>
+      <div class="steps" id="steps">
+        <button data-s="intro">1 · Antes de leer</button>
+        <button data-s="historia">2 · Historia</button>
+        <button data-s="ejercicios">3 · Ejercicios</button>
+        <button data-s="correccion">4 · Corrección</button>
+      </div>
+
+      <div data-step="intro" class="intro">
+        <p>Un turco no elige la vocal del sufijo en una tabla. Oye la última vocal de la palabra y el sufijo se pone de su lado. Si la palabra suena atrás, el sufijo suena atrás. Si suena adelante, el sufijo suena adelante.</p>
+        <p>Atrás: a, ı, o, u. Adelante: e, i, ö, ü. <em>Evde</em> es «en casa» porque <em>ev</em> acaba en e. <em>Okulda</em> sería «en la escuela» porque <em>okul</em> acaba en u.</p>
+        <p>Tras p, ç, t o k, la d del sufijo se escribe t: <em>buçukta</em>, <em>mutfakta</em>, <em>yataktan</em>. Y la k final se ablanda en ğ ante vocal: <em>mutfak</em> → <em>mutfağa</em>.</p>
+        <button class="btn primary" data-go="historia">Empezar la historia →</button>
+      </div>
+
+      <div data-step="historia" class="reading hidden">
+        <div>
+          <article class="story" lang="tr" id="story"></article>
+          <div class="finish"><button class="btn primary" id="finishStory">He terminado la historia → ejercicios</button><span class="sub" style="margin:0">La traducción completa está al final, plegada.</span></div>
+        </div>
+        <div class="card vocab">
+          <h3>Kelimeler · <span id="vcount"></span></h3>
+          <p class="note" style="margin:0 0 8px">Marca las que ya dominas. Dejan de subrayarse y no saldrán en las listas de días siguientes.</p>
+          <div id="vlist"></div>
+        </div>
+      </div>
+
+      <div data-step="ejercicios" class="ex hidden" id="ex"></div>
+
+      <div data-step="correccion" class="ex hidden" id="corr"></div>
+    </section>
+
+    <!-- VOCAB -->
+    <section id="v-vocab" class="hidden">
+      <div class="toolbar"><div><h1>Vocabulario</h1><p class="sub">Todas las palabras de las listas. Las dominadas forman tu diccionario y ya no se subrayan.</p></div><input class="search" placeholder="Buscar en turco o en español…" id="vsearch" /></div>
+      <div class="filters" id="vfilters"><span class="chip on" data-f="all">Todas</span><span class="chip" data-f="learn">Por aprender</span><span class="chip" data-f="dom">Dominadas</span></div>
+      <div class="card"><table class="voc"><thead><tr><th>Palabra</th><th>Español</th><th>Visto en</th><th>Consultas</th><th>Dominada</th></tr></thead><tbody id="vtable"></tbody></table></div>
+    </section>
+  </main>
+</div>
+<div class="pop hidden" id="pop"></div>
+<div class="demo-badge">Mockup · datos de ejemplo salvo el día 1</div>
+
+<script>
+// ---------- datos ----------
+const VOCAB = [["alarm","alarma"],["anahtar","llave"],["ayna","espejo"],["banyo","baño"],["bardak","vaso"],["bırakmak","dejar"],["binmek","subir (a un vehículo)"],["çanta","bolso"],["çorap","calcetín"],["dağınık","revuelto"],["demek","decir"],["durak","parada"],["ekmek","pan"],["elbise","ropa"],["erken","temprano"],["fırçalamak","cepillar"],["gömlek","camisa"],["gülümsemek","sonreír"],["günaydın","buenos días"],["havlu","toalla"],["hazır","listo"],["ışık","luz"],["inmek","bajar"],["kahvaltı","desayuno"],["kalın","grueso"],["kalkmak","levantarse"],["kapatmak","cerrar, apagar"],["masa","mesa"],["merdiven","escalera"],["mont","chaqueta"],["mutfak","cocina"],["ofis","oficina"],["oturmak","sentarse"],["pantolon","pantalón"],["pencere","ventana"],["peynir","queso"],["rüzgâr","viento"],["saç","pelo"],["sakin","tranquilo"],["sandalye","silla"],["tabak","plato"],["taramak","peinar"],["telefon","teléfono"],["toplamak","recoger"],["yastık","almohada"],["yatak","cama"],["yatmak","acostarse"],["yetmek","bastar"],["yıkamak","lavar"],["yorgun","cansado"],["zeytin","aceituna"]];
+const VSET = new Set(VOCAB.map(v => v[0]));
+// forma → [lema, español en contexto, gramática]
+const D = {
+ "her":["her","cada"],"sabah":["sabah","mañana"],"erken":["erken","temprano"],"kalkarım":["kalkmak","me levanto","aoristo · 1.ª sg."],"ama":["ama","pero"],"bugün":["bugün","hoy"],"biraz":["biraz","un poco"],"yorgunum":["yorgun","estoy cansado","+ -(y)Im · 1.ª sg."],"çünkü":["çünkü","porque"],"dün":["dün","ayer"],"akşam":["akşam","tarde, noche"],"kitap":["kitap","libro"],"okudum":["okumak","leí","-di · 1.ª sg."],"ve":["ve","y"],"geç":["geç","tarde"],"yattım":["yatmak","me acosté","-di · 1.ª sg."],
+ "saat":["saat","hora; a las"],"sekiz":["sekiz","ocho"],"buçukta":["buçuk","y media (a las)","locativo · t tras k sorda"],"kalkıyorum":["kalkmak","me levanto","-iyor · a → ı"],"gözlerimi":["göz","mis ojos","plural + posesivo + acusativo"],"açıyorum":["açmak","abro; enciendo","-iyor"],"alarmı":["alarm","la alarma","acusativo"],"kapatıyorum":["kapatmak","cierro; apago","-iyor"],"yataktan":["yatak","de la cama","ablativo · t tras k sorda"],"çıkabiliyorum":["çıkmak","puedo salir","-ebil + -iyor"],"kalmayacağım":["kalmak","no voy a quedarme (llegar tarde)","-me + -ecek · 1.ª sg."],
+ "odam":["oda","mi habitación","posesivo 1.ª sg."],"soğuk":["soğuk","frío"],"pencere":["pencere","ventana"],"açık":["açık","abierta"],"pencereyi":["pencere","la ventana","acusativo · y de unión"],"ışığı":["ışık","la luz","acusativo · k → ğ"],"sonra":["sonra","luego"],"banyoya":["banyo","al baño","dativo · y de unión"],"gidiyorum":["gitmek","voy","-iyor · t → d"],
+ "banyoda":["banyo","en el baño","locativo"],"su":["su","agua"],"var":["var","hay"],"havlu":["havlu","toalla"],"da":["da","también"],"de":["de","también"],"hazır":["hazır","lista"],"önce":["önce","primero"],"dişlerimi":["diş","mis dientes","plural + posesivo + acusativo"],"fırçalıyorum":["fırçalamak","cepillo","-iyor"],"yüzümü":["yüz","mi cara","posesivo + acusativo · ü"],"yıkıyorum":["yıkamak","lavo","-iyor · a → ı"],"saçım":["saç","mi pelo","posesivo 1.ª sg."],"dağınık":["dağınık","revuelto"],"yastıkta":["yastık","en la almohada","locativo · t tras k"],"uyudum":["uyumak","dormí","-di · u"],"saçımı":["saç","mi pelo","posesivo + acusativo"],"tarıyorum":["taramak","peino","-iyor"],"aynaya":["ayna","al espejo","dativo · y de unión"],"bakıyorum":["bakmak","miro","-iyor"],"aynada":["ayna","en el espejo","locativo"],"yüzüm":["yüz","mi cara","posesivo 1.ª sg."],"yorgun":["yorgun","cansada"],"iyiyim":["iyi","estoy bien","-(y)Im"],"elbiselerim":["elbise","mi ropa","plural + posesivo"],"sandalyede":["sandalye","en la silla","locativo"],"duruyor":["durmak","está (colocada)","-iyor · 3.ª sg."],"gömleğimi":["gömlek","mi camisa","posesivo + acusativo · k → ğ"],"pantolonumu":["pantolon","mi pantalón","posesivo + acusativo · u"],"giyiyorum":["giymek","me pongo","-iyor"],"çoraplarım":["çorap","mis calcetines","plural + posesivo"],"yerde":["yer","en el suelo","locativo"],"onları":["onlar","los","acusativo"],"yer":["yer","el suelo"],"mutfağa":["mutfak","a la cocina","dativo · k → ğ"],
+ "mutfakta":["mutfak","en la cocina","locativo · t tras k"],"çay":["çay","té"],"kahve":["kahve","café"],"yok":["yok","no hay"],"içerim":["içmek","bebo","aoristo · 1.ª sg."],"bir":["bir","un"],"bardak":["bardak","vaso"],"içiyorum":["içmek","bebo","-iyor"],"ekmek":["ekmek","pan"],"kesiyorum":["kesmek","corto","-iyor"],"peyniri":["peynir","el queso","acusativo"],"tabağa":["tabak","al plato","dativo · k → ğ"],"koyuyorum":["koymak","pongo","-iyor · o → u"],"peynir":["peynir","queso"],"yiyorum":["yemek","como","-iyor"],"zeytini":["zeytin","la aceituna","acusativo"],"kahvaltıda":["kahvaltı","en el desayuno","locativo"],"zeytin":["zeytin","aceituna"],"severim":["sevmek","me gusta","aoristo · 1.ª sg."],"çayım":["çay","mi té","posesivo 1.ª sg."],"sıcak":["sıcak","caliente"],"güzel":["güzel","rico, bonito"],"daha":["daha","más, otro"],"istiyorum":["istemek","quiero","-iyor"],"dokuz":["dokuz","nueve"],"oluyor":["olmak","se hacen (las nueve)","-iyor"],"kahvaltım":["kahvaltı","mi desayuno","posesivo 1.ª sg."],"bitti":["bitmek","terminó","-di"],"tabağı":["tabak","el plato","acusativo · k → ğ"],"masaya":["masa","en la mesa (a la mesa)","dativo · y de unión"],"bardağı":["bardak","el vaso","acusativo · k → ğ"],"oraya":["ora","allí","dativo"],"bırakıyorum":["bırakmak","dejo","-iyor"],"mutfağı":["mutfak","la cocina","acusativo · k → ğ"],"topluyorum":["toplamak","recojo","-iyor · a → u"]
+};
+const STORY = [
+ "Her sabah erken kalkarım, ama bugün biraz yorgunum, çünkü dün akşam kitap okudum ve geç yattım. Saat sekiz buçukta kalkıyorum, gözlerimi açıyorum ve alarmı kapatıyorum. Yataktan çıkabiliyorum, çünkü bugün geç kalmayacağım. Odam soğuk, çünkü pencere açık. Pencereyi kapatıyorum ve ışığı açıyorum. Sonra banyoya gidiyorum.",
+ "IMG:../dia-01/images/kalkiyor.jpg|Saat sekiz buçukta kalkıyorum.",
+ "Banyoda su var ve havlu da hazır. Önce dişlerimi fırçalıyorum, sonra yüzümü yıkıyorum. Saçım dağınık, çünkü yastıkta uyudum. Saçımı tarıyorum ve aynaya bakıyorum. Aynada yüzüm yorgun ama iyiyim. Elbiselerim sandalyede duruyor. Gömleğimi ve pantolonumu giyiyorum. Çoraplarım yerde ve onları da giyiyorum, çünkü yer soğuk. Sonra mutfağa gidiyorum.",
+ "Mutfakta çay var, kahve yok. Her sabah çay içerim ve bugün de bir bardak çay içiyorum. Ekmek kesiyorum ve peyniri tabağa koyuyorum. Ekmek ve peynir yiyorum, zeytini de yiyorum, çünkü kahvaltıda zeytin severim. Çayım sıcak ve güzel. Bir bardak daha istiyorum ama saat dokuz oluyor. Kahvaltım bitti ve tabağı masaya koyuyorum, bardağı da oraya bırakıyorum, sonra mutfağı topluyorum.",
+ "IMG:../dia-01/images/kahvalti.jpg|Ekmek ve peynir yiyorum, zeytini de yiyorum."
+];
+const LEVELS = ["desconocido","difícil","medio","fácil","dominado"];
+const PROG = {"armonía vocálica":2,"-iyor":3,"aoristo":2,"-di":3,"-ecek":2,"-miş":0,"acusativo":2,"dativo":3,"locativo":2,"ablativo":2,"genitivo":2,"posesivos":2,"izafet":1,"-ebil":2,"-meli":0,"condicional -se":0,"relativo -dik":0,"pasiva":0};
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let mastered = new Set(lsGet("ta-mastered") || []);
+const saveMastered = () => { lsSet("ta-mastered", [...mastered]); document.getElementById("domCount").textContent = mastered.size + 138; };
+const trLower = s => s.replace(/I/g, "ı").replace(/İ/g, "i").toLocaleLowerCase("tr");
+
+// ---------- tema ----------
+const themeBtn = document.getElementById("themeBtn");
+function setTheme(t) { document.documentElement.dataset.theme = t; themeBtn.querySelector("span").textContent = t === "dark" ? "Modo claro" : "Modo oscuro"; lsSet("ta-theme", t); }
+setTheme(new URLSearchParams(location.search).get("theme") || lsGet("ta-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+themeBtn.onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+// ---------- dashboard ----------
+document.getElementById("levels").innerHTML = Object.entries(PROG).map(([k, l]) =>
+  `<div class="lv-row" title="${k}: ${LEVELS[l]}"><span>${k}</span><span class="lv-track">${[0,1,2,3,4].map(i => `<i class="${i <= l && l > 0 ? "f" + Math.min(l - 1, 3) : ""}"></i>`).join("")}</span><span class="lv-name">${LEVELS[l]}</span></div>`).join("");
+document.getElementById("cefr").innerHTML = [["B1", 46, "23 de 50"], ["B2", 12, "5 de 42"], ["C1", 0, "0 de 38"]].map(([n, p, t]) => {
+  const c = 2 * Math.PI * 40;
+  return `<div><svg viewBox="0 0 96 96"><circle class="ring-bg" cx="48" cy="48" r="40" fill="none" stroke-width="8"/><circle class="ring" cx="48" cy="48" r="40" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c * p / 100} ${c}" transform="rotate(-90 48 48)"/><text x="48" y="54" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor" font-family="Inter">${p}%</text></svg><b>${n}</b><span>${t}</span></div>`;
+}).join("");
+const ERR = [["consonante sorda", 9], ["vocal de atrás", 6], ["buffer y", 4], ["vocal de delante", 3], ["persona del verbo", 1]];
+document.getElementById("errs").innerHTML = ERR.map(([k, n]) => `<div class="err-row" title="${k}: ${n}"><span>${k}</span><span class="bar"><i style="width:${n / 9 * 100}%"></i></span><b>${n}</b></div>`).join("");
+(function spark() {
+  const notas = [6.5, 7.0, 7.8, 7.2, 8.4, 8.0, 8.6, 8.1, 8.9, 8.5], W = 400, H = 90, x = i => 10 + i * (W - 20) / (notas.length - 1), y = v => H - 12 - (v - 5) / 5 * (H - 24);
+  let s = [5, 7.5, 10].map(v => `<line class="grid" x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${W - 2}" y="${y(v) - 3}" text-anchor="end">${v}</text>`).join("");
+  s += `<path class="line" d="${notas.map((v, i) => (i ? "L" : "M") + x(i) + " " + y(v)).join(" ")}"/>`;
+  s += notas.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5"><title>Día ${i + 1}: ${v}</title></circle>`).join("");
+  document.getElementById("spark").innerHTML = s;
+})();
+document.getElementById("heat").innerHTML = Array.from({ length: 140 }, (_, i) => { const r = Math.sin(i * 12.9898) * 43758.5453 % 1, v = i < 96 ? 0 : Math.abs(r) < .15 ? 0 : 1 + Math.floor(Math.abs(r) * 4); return `<i class="h${Math.min(v, 4)}" title="${v ? 30 + v * 20 : 0} min"></i>`; }).join("");
+
+// ---------- grid de días ----------
+const DAYS = [
+  [12, "Hafta sonu planı", "propuesta y plan · fin de semana", "-ecek", "todo"],
+  [11, "Annemle telefonda", "diálogo · familia y visitas", "-ecek", "wait"],
+  [10, "Pazarda", "descripción · compras", "-di", "ok", 8.9],
+  [9, "Dün akşam", "relato · comer y quedar", "-di", "ok", 8.5],
+  [8, "Mesajlar", "mensajes cortos · comer y quedar", "aoristo", "ok", 8.1],
+  [7, "Her cumartesi", "rutina · fin de semana", "aoristo", "ok", 8.6],
+  [6, "Kafede", "diálogo · comer y quedar", "-iyor", "ok", 8.0],
+  [5, "Yeni ev", "descripción · casa y mañana", "-iyor", "ok", 8.4],
+  [4, "Otobüs durağı", "relato · ciudad y transporte", "armonía vocálica", "ok", 7.2],
+  [3, "Sena'nın mesajı", "mensajes cortos · casa y mañana", "armonía vocálica", "ok", 7.8],
+  [2, "Akşam yemeği", "diálogo · comer y quedar", "armonía vocálica", "ok", 7.0],
+  [1, "Sabah", "rutina · casa y mañana", "armonía vocálica", "todo", null, "../dia-01/images/kalkiyor.jpg"],
+];
+const st = { todo: ["todo", "Pendiente"], wait: ["wait", "Por corregir"], ok: ["ok", "Corregido"] };
+document.getElementById("days").innerHTML = DAYS.map(([n, t, m, f, s, nota, img]) => {
+  const date = new Date(2026, 11, 5 + n - 1).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+  return `<a class="card day ${n === 1 ? "" : "demo"}" href="${n === 1 ? "#dia" : "#dias"}">
+    <div class="top"><span>Día ${n} · ${date}</span><span class="chip ${st[s][0]}">${s === "ok" ? "✓ " + String(nota).replace(".", ",") : st[s][1]}</span></div>
+    ${img ? `<div class="thumb" style="background-image:url(${img})"></div>` : `<div class="thumb ph">${n}</div>`}
+    <h4>${t}</h4><div class="meta">${m}</div><div class="meta" style="color:var(--muted)">Foco: ${f}</div></a>`;
+}).join("");
+
+// ---------- historia ----------
+const pop = document.getElementById("pop");
+function renderStory() {
+  const html = ["<h2>Sabah</h2>"];
+  for (const p of STORY) {
+    if (p.startsWith("IMG:")) { const [src, cap] = p.slice(4).split("|"); html.push(`<figure><img src="${src}" alt=""><figcaption>${cap}</figcaption></figure>`); continue; }
+    html.push("<p>" + p.replace(/[\p{L}'’]+/gu, w => {
+      const e = D[trLower(w)]; if (!e) return w;
+      const [lema, es, gram] = e, isV = VSET.has(lema) && !mastered.has(lema);
+      return `<span class="w${isV ? " v" : ""}" data-l="${lema}" data-f="${trLower(w)}">${w}<span class="tip">${es}<small>${lema}${gram ? " · " + gram : ""}</small></span></span>`;
+    }) + "</p>");
+  }
+  document.getElementById("story").innerHTML = html.join("");
+}
+function renderVocab() {
+  const list = VOCAB.slice().sort((a, b) => a[0].localeCompare(b[0], "tr"));
+  document.getElementById("vcount").textContent = `${list.filter(v => !mastered.has(v[0])).length} por aprender`;
+  document.getElementById("vlist").innerHTML = list.map(([l, es]) => `<div class="row ${mastered.has(l) ? "mastered" : ""}"><div><b>${l}</b><span>${es}</span></div><label class="toggle ${mastered.has(l) ? "on" : ""}" title="Dominada" data-t="${l}"><span class="switch"></span></label></div>`).join("");
+  const q = trLower(document.getElementById("vsearch").value || ""), f = document.querySelector("#vfilters .on").dataset.f;
+  document.getElementById("vtable").innerHTML = list.filter(([l, es]) => (!q || l.includes(q) || es.includes(q)) && (f === "all" || (f === "dom") === mastered.has(l))).map(([l, es], i) =>
+    `<tr><td><b>${l}</b></td><td>${es}</td><td>Día 1</td><td>${(l.length * 7) % 5}</td><td><label class="toggle ${mastered.has(l) ? "on" : ""}" data-t="${l}"><span class="switch"></span></label></td></tr>`).join("");
+}
+function toggleMastered(l) { mastered.has(l) ? mastered.delete(l) : mastered.add(l); saveMastered(); renderStory(); renderVocab(); }
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-t]"); if (t) { toggleMastered(t.dataset.t); if (!pop.classList.contains("hidden")) showPop(pop._el); return; }
+  const w = e.target.closest(".w"); if (w) { showPop(w); e.stopPropagation(); return; }
+  if (!e.target.closest(".pop")) { pop.classList.add("hidden"); document.body.classList.remove("popping"); }
+});
+function showPop(w) {
+  const l = w.dataset.l, [, es, gram] = D[w.dataset.f], vg = VOCAB.find(v => v[0] === l);
+  pop._el = document.querySelector(`.w[data-f="${w.dataset.f}"]`) || w;
+  pop.innerHTML = `<div class="lemma">${l}</div><div class="gram">${vg ? vg[1] : es}${gram ? " · aquí: " + es + " (" + gram + ")" : ""}</div>
+    <label class="toggle ${mastered.has(l) ? "on" : ""}" data-t="${l}"><span class="switch"></span>Ya la domino</label>
+    <p class="note" style="margin:10px 0 0">${mastered.has(l) ? "En tu diccionario. No se subraya ni sale en próximas listas." : VSET.has(l) ? "Está en la lista de vocabulario de hoy." : "No está en la lista de hoy."}</p>`;
+  const r = pop._el.getBoundingClientRect();
+  pop.style.left = Math.min(r.left + scrollX, innerWidth - 270) + "px"; pop.style.top = r.bottom + scrollY + 8 + "px"; pop.classList.remove("hidden"); document.body.classList.add("popping");
+}
+
+// ---------- ejercicios ----------
+const EX = [
+  { titulo: "1. Sufijo suelto · locativo", items: [["loc_ev", "ev + locativo", "evde"], ["loc_mutfak", "mutfak + locativo", "mutfakta"], ["loc_yastik", "yastık + locativo", "yastıkta"], ["loc_otobus", "otobüs + locativo", "otobüste"], ["loc_banyo", "banyo + locativo", "banyoda"], ["loc_bucuk", "buçuk + locativo", "buçukta"]] },
+  { titulo: "2. Paradigma de -yor · kalkmak", items: [["para_kalk_1", "ben", "kalkıyorum"], ["para_kalk_2", "sen", "kalkıyorsun"], ["para_kalk_3", "o", "kalkıyor"], ["para_kalk_4", "biz", "kalkıyoruz"], ["para_kalk_5", "siz", "kalkıyorsunuz"], ["para_kalk_6", "onlar", "kalkıyorlar"]] },
+];
+const MC = [["preg_01", "Rubén bugün saat kaçta kalkıyor?", ["Yedide", "Sekiz buçukta", "Dokuzda", "On birde"], 1], ["preg_02", "Mutfakta ne yok?", ["Çay", "Ekmek", "Kahve", "Peynir"], 2]];
+const answers = lsGet("ta-answers") || {};
+function renderEx() {
+  document.getElementById("ex").innerHTML = `
+    <div class="card block"><h3>Comprensión</h3>${MC.map(([id, q, o]) => `<div class="mc" style="margin-bottom:14px"><div class="q">${q}</div><div class="opts">${o.map((x, i) => `<label><input type="radio" name="${id}" value="${"abcd"[i]}" ${answers[id] === "abcd"[i] ? "checked" : ""}><span>${"abcd"[i]}) ${x}</span></label>`).join("")}</div></div>`).join("")}</div>
+    ${EX.map(b => `<div class="card block"><h3>${b.titulo}</h3><div class="items">${b.items.map(([id, q]) => `<div class="item" data-id="${id}"><span class="q">${q}</span><input lang="tr" spellcheck="false" name="${id}" value="${answers[id] || ""}"><span class="mk"></span></div>`).join("")}</div></div>`).join("")}
+    <div class="card block"><h3>Cierre</h3><div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px"><label>¿Cómo te ves?<select name="cierre">${["perdido", "lo reconozco", "lo uso con pausas", "estoy a gusto"].map(c => `<option ${answers.cierre === c ? "selected" : ""}>${c}</option>`).join("")}</select></label><label>Turco a mano: ÇĞIİÖŞÜ con <kbd>Alt Gr</kbd> o los botones<div style="display:flex; gap:4px; margin-top:4px">${"çğıöşü".split("").map(c => `<button class="btn" type="button" data-ch="${c}" style="padding:4px 10px">${c}</button>`).join("")}</div></label></div></div>
+    <div class="actions"><button class="btn primary" id="exportBtn">⇩ Exportar respuestas (.json)</button><button class="btn" id="importBtn">⇧ Importar corrección</button><span class="sub" style="margin:0">Pega el JSON en el chat con Claude o Cursor y devuelven <code>correccion-dia-01.json</code>.</span></div>`;
+}
+let lastInput = null;
+document.addEventListener("focusin", e => { if (e.target.matches(".item input")) lastInput = e.target; });
+document.addEventListener("input", e => { if (e.target.name) { answers[e.target.name] = e.target.value; lsSet("ta-answers", answers); } });
+document.addEventListener("change", e => { if (e.target.name) { answers[e.target.name] = e.target.value; lsSet("ta-answers", answers); } });
+document.addEventListener("mousedown", e => { const b = e.target.closest("[data-ch]"); if (b && lastInput) { e.preventDefault(); lastInput.setRangeText(b.dataset.ch, lastInput.selectionStart, lastInput.selectionEnd, "end"); lastInput.dispatchEvent(new Event("input", { bubbles: true })); } });
+function exportJSON() {
+  const out = { formato: "turkish-academy/respuestas@1", dia: 1, exportado: new Date().toISOString(), tiempos_min: { intro: 14, historia: 27, comprension: 12, drill: 31 }, cierre: answers.cierre || "lo uso con pausas", respuestas: Object.fromEntries(Object.entries(answers).filter(([k]) => k !== "cierre")), dominadas_nuevas: [...mastered] };
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: "application/json" })); a.download = "respuestas-dia-01.json"; a.click();
+}
+function importCorr() {
+  const all = EX.flatMap(b => b.items), items = {};
+  let ok = 0;
+  for (const [id, , sol] of all) { const g = (answers[id] || "").trim().toLocaleLowerCase("tr"); if (g === sol) { items[id] = { ok: true }; ok++; } else items[id] = { ok: false, dada: g || "—", correcta: sol, comentario: sol.match(/t[ae]$/) ? "Tras consonante sorda, el locativo lleva t." : "La vocal sigue a la última vocal de la raíz." }; }
+  MC.forEach(([id, , , c]) => { if (answers[id] === "abcd"[c]) ok++; });
+  const total = all.length + MC.length, nota = Math.round(ok / total * 100) / 10;
+  for (const [id, r] of Object.entries(items)) { const el = document.querySelector(`.item[data-id="${id}"]`); el.classList.add(r.ok ? "ok" : "bad"); el.querySelector(".mk").textContent = r.ok ? "✓" : "✗"; if (!r.ok) el.insertAdjacentHTML("beforeend", `<div class="fix">→ <b>${r.correcta}</b>. ${r.comentario}</div>`); }
+  const corr = { formato: "turkish-academy/correccion@1", dia: 1, corregido_por: "claude", nota, aciertos: ok, total, error_mas_frecuente: "consonante sorda", siguiente_foco: "armonía vocálica", items };
+  document.getElementById("corr").innerHTML = `<div class="card"><div class="score"><div class="big">${String(nota).replace(".", ",")}</div><div><b>${ok} de ${total} bien</b><div class="sub" style="margin:0">Error más frecuente: consonante sorda · Mañana sigue el foco: armonía vocálica</div></div></div>
+    <p class="note" style="margin-top:14px">«La vocal sale sola; falla la t tras consonante sorda. Mañana el drill repite locativo y ablativo tras p, ç, t, k.» · Claude</p>
+    <details><summary class="sub" style="cursor:pointer; margin:0">Ver correccion-dia-01.json</summary><pre class="json">${JSON.stringify(corr, null, 2)}</pre></details></div>`;
+  const ex = document.getElementById("ex");
+  ex.querySelectorAll("input").forEach(i => { if (i.type === "radio") { if (i.checked) i.setAttribute("checked", ""); } else i.setAttribute("value", i.value); });
+  ex.querySelectorAll("select option").forEach(o => o.selected && o.setAttribute("selected", ""));
+  const sheet = document.createElement("div"); sheet.innerHTML = ex.innerHTML; sheet.querySelector(".actions").remove();
+  sheet.querySelectorAll("input, select, button").forEach(i => i.disabled = true); sheet.style.marginTop = "16px";
+  document.getElementById("corr").appendChild(sheet);
+  markDone("ejercicios"); unlock("correccion"); go("correccion");
+}
+document.addEventListener("click", e => { if (e.target.id === "exportBtn") exportJSON(); if (e.target.id === "importBtn") importCorr(); });
+
+// ---------- pasos del día ----------
+const unlocked = new Set(["intro", "historia"]), done = new Set();
+function unlock(s) { unlocked.add(s); paintSteps(); }
+function markDone(s) { done.add(s); paintSteps(); }
+let cur = "intro";
+function paintSteps() { document.querySelectorAll("#steps button").forEach(b => { b.classList.toggle("on", b.dataset.s === cur); b.classList.toggle("done", done.has(b.dataset.s)); b.disabled = !unlocked.has(b.dataset.s); b.title = b.disabled ? "Termina la historia primero" : ""; }); }
+function go(s) { cur = s; document.querySelectorAll("[data-step]").forEach(el => el.classList.toggle("hidden", el.dataset.step !== s)); paintSteps(); scrollTo(0, 0); }
+document.getElementById("steps").onclick = e => { const b = e.target.closest("button"); if (b && !b.disabled) go(b.dataset.s); };
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) { markDone("intro"); go(g.dataset.go); } });
+document.getElementById("finishStory").onclick = () => { markDone("intro"); markDone("historia"); unlock("ejercicios"); go("ejercicios"); };
+document.getElementById("vsearch").oninput = renderVocab;
+document.getElementById("vfilters").onclick = e => { const c = e.target.closest(".chip"); if (!c) return; document.querySelectorAll("#vfilters .chip").forEach(x => x.classList.toggle("on", x === c)); renderVocab(); };
+
+// ---------- router ----------
+function route() {
+  const v = (location.hash.slice(1) || "dashboard").split("/")[0];
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== "v-" + v));
+  document.querySelectorAll(".nav a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+  pop.classList.add("hidden");
+}
+addEventListener("hashchange", route);
+saveMastered(); renderStory(); renderVocab(); renderEx(); paintSteps(); go(new URLSearchParams(location.search).get("step") || "intro");
+if (new URLSearchParams(location.search).get("step") === "ejercicios") { unlock("ejercicios"); go("ejercicios"); }
+route();
+</script>
+</body>
+</html>

@@ -29,9 +29,9 @@
     <p class="note" style="max-width:74ch">Resumen. Se amplía cuando este tema sea el foco de un día.</p>
   {/if}
   <div class="layout">
-    <Markdown md={t.cuerpo} />
+    <div data-zona={t.tema.titulo}><Markdown md={t.cuerpo} /></div>
     {#if hermanos.length > 1}
-      <nav class="card hermanos" aria-label="Temas de la categoría">
+      <nav class="card hermanos" data-zona={cat?.titulo ?? "Temas"} aria-label="Temas de la categoría">
         <h3>{cat?.titulo}</h3>
         {#each hermanos as h}
           <a href="/gramatica/{h.id}" class:on={h.id === t.tema.id}>{h.titulo}</a>

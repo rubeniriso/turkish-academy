@@ -48,7 +48,7 @@
   <button class="chip" class:on={filtro === "aprender"} onclick={() => (filtro = "aprender")}>Por aprender</button>
   <button class="chip" class:on={filtro === "dominadas"} onclick={() => (filtro = "dominadas")}>Dominadas · {dominadas.lemas.size}</button>
 </div>
-<div class="card">
+<div class="card" data-zona="Vocabulario">
   <table>
     <thead><tr><th>Palabra</th><th>Español</th><th>Visto en</th><th>Dominada</th></tr></thead>
     <tbody>

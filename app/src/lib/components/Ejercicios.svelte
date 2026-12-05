@@ -41,7 +41,7 @@
 </div>
 
 {#each bloques as b}
-  <section class="card bloque">
+  <section class="card bloque" data-zona={b.titulo}>
     <h3>{b.titulo}</h3>
     {#if b.instruccion}<p class="instr">{b.instruccion}</p>{/if}
 

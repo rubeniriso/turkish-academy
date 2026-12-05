@@ -6,10 +6,15 @@ El día abre con una introducción en español. Después va la historia en dos c
 
 | Dónde | Qué |
 | --- | --- |
+| `app/` | App de escritorio (Tauri + Svelte). Cómo arrancarla: [app/README.md](app/README.md) |
+| `dias/01/dia.json` | El día en el formato de la app (lo genera `programa/convertir_dia.py`) |
 | `dia-01/` | Historia, práctica y soluciones del día en curso |
 | `output/dia-01/` | Copia de lo que se entrega ese día |
 | `analitica/progreso.json` | Nivel de cada punto de lengua |
 | `analitica/fallos.json` | Tipos de error de las correcciones |
-| `AGENTS.md` | Cómo se escribe el día siguiente |
+| `AGENTS.md` | Cómo se escribe el día siguiente (Cursor y Claude) |
+| `CLAUDE.md`, `.claude/commands/` | Perfil de Claude: importa `AGENTS.md` y añade `/corregir` y `/nuevo-dia` |
+| `docs/` | Stack de la app, niveles B1→C1, analíticas y formatos JSON |
+| `mockups/` | Mockup navegable de la app de escritorio |
 
 El día siguiente se escribe al devolver la hoja rellena.

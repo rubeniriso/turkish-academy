@@ -1,0 +1,45 @@
+import { defineConfig } from "vite";
+import { sveltekit } from "@sveltejs/kit/vite";
+import process from "node:process";
+import fs from "node:fs";
+import path from "node:path";
+
+const host = process.env.TAURI_DEV_HOST;
+const REPO = path.resolve(process.cwd(), "..");
+const PERMITIDO = /^(dias|analitica|programa)\/[\w\-./ çğıöşüÇĞİÖŞÜ]+$/;
+
+/** Solo en `vite dev` fuera de Tauri: sirve el contenido del repo en /repo/ para probar en el navegador. */
+/** @returns {import("vite").Plugin} */
+function repoEnNavegador() {
+  return {
+    name: "repo-en-navegador",
+    configureServer(server) {
+      server.middlewares.use("/repo/", (req, res, next) => {
+        const rel = decodeURIComponent((req.url || "").split("?")[0]).replace(/^\//, "");
+        if (rel === "dias/") {
+          const dias = fs.readdirSync(path.join(REPO, "dias")).filter((/** @type {string} */ d) => fs.existsSync(path.join(REPO, "dias", d, "dia.json")));
+          res.setHeader("Content-Type", "application/json");
+          return res.end(JSON.stringify(dias));
+        }
+        if (!PERMITIDO.test(rel) || rel.includes("..")) return next();
+        const f = path.join(REPO, rel);
+        if (!fs.existsSync(f)) return next();
+        res.setHeader("Content-Type", f.endsWith(".json") ? "application/json" : f.endsWith(".png") ? "image/png" : "image/jpeg");
+        fs.createReadStream(f).pipe(res);
+      });
+    },
+  };
+}
+
+// https://vite.dev/config/
+export default defineConfig(() => ({
+  plugins: [sveltekit(), repoEnNavegador()],
+  clearScreen: false,
+  server: {
+    port: 1420,
+    strictPort: true,
+    host: host || "127.0.0.1",
+    hmr: host ? { protocol: "ws", host, port: 1421 } : undefined,
+    watch: { ignored: ["**/src-tauri/**"] },
+  },
+}));

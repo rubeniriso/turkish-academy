@@ -1,0 +1,53 @@
+<script lang="ts">
+  import { onMount } from "svelte";
+  import { api } from "$lib/api";
+  import { fechaCorta } from "$lib/tr";
+  import type { DiaResumen } from "$lib/types";
+
+  let dias = $state<DiaResumen[]>([]);
+  let portadas = $state<Record<number, string>>({});
+  let error = $state("");
+
+  onMount(async () => {
+    try {
+      dias = await api.dias();
+      for (const d of dias) if (d.portada) api.imagen(d.dia, d.portada).then((u) => (portadas[d.dia] = u));
+    } catch (e) {
+      error = String(e);
+    }
+  });
+</script>
+
+<h1>Días</h1>
+<p class="sub">Del más reciente al más antiguo</p>
+{#if error}<p class="error">{error}</p>{/if}
+
+<div class="days">
+  {#each dias as d (d.dia)}
+    <a class="card day" href="/dia/{d.dia}">
+      <div class="top"><span>Día {d.dia}{d.fecha ? ` · ${fechaCorta(d.fecha)}` : ""}</span><span class="chip todo">Pendiente</span></div>
+      {#if portadas[d.dia]}
+        <div class="thumb" style="background-image:url({portadas[d.dia]})"></div>
+      {:else}
+        <div class="thumb ph">{d.dia}</div>
+      {/if}
+      <h4>{d.titulo}</h4>
+      <div class="meta">{[d.tipo, d.tematica].filter(Boolean).join(" · ")}</div>
+      {#if d.foco}<div class="meta muted">Foco: {d.foco}</div>{/if}
+    </a>
+  {:else}
+    {#if !error}<p class="note">Aún no hay días en <code>dias/</code>.</p>{/if}
+  {/each}
+</div>
+
+<style>
+  .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  .day { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; transition: transform .12s, border-color .12s; }
+  .day:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  h4 { margin: 0; font-family: var(--read); font-size: 22px; font-weight: 600; }
+  .meta { color: var(--ink-2); font-size: 13px; }
+  .muted { color: var(--muted); }
+  .thumb { height: 120px; border-radius: 10px; background: var(--surface-2) center/cover no-repeat; }
+  .thumb.ph { display: grid; place-items: center; font-family: var(--read); font-size: 40px; color: var(--muted); }
+</style>

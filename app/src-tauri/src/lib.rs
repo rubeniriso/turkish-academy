@@ -1,0 +1,183 @@
+mod db;
+mod repo;
+
+use serde_json::{json, Value};
+use std::collections::BTreeMap;
+use std::path::PathBuf;
+use std::sync::Mutex;
+use tauri::{Manager, State};
+
+struct App {
+    db: Mutex<db::Db>,
+    repo: Mutex<Option<PathBuf>>,
+}
+
+type R<T> = Result<T, String>;
+
+fn err<E: std::fmt::Display>(e: E) -> String {
+    e.to_string()
+}
+
+impl App {
+    fn repo(&self) -> R<PathBuf> {
+        self.repo
+            .lock()
+            .unwrap()
+            .clone()
+            .ok_or_else(|| "No encuentro la carpeta del repositorio. Elígela en Ajustes.".into())
+    }
+}
+
+/// Orden: variable TURKISH_ACADEMY_REPO, ajuste guardado, carpeta actual o del ejecutable.
+fn localizar_repo(db: &db::Db) -> Option<PathBuf> {
+    let candidatos = [
+        std::env::var_os("TURKISH_ACADEMY_REPO").map(PathBuf::from),
+        db.ajuste("repo").ok().flatten().map(PathBuf::from),
+    ];
+    candidatos
+        .into_iter()
+        .flatten()
+        .find(|p| repo::es_repo(p))
+        .or_else(|| std::env::current_dir().ok().and_then(|d| repo::buscar_repo(&d)))
+        .or_else(|| {
+            std::env::current_exe()
+                .ok()
+                .and_then(|e| e.parent().and_then(repo::buscar_repo))
+        })
+}
+
+#[tauri::command]
+fn get_repo(app: State<App>) -> Option<String> {
+    app.repo.lock().unwrap().as_ref().map(|p| p.display().to_string())
+}
+
+#[tauri::command]
+fn set_repo(app: State<App>, ruta: String) -> R<()> {
+    let p = PathBuf::from(&ruta);
+    if !repo::es_repo(&p) {
+        return Err(format!("{ruta} no parece el repositorio: faltan AGENTS.md o dias/"));
+    }
+    let db = app.db.lock().unwrap();
+    db.fijar_ajuste("repo", &ruta).map_err(err)?;
+    db.importar_dominadas(&repo::leer_dominadas_archivo(&p)).map_err(err)?;
+    *app.repo.lock().unwrap() = Some(p);
+    Ok(())
+}
+
+#[tauri::command]
+fn list_dias(app: State<App>) -> R<Vec<repo::DiaResumen>> {
+    repo::listar_dias(&app.repo()?)
+}
+
+#[tauri::command]
+fn get_dia(app: State<App>, dia: i64) -> R<Value> {
+    let d = repo::leer_dia(&app.repo()?, dia)?;
+    app.db.lock().unwrap().evento("dia_abierto", Some(dia), "{}").map_err(err)?;
+    Ok(d)
+}
+
+#[tauri::command]
+fn get_imagen(app: State<App>, dia: i64, src: String) -> R<String> {
+    repo::leer_imagen(&app.repo()?, dia, &src)
+}
+
+#[tauri::command]
+fn get_progreso(app: State<App>) -> R<Value> {
+    repo::leer_progreso(&app.repo()?)
+}
+
+#[tauri::command]
+fn get_dominadas(app: State<App>) -> R<Vec<String>> {
+    app.db.lock().unwrap().dominadas().map_err(err)
+}
+
+/// Marca o desmarca una palabra y reescribe analitica/dominadas.json.
+#[tauri::command]
+fn set_dominada(app: State<App>, lema: String, dominada: bool) -> R<Vec<String>> {
+    let db = app.db.lock().unwrap();
+    db.fijar_dominada(&lema, dominada).map_err(err)?;
+    let v = db.dominadas().map_err(err)?;
+    if let Ok(r) = app.repo() {
+        repo::escribir_dominadas(&r, &v)?;
+    }
+    Ok(v)
+}
+
+#[tauri::command]
+fn get_respuestas(app: State<App>, dia: i64) -> R<BTreeMap<String, String>> {
+    app.db.lock().unwrap().respuestas(dia).map_err(err)
+}
+
+#[tauri::command]
+fn save_respuesta(app: State<App>, dia: i64, item: String, valor: String) -> R<()> {
+    app.db.lock().unwrap().guardar_respuesta(dia, &item, &valor).map_err(err)
+}
+
+#[tauri::command]
+fn log_evento(app: State<App>, tipo: String, dia: Option<i64>, datos: Value) -> R<()> {
+    app.db.lock().unwrap().evento(&tipo, dia, &datos.to_string()).map_err(err)
+}
+
+/// Construye respuestas-dia-NN.json (docs/formato-json.md). Si llega `ruta`, lo escribe ahí.
+#[tauri::command]
+fn export_respuestas(
+    app: State<App>,
+    dia: i64,
+    exportado: String,
+    tiempos_min: Value,
+    dominadas_nuevas: Vec<String>,
+    ruta: Option<String>,
+) -> R<String> {
+    let db = app.db.lock().unwrap();
+    let mut resp = db.respuestas(dia).map_err(err)?;
+    let cierre = resp.remove("cierre");
+    let out = json!({
+        "formato": "turkish-academy/respuestas@1",
+        "dia": dia,
+        "exportado": exportado,
+        "tiempos_min": tiempos_min,
+        "cierre": cierre,
+        "respuestas": resp,
+        "dominadas_nuevas": dominadas_nuevas,
+    });
+    let s = serde_json::to_string_pretty(&out).map_err(err)? + "\n";
+    if let Some(r) = ruta {
+        std::fs::write(&r, &s).map_err(|e| format!("{r}: {e}"))?;
+    }
+    db.evento("export_respuestas", Some(dia), "{}").map_err(err)?;
+    Ok(s)
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
+        .setup(|app| {
+            let dir = app.path().app_data_dir()?;
+            std::fs::create_dir_all(&dir)?;
+            let db = db::Db::abrir(&dir.join("academy.db"))?;
+            let repo = localizar_repo(&db);
+            if let Some(r) = &repo {
+                db.importar_dominadas(&repo::leer_dominadas_archivo(r))?;
+            }
+            app.manage(App { db: Mutex::new(db), repo: Mutex::new(repo) });
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            get_repo,
+            set_repo,
+            list_dias,
+            get_dia,
+            get_imagen,
+            get_progreso,
+            get_dominadas,
+            set_dominada,
+            get_respuestas,
+            save_respuesta,
+            log_evento,
+            export_respuestas
+        ])
+        .run(tauri::generate_context!())
+        .expect("error al arrancar Turkish Academy");
+}

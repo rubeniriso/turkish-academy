@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Convierte un día del formato antiguo al formato de la app.
 
-Lee dia-NN/historia.html, dia-NN/soluciones.json, dia-NN/meta.json (fecha y
-guía de gramática) y programa/lexico/dia-NN.json, y escribe dias/NN/dia.json
+Lee dia-NN/historia.html, dia-NN/soluciones.json, dia-NN/meta.json (fecha,
+foco y guía de gramática) y programa/lexico/dia-NN.json, y escribe dias/NN/dia.json
 (más las imágenes). Falla si alguna palabra de la
 historia no está en el léxico, para que ningún hover quede vacío.
 
@@ -166,6 +166,7 @@ def main(argv=None) -> int:
     ap.add_argument("--fecha", default=None)
     ap.add_argument("--tipo", default=None)
     ap.add_argument("--tematica", default=None)
+    ap.add_argument("--foco", default=None)
     args = ap.parse_args(argv)
     if re.fullmatch(r"\d+", args.dia):
         dia_num = int(args.dia)
@@ -222,7 +223,7 @@ def main(argv=None) -> int:
         "dia": dia_num,
         "fecha": args.fecha or meta.get("fecha"),
         "titulo": h.titulo,
-        "foco": estado.get("foco_drill"),
+        "foco": args.foco or meta.get("foco") or estado.get("foco_drill"),
         "tipo": args.tipo or meta.get("tipo") or estado.get(f"tipo_dia_{args.dia}"),
         "tematica": args.tematica or meta.get("tematica") or estado.get(f"tematica_dia_{args.dia}"),
         "nivel_cefr": "B1",

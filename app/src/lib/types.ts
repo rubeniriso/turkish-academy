@@ -113,6 +113,35 @@ export interface Categoria {
   descripcion?: string;
 }
 
+export interface PromptDialogo {
+  tr: string;
+  es: string;
+  ejemplo?: string;
+  nota?: string;
+}
+
+export interface TurnoDialogo {
+  quien: "nativa" | "yo";
+  tr: string;
+}
+
+export interface TemaDialogo {
+  id: string;
+  titulo: string;
+  ambito: string;
+  resumen: string;
+  punto: string;
+  nota?: string;
+  prompts?: PromptDialogo[];
+  turno?: TurnoDialogo[];
+}
+
+export interface Dialogo {
+  formato: string;
+  nivel_cefr: string;
+  temas: TemaDialogo[];
+}
+
 export interface Gramatica {
   categorias: Categoria[];
   temas: Tema[];

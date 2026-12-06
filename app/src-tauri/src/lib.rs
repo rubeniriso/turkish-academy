@@ -129,6 +129,11 @@ fn get_progreso(app: State<App>) -> R<Value> {
 }
 
 #[tauri::command]
+fn get_dialogo(app: State<App>) -> R<Value> {
+    repo::leer_dialogo(&app.repo()?)
+}
+
+#[tauri::command]
 fn list_gramatica(app: State<App>) -> R<Value> {
     repo::listar_gramatica(&app.repo()?)
 }
@@ -227,6 +232,7 @@ pub fn run() {
             get_dia,
             get_imagen,
             get_progreso,
+            get_dialogo,
             list_gramatica,
             get_gramatica,
             get_dominadas,

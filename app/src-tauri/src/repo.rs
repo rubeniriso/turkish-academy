@@ -169,6 +169,11 @@ pub fn leer_imagen(repo: &Path, dia: i64, src: &str) -> Result<String, String> {
     Ok(format!("data:{mime};base64,{}", base64::engine::general_purpose::STANDARD.encode(bytes)))
 }
 
+/// Temas de diálogo. El nivel no va aquí: sale de progreso.json.
+pub fn leer_dialogo(repo: &Path) -> Result<Value, String> {
+    leer_json(&repo.join("programa/dialogo.json"))
+}
+
 /// progreso.json, fallos.json y estado.json en un solo objeto.
 pub fn leer_progreso(repo: &Path) -> Result<Value, String> {
     let mut m = Map::new();
@@ -321,6 +326,34 @@ mod tests {
         let v = listar_dias(&repo()).unwrap();
         assert!(v.windows(2).all(|w| w[0].dia > w[1].dia));
         assert_eq!(v.last().unwrap().dia, 1);
+    }
+
+    #[test]
+    fn dialogo_sigue_el_nivel_vivo() {
+        let d = leer_dialogo(&repo()).unwrap();
+        let p = leer_progreso(&repo()).unwrap();
+        let puntos = p["progreso"]["puntos"].as_object().unwrap();
+        let temas = d["temas"].as_array().unwrap();
+        assert_eq!(temas.len(), 10);
+        assert_eq!(p["estado"]["foco_drill"], "-iyor");
+        let mut abiertos = 0;
+        for t in temas {
+            let punto = t["punto"].as_str().unwrap();
+            let nivel = puntos[punto].as_str().expect(punto);
+            let abre = matches!(nivel, "medio" | "fácil" | "dominado");
+            if abre {
+                abiertos += 1;
+                assert!(t["prompts"].as_array().unwrap().len() >= 3, "{}", t["id"]);
+            } else {
+                assert!(matches!(nivel, "desconocido" | "difícil"));
+                assert!(t.get("prompts").is_none());
+            }
+        }
+        assert!(abiertos >= 1);
+        let ciudad = temas.iter().find(|t| t["id"] == "por-la-ciudad").unwrap();
+        assert_eq!(ciudad["punto"], "-iyor");
+        assert_eq!(ciudad["prompts"].as_array().unwrap().len(), 6);
+        assert_eq!(ciudad["turno"].as_array().unwrap().len(), 4);
     }
 
     #[test]

@@ -2,7 +2,7 @@
 // En `npm run dev` abierto en un navegador normal, lee el repo por /repo/ (vite.config.js)
 // y guarda lo del alumno en localStorage, para poder probar la interfaz sin compilar Rust.
 
-import type { Correccion, Dia, DiaCorregido, DiaResumen, Gramatica, Progreso, Tema } from "./types";
+import type { Correccion, Dia, DiaCorregido, DiaResumen, Dialogo, Gramatica, Progreso, Tema } from "./types";
 
 const enTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -149,6 +149,11 @@ export const api = {
   imagen(dia: number, src: string): Promise<string> {
     if (enTauri) return invoke("get_imagen", { dia, src });
     return Promise.resolve(`/repo/dias/${String(dia).padStart(2, "0")}/${src}`);
+  },
+
+  async dialogo(): Promise<Dialogo> {
+    if (enTauri) return invoke("get_dialogo");
+    return getJSON<Dialogo>("programa/dialogo.json");
   },
 
   async progreso(): Promise<Progreso> {

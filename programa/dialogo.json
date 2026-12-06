@@ -1,0 +1,145 @@
+{
+  "formato": "turkish-academy/dialogo@1",
+  "nivel_cefr": "B1",
+  "temas": [
+    {
+      "id": "por-la-ciudad",
+      "titulo": "Por la ciudad",
+      "ambito": "Ciudad y transporte",
+      "resumen": "Dónde estás, a dónde vas, si el autobús viene.",
+      "punto": "-iyor",
+      "nota": "Foco de drill de ahora. La armonía vocálica también está en medio: istasyona, durakta, tramvaya.",
+      "prompts": [
+        {"tr": "Neredesin?", "es": "¿Dónde estás?", "ejemplo": "Durakta duruyorum."},
+        {"tr": "Nereye gidiyorsun?", "es": "¿Adónde vas?", "ejemplo": "İstasyona gidiyorum."},
+        {"tr": "Otobüs geliyor mu?", "es": "¿Viene el autobús?", "ejemplo": "Hayır, gelmiyor.", "nota": "gel acaba en e, así que la negación es mi."},
+        {"tr": "Ne yapıyorsun?", "es": "¿Qué estás haciendo?", "ejemplo": "Haritaya bakıyorum."},
+        {"tr": "Tramvaya biniyor musun?", "es": "¿Subes al tranvía?", "ejemplo": "Evet, biniyorum.", "nota": "-yor tiene o, así que la pregunta es mu."},
+        {"tr": "Sena'yı görüyor musun?", "es": "¿Ves a Sena?", "ejemplo": "Evet, kapıda duruyor."}
+      ],
+      "turno": [
+        {"quien": "nativa", "tr": "Neredesin?"},
+        {"quien": "yo", "tr": "Durakta duruyorum."},
+        {"quien": "nativa", "tr": "Nereye gidiyorsun?"},
+        {"quien": "yo", "tr": "İstasyona gidiyorum, ama yavaş yürüyorum."}
+      ]
+    },
+    {
+      "id": "esta-manana",
+      "titulo": "Esta mañana",
+      "ambito": "Casa y mañana",
+      "resumen": "Qué estás haciendo ahora, antes de salir.",
+      "punto": "-iyor",
+      "prompts": [
+        {"tr": "Ne yapıyorsun?", "es": "¿Qué estás haciendo?", "ejemplo": "Kahvaltı yapıyorum."},
+        {"tr": "Çay içiyor musun?", "es": "¿Tomas té?", "ejemplo": "Evet, içiyorum."},
+        {"tr": "Saat kaçta çıkıyorsun?", "es": "¿A qué hora sales?", "ejemplo": "Sekizde çıkıyorum."}
+      ],
+      "turno": [
+        {"quien": "nativa", "tr": "Ne yapıyorsun?"},
+        {"quien": "yo", "tr": "Çay içiyorum."}
+      ]
+    },
+    {
+      "id": "quedar-a-comer",
+      "titulo": "Quedar a comer",
+      "ambito": "Comer y quedar",
+      "resumen": "Dónde estáis y a dónde vais a comer.",
+      "punto": "armonía vocálica",
+      "prompts": [
+        {"tr": "Nerede oturuyorsunuz?", "es": "¿Dónde os sentáis?", "ejemplo": "Lokantada oturuyoruz."},
+        {"tr": "Nereye gidiyoruz?", "es": "¿Adónde vamos?", "ejemplo": "Lokantaya gidiyoruz."},
+        {"tr": "Menüde ne var?", "es": "¿Qué hay en la carta?", "ejemplo": "Balık var, çorba da var."}
+      ],
+      "turno": [
+        {"quien": "nativa", "tr": "Nereye gidiyoruz?"},
+        {"quien": "yo", "tr": "Lokantaya gidiyoruz."}
+      ]
+    },
+    {
+      "id": "el-fin-de-semana",
+      "titulo": "El fin de semana",
+      "ambito": "Fin de semana",
+      "resumen": "Qué pasó, contado con lo que ya usas.",
+      "punto": "-di",
+      "prompts": [
+        {"tr": "Cumartesi nereye gittin?", "es": "¿Adónde fuiste el sábado?", "ejemplo": "Denize gittim."},
+        {"tr": "Sabah kaçta evden çıktın?", "es": "¿A qué hora saliste de casa?", "ejemplo": "Sekizde çıktım."},
+        {"tr": "Ne aldın?", "es": "¿Qué compraste?", "ejemplo": "Bir simit aldım."}
+      ],
+      "turno": [
+        {"quien": "nativa", "tr": "Nereye gittin?"},
+        {"quien": "yo", "tr": "Denize gittim."}
+      ]
+    },
+    {
+      "id": "en-el-mercado",
+      "titulo": "En el mercado",
+      "ambito": "Compras",
+      "resumen": "Qué coges, a quién se lo das, dónde está.",
+      "punto": "acusativo",
+      "prompts": [
+        {"tr": "Ne alıyorsun?", "es": "¿Qué compras?", "ejemplo": "Peyniri alıyorum."},
+        {"tr": "Ekmeği istiyor musun?", "es": "¿Quieres el pan?", "ejemplo": "Evet, ekmeği istiyorum."},
+        {"tr": "Parayı veriyor musun?", "es": "¿Das el dinero?", "ejemplo": "Evet, parayı veriyorum."}
+      ],
+      "turno": [
+        {"quien": "nativa", "tr": "Ne alıyorsun?"},
+        {"quien": "yo", "tr": "Peyniri alıyorum."}
+      ]
+    },
+    {
+      "id": "viene-la-familia",
+      "titulo": "Viene la familia",
+      "ambito": "Familia y visitas",
+      "resumen": "Quién viene y de quién es cada cosa.",
+      "punto": "posesivos",
+      "prompts": [
+        {"tr": "Çantan nerede?", "es": "¿Dónde está tu bolso?", "ejemplo": "Çantam kapıda duruyor."},
+        {"tr": "Annen geliyor mu?", "es": "¿Viene tu madre?", "ejemplo": "Evet, annem geliyor."},
+        {"tr": "Çantası nerede duruyor?", "es": "¿Dónde está su bolso?", "ejemplo": "Kapıda duruyor."}
+      ],
+      "turno": [
+        {"quien": "nativa", "tr": "Çantan nerede?"},
+        {"quien": "yo", "tr": "Çantam kapıda duruyor."}
+      ]
+    },
+    {
+      "id": "en-la-oficina",
+      "titulo": "En la oficina",
+      "ambito": "Un día de trabajo",
+      "resumen": "Qué estáis haciendo a esta hora.",
+      "punto": "-iyor",
+      "prompts": [
+        {"tr": "Ne yapıyorsun?", "es": "¿Qué estás haciendo?", "ejemplo": "Ofiste çay içiyorum."},
+        {"tr": "Sena nerede oturuyor?", "es": "¿Dónde se sienta Sena?", "ejemplo": "Masada oturuyor."},
+        {"tr": "Saat kaçta çıkıyorsunuz?", "es": "¿A qué hora salís?", "ejemplo": "Birde çıkıyoruz."}
+      ],
+      "turno": [
+        {"quien": "nativa", "tr": "Ne yapıyorsun?"},
+        {"quien": "yo", "tr": "Ofiste çay içiyorum."}
+      ]
+    },
+    {
+      "id": "si-llueve",
+      "titulo": "Si llueve",
+      "ambito": "Condicionales",
+      "resumen": "Pide el condicional. Hoy no se abre.",
+      "punto": "condicional -se"
+    },
+    {
+      "id": "me-han-dicho",
+      "titulo": "Me han dicho",
+      "ambito": "Evidencial",
+      "resumen": "Pide el evidencial. Hoy no se abre.",
+      "punto": "-miş"
+    },
+    {
+      "id": "cuando-llegue",
+      "titulo": "Cuando llegue",
+      "ambito": "Converbo",
+      "resumen": "Pide -ince. Hoy no se abre.",
+      "punto": "-ince"
+    }
+  ]
+}

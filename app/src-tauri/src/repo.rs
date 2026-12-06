@@ -47,6 +47,11 @@ pub fn listar_dias(repo: &Path) -> Result<Vec<DiaResumen>, String> {
     let dir = repo.join("dias");
     for e in fs::read_dir(&dir).map_err(|e| format!("{}: {e}", dir.display()))? {
         let e = e.map_err(|e| e.to_string())?;
+        let nombre = e.file_name();
+        let nombre = nombre.to_string_lossy();
+        if !nombre.chars().all(|c| c.is_ascii_digit()) {
+            continue;
+        }
         let f = e.path().join("dia.json");
         if !f.is_file() {
             continue;

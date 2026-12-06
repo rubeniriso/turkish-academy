@@ -162,12 +162,20 @@ def ejercicios(soluciones: dict, instrucciones: dict | None = None) -> list[dict
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("dia", type=int)
+    ap.add_argument("dia", help="Número, como 3, o una práctica extra, como 03-2")
     ap.add_argument("--fecha", default=None)
     ap.add_argument("--tipo", default=None)
     ap.add_argument("--tematica", default=None)
     args = ap.parse_args(argv)
-    nn = f"{args.dia:02d}"
+    if re.fullmatch(r"\d+", args.dia):
+        dia_num = int(args.dia)
+        nn = f"{dia_num:02d}"
+    elif re.fullmatch(r"\d{2}-\d+", args.dia):
+        dia_num = int(args.dia.split("-", 1)[0])
+        nn = args.dia
+    else:
+        print("Día no válido. Usa 3 o 03-2.", file=sys.stderr)
+        return 1
     src = ROOT / f"dia-{nn}"
     dst = ROOT / "dias" / nn
     estado = json.loads((ROOT / "programa" / "estado.json").read_text(encoding="utf-8"))
@@ -211,7 +219,7 @@ def main(argv=None) -> int:
 
     dia = {
         "formato": "turkish-academy/dia@1",
-        "dia": args.dia,
+        "dia": dia_num,
         "fecha": args.fecha or meta.get("fecha"),
         "titulo": h.titulo,
         "foco": estado.get("foco_drill"),

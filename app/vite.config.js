@@ -8,7 +8,7 @@ import path from "node:path";
 
 const host = process.env.TAURI_DEV_HOST;
 const REPO = path.resolve(process.cwd(), "..");
-const PERMITIDO = /^(dias|analitica|programa|gramatica|dia-\d+|output)\/[\w\-./ çğıöşüÇĞİÖŞÜ]+$/;
+const PERMITIDO = /^(dias|analitica|programa|gramatica|dia-\d+(?:-\d+)?|output)\/[\w\-./ çğıöşüÇĞİÖŞÜ]+$/;
 
 /** Solo en `vite dev` fuera de Tauri: sirve el contenido del repo en /repo/ para probar en el navegador. */
 /** @returns {import("vite").Plugin} */
@@ -19,7 +19,7 @@ function repoEnNavegador() {
       server.middlewares.use("/repo/", (req, res, next) => {
         const rel = decodeURIComponent((req.url || "").split("?")[0]).replace(/^\//, "");
         if (rel === "dias/") {
-          const dias = fs.readdirSync(path.join(REPO, "dias")).filter((/** @type {string} */ d) => fs.existsSync(path.join(REPO, "dias", d, "dia.json")));
+          const dias = fs.readdirSync(path.join(REPO, "dias")).filter((/** @type {string} */ d) => /^\d+$/.test(d) && fs.existsSync(path.join(REPO, "dias", d, "dia.json")));
           res.setHeader("Content-Type", "application/json");
           return res.end(JSON.stringify(dias));
         }

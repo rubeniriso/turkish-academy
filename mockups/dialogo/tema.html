@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diálogo · Por la ciudad · Turkish Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="nav">
+    <div class="brand"><span class="mark">TA</span>Turkish Academy</div>
+    <a href="../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Panel</a>
+    <a href="../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Días</a>
+    <a href="../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Gramática</a>
+    <a href="../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Vocabulario</a>
+    <a class="on" href="temas.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Diálogo</a>
+    <div class="spacer"></div>
+    <button class="theme-btn" type="button" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      Modo oscuro
+    </button>
+  </aside>
+  <main>
+    <a class="back" href="temas.html">← Temas</a>
+    <h1 style="margin-top:10px">Por la ciudad</h1>
+    <p class="sub">Ciudad y transporte · B1 · <b>-iyor</b> en medio. La nativa pregunta. Tú respondes con lo que ya usas.</p>
+    <div class="reading">
+      <section class="card">
+        <h3>Prompts</h3>
+        <div class="prompt">
+          <div class="tr">Neredesin?</div>
+          <div class="es">¿Dónde estás?</div>
+          <div class="pista">Puedes decir <em>Durakta duruyorum.</em></div>
+        </div>
+        <div class="prompt">
+          <div class="tr">Nereye gidiyorsun?</div>
+          <div class="es">¿Adónde vas?</div>
+          <div class="pista">Puedes decir <em>İstasyona gidiyorum.</em></div>
+        </div>
+        <div class="prompt">
+          <div class="tr">Otobüs geliyor mu?</div>
+          <div class="es">¿Viene el autobús?</div>
+          <div class="pista">Puedes decir <em>Hayır, gelmiyor.</em> <em>gel</em> acaba en e, así que la negación es <em>mi</em>.</div>
+        </div>
+        <div class="prompt">
+          <div class="tr">Ne yapıyorsun?</div>
+          <div class="es">¿Qué estás haciendo?</div>
+          <div class="pista">Puedes decir <em>Haritaya bakıyorum.</em></div>
+        </div>
+        <div class="prompt">
+          <div class="tr">Tramvaya biniyor musun?</div>
+          <div class="es">¿Subes al tranvía?</div>
+          <div class="pista">Puedes decir <em>Evet, biniyorum.</em> <em>-yor</em> tiene o, así que la pregunta es <em>mu</em>.</div>
+        </div>
+        <div class="prompt">
+          <div class="tr">Sena'yı görüyor musun?</div>
+          <div class="es">¿Ves a Sena?</div>
+          <div class="pista">Puedes decir <em>Evet, kapıda duruyor.</em></div>
+        </div>
+      </section>
+      <div>
+        <section class="card">
+          <h3>Un turno</h3>
+          <div class="turno">
+            <div class="burbuja nativa"><div class="quien">Nativa</div><p>Neredesin?</p></div>
+            <div class="burbuja yo"><div class="quien">Rubén</div><p>Durakta duruyorum.</p></div>
+            <div class="burbuja nativa"><div class="quien">Nativa</div><p>Nereye gidiyorsun?</p></div>
+            <div class="burbuja yo"><div class="quien">Rubén</div><p>İstasyona gidiyorum, ama yavaş yürüyorum.</p></div>
+          </div>
+        </section>
+        <section class="card" style="margin-top:16px">
+          <h3>Nivel de este tema</h3>
+          <div class="levels">
+            <div class="lv-row" style="border:0;padding-top:0;grid-template-columns:120px 1fr 86px">
+              <span>-iyor</span>
+              <span class="lv-track"><i class="f2"></i><i class="f2"></i><i></i><i></i></span>
+              <span class="lv-name">medio</span>
+            </div>
+          </div>
+          <p class="note" style="margin:12px 0 0">Foco de drill de ahora. La armonía vocálica también está en medio: <em>istasyona</em>, <em>durakta</em>, <em>tramvaya</em>.</p>
+          <p style="margin:14px 0 0"><a class="btn" href="niveles.html">Todos los temas</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

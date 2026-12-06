@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diálogo · Niveles · Turkish Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="nav">
+    <div class="brand"><span class="mark">TA</span>Turkish Academy</div>
+    <a href="../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Panel</a>
+    <a href="../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Días</a>
+    <a href="../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Gramática</a>
+    <a href="../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Vocabulario</a>
+    <a class="on" href="temas.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Diálogo</a>
+    <div class="spacer"></div>
+    <button class="theme-btn" type="button" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      Modo oscuro
+    </button>
+  </aside>
+  <main>
+    <a class="back" href="temas.html">← Temas</a>
+    <h1 style="margin-top:10px">Nivel de cada tema</h1>
+    <p class="sub">Un tema se abre si su punto está en medio o por encima. Desconocido y difícil se quedan a la vista, cerrados. El foco de ahora es <b>-iyor</b>.</p>
+    <section class="card">
+      <h3>Repaso B1 · ahora</h3>
+      <div class="levels">
+        <div class="lv-row head"><span>Tema</span><span>Punto</span><span></span><span>Nivel</span><span>Se abre</span></div>
+        <div class="lv-row">
+          <a class="tema-titulo" href="tema.html">Por la ciudad</a>
+          <span>-iyor</span>
+          <span class="lv-track"><i class="f2"></i><i class="f2"></i><i></i><i></i></span>
+          <span class="lv-name">medio</span>
+          <span class="chip todo">Foco</span>
+        </div>
+        <div class="lv-row">
+          <span class="tema-titulo">Esta mañana</span>
+          <span>-iyor</span>
+          <span class="lv-track"><i class="f2"></i><i class="f2"></i><i></i><i></i></span>
+          <span class="lv-name">medio</span>
+          <span class="chip ok">Sí</span>
+        </div>
+        <div class="lv-row">
+          <span class="tema-titulo">Quedar a comer</span>
+          <span>armonía vocálica</span>
+          <span class="lv-track"><i class="f2"></i><i class="f2"></i><i></i><i></i></span>
+          <span class="lv-name">medio</span>
+          <span class="chip ok">Sí</span>
+        </div>
+        <div class="lv-row">
+          <span class="tema-titulo">El fin de semana</span>
+          <span>-di</span>
+          <span class="lv-track"><i class="f2"></i><i class="f2"></i><i></i><i></i></span>
+          <span class="lv-name">medio</span>
+          <span class="chip ok">Sí</span>
+        </div>
+        <div class="lv-row">
+          <span class="tema-titulo">En el mercado</span>
+          <span>acusativo</span>
+          <span class="lv-track"><i class="f2"></i><i class="f2"></i><i></i><i></i></span>
+          <span class="lv-name">medio</span>
+          <span class="chip ok">Sí</span>
+        </div>
+        <div class="lv-row">
+          <span class="tema-titulo">Viene la familia</span>
+          <span>posesivos</span>
+          <span class="lv-track"><i class="f2"></i><i class="f2"></i><i></i><i></i></span>
+          <span class="lv-name">medio</span>
+          <span class="chip ok">Sí</span>
+        </div>
+        <div class="lv-row">
+          <span class="tema-titulo">En la oficina</span>
+          <span>-iyor</span>
+          <span class="lv-track"><i class="f2"></i><i class="f2"></i><i></i><i></i></span>
+          <span class="lv-name">medio</span>
+          <span class="chip ok">Sí</span>
+        </div>
+        <div class="lv-row">
+          <span class="tema-titulo">Si llueve</span>
+          <span>condicional -se</span>
+          <span class="lv-track"><i></i><i></i><i></i><i></i></span>
+          <span class="lv-name">desconocido</span>
+          <span class="chip bad">No</span>
+        </div>
+        <div class="lv-row">
+          <span class="tema-titulo">Me han dicho</span>
+          <span>-miş</span>
+          <span class="lv-track"><i></i><i></i><i></i><i></i></span>
+          <span class="lv-name">desconocido</span>
+          <span class="chip bad">No</span>
+        </div>
+        <div class="lv-row">
+          <span class="tema-titulo">Cuando llegue</span>
+          <span>-ince</span>
+          <span class="lv-track"><i></i><i></i><i></i><i></i></span>
+          <span class="lv-name">desconocido</span>
+          <span class="chip bad">No</span>
+        </div>
+      </div>
+      <div class="legend">desconocido <i style="background:var(--l0)"></i><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i> dominado</div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

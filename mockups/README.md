@@ -23,3 +23,11 @@ Tipografía: Literata para leer, Inter para la interfaz.
 | Ejercicios | ![](ejercicios-light.png) | |
 | Corrección importada | ![](correccion-light.png) | |
 | Vocabulario | | ![](vocabulario-dark.png) |
+
+## Diálogo
+
+Mockups estáticos de la sección de diálogo. Usan la misma paleta, la misma tipografía y el mismo cromo que la app.
+
+- [Lista de temas](dialogo/temas.html)
+- [Tema abierto, con prompts](dialogo/tema.html)
+- [Nivel de cada tema](dialogo/niveles.html)

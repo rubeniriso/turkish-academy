@@ -279,11 +279,11 @@
     "vocal": "e"
   },
   "dat_park": {
-    "respuesta": "parğa",
+    "respuesta": "parka",
     "tipo": "dativo",
     "bloque": "sufijo",
     "enunciado": "park + dativo",
-    "explicacion": "park acaba en a (atrás), así que el dativo lleva a. Ante vocal la k se ablanda en ğ. El dativo no empieza por d y no lleva t: parğa.",
+    "explicacion": "park es monosílabo y acaba en a, así que el dativo es parka. La k no se ablanda. El dativo no lleva t.",
     "raiz": "park",
     "vocal": "a"
   },

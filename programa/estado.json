@@ -1,13 +1,13 @@
 {
   "proyecto": "turkish-academy",
   "github": "rubeniriso/turkish-academy",
-  "frases_escritas": 80,
+  "frases_escritas": 120,
   "frases_meta": 1000,
-  "dia_escrito": 2,
+  "dia_escrito": 3,
   "foco_drill": "armonía vocálica",
   "tipo_dia_1": "rutina de un personaje",
   "tematica_dia_1": "casa y mañana",
-  "dia_siguiente": "No escribir el día 3 hasta corregir la hoja del día 2. El foco sigue siendo la armonía vocálica. El drill repite la consonante sorda. Solo «estoy a gusto» con 4 fallos o menos cambia el foco.",
+  "dia_siguiente": "No escribir el día 4 hasta corregir la hoja del día 3. El foco sigue siendo la armonía vocálica. El drill repite la vocal de delante. Solo «estoy a gusto» con 4 fallos o menos sube la armonía y pasa el foco a -iyor.",
   "focos_restantes": [
     "armonía vocálica",
     "-iyor",
@@ -43,5 +43,7 @@
     "reflexivo y recíproco"
   ],
   "tipo_dia_2": "diálogo entre dos",
-  "tematica_dia_2": "comer y quedar"
+  "tematica_dia_2": "comer y quedar",
+  "tipo_dia_3": "relato de algo ya pasado",
+  "tematica_dia_3": "fin de semana"
 }

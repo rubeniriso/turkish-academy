@@ -152,7 +152,8 @@ def forma_caso(stem: str, caso: str, propio: bool = False) -> str:
         if stem[-1] in "aeıioöuü":
             cuerpo = "y" + vocal
             return f"{stem}'{cuerpo}" if propio else stem + cuerpo
-        if stem[-1] in SOFTEN:
+        vocales = [ch for ch in stem.lower() if ch in "aeıioöuüâîû"]
+        if stem[-1] in SOFTEN and len(vocales) > 1:
             return stem[:-1] + SOFTEN[stem[-1]] + vocal
         return stem + vocal
     cons = "t" if stem[-1] in VOICELESS else "d"
@@ -168,10 +169,12 @@ def explicar_sufijo(stem: str, caso: str, respuesta: str) -> str:
         extra = ""
         if stem[-1] in "aeıioöuü":
             extra = " Acaba en vocal, así que entra la y de unión."
-        elif stem[-1] == "k":
+        elif stem[-1] == "k" and sum(ch in "aeıioöuüâîû" for ch in stem.lower()) > 1:
             extra = " Ante vocal la k se ablanda en ğ."
-        elif stem[-1] == "p":
+        elif stem[-1] == "p" and sum(ch in "aeıioöuüâîû" for ch in stem.lower()) > 1:
             extra = " Ante vocal la p se ablanda en b."
+        elif stem[-1] in "kpç" and sum(ch in "aeıioöuüâîû" for ch in stem.lower()) == 1:
+            extra = " Es monosílabo: la consonante final no se ablanda."
         return (
             f"{stem} acaba en {lv} ({lado}), así que el dativo lleva {vocal}.{extra} "
             f"El dativo no empieza por d y no lleva t: {respuesta}."

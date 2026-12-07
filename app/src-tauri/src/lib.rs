@@ -1,5 +1,6 @@
 mod db;
 mod repo;
+mod srs;
 
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -190,6 +191,7 @@ fn export_respuestas(
     let cierre = resp.remove("cierre");
     let mut dominadas = db.dominadas().map_err(err)?;
     dominadas.sort();
+    let sanguijuelas = db.sanguijuelas().map_err(err)?;
     let out = json!({
         "formato": "turkish-academy/respuestas@1",
         "dia": dia,
@@ -200,6 +202,8 @@ fn export_respuestas(
         "dominadas_nuevas": dominadas_nuevas,
         // Lista completa: analitica/dominadas.json no se sube al repo, así llega a Claude y Cursor.
         "dominadas": dominadas,
+        // Palabras del repaso que se fallan una y otra vez: Claude las mete en la historia siguiente.
+        "sanguijuelas": sanguijuelas,
     });
     let s = serde_json::to_string_pretty(&out).map_err(err)? + "\n";
     if let Some(r) = ruta {
@@ -207,6 +211,64 @@ fn export_respuestas(
     }
     db.evento("export_respuestas", Some(dia), "{}").map_err(err)?;
     Ok(s)
+}
+
+// ── Repaso espaciado (tipo Anki) ──
+
+#[tauri::command]
+fn srs_cola(app: State<App>, reloj: db::Reloj) -> R<db::Cola> {
+    let db = app.db.lock().unwrap();
+    let o = db.opciones_srs().map_err(err)?;
+    db.cola(&reloj, &o).map_err(err)
+}
+
+/// Responde 1 (Again), 2 (Hard) o 3 (Good) y devuelve la cola siguiente.
+#[tauri::command]
+fn srs_responder(app: State<App>, id: i64, boton: u8, reloj: db::Reloj, ms: i64) -> R<db::Cola> {
+    let db = app.db.lock().unwrap();
+    let o = db.opciones_srs().map_err(err)?;
+    db.responder(id, boton, &reloj, ms, &o)?;
+    db.cola(&reloj, &o).map_err(err)
+}
+
+#[tauri::command]
+fn srs_deshacer(app: State<App>, reloj: db::Reloj) -> R<db::Cola> {
+    let db = app.db.lock().unwrap();
+    let o = db.opciones_srs().map_err(err)?;
+    match db.deshacer().map_err(err)? {
+        Some(t) => db.cola_con(t, &reloj, &o).map_err(err),
+        None => db.cola(&reloj, &o).map_err(err),
+    }
+}
+
+/// Mete palabras en el mazo y devuelve todos los lemas que hay en él.
+#[tauri::command]
+fn srs_anadir(app: State<App>, tarjetas: Vec<db::NuevaTarjeta>) -> R<Vec<String>> {
+    let db = app.db.lock().unwrap();
+    db.anadir_tarjetas(&tarjetas).map_err(err)?;
+    db.lemas_mazo().map_err(err)
+}
+
+#[tauri::command]
+fn srs_lemas(app: State<App>) -> R<Vec<String>> {
+    app.db.lock().unwrap().lemas_mazo().map_err(err)
+}
+
+#[tauri::command]
+fn srs_resumen(app: State<App>, reloj: db::Reloj) -> R<db::Resumen> {
+    let db = app.db.lock().unwrap();
+    let o = db.opciones_srs().map_err(err)?;
+    db.resumen_repaso(&reloj, &o).map_err(err)
+}
+
+#[tauri::command]
+fn srs_opciones(app: State<App>) -> R<srs::Opciones> {
+    app.db.lock().unwrap().opciones_srs().map_err(err)
+}
+
+#[tauri::command]
+fn srs_fijar_opciones(app: State<App>, opciones: srs::Opciones) -> R<()> {
+    app.db.lock().unwrap().fijar_opciones_srs(&opciones).map_err(err)
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -243,7 +305,15 @@ pub fn run() {
             export_respuestas,
             get_correccion,
             import_correccion,
-            delete_correccion
+            delete_correccion,
+            srs_cola,
+            srs_responder,
+            srs_deshacer,
+            srs_anadir,
+            srs_lemas,
+            srs_resumen,
+            srs_opciones,
+            srs_fijar_opciones
         ])
         .run(tauri::generate_context!())
         .expect("error al arrancar Turkish Academy");

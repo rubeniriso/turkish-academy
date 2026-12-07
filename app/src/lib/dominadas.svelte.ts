@@ -1,4 +1,5 @@
 import { api } from "./api";
+import { repaso } from "./repaso.svelte";
 
 /** Diccionario de palabras dominadas, compartido por todas las vistas. */
 class Dominadas {
@@ -24,6 +25,8 @@ class Dominadas {
     si ? n.add(lema) : n.delete(lema);
     this.nuevas = n;
     api.evento("dominada_toggle", dia, { lema, estado: si });
+    // Las dominadas salen del repaso (y vuelven si se desmarcan).
+    if (repaso.tiene(lema)) repaso.refrescar();
   }
 }
 

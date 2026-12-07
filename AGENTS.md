@@ -97,3 +97,5 @@ Para que la app enseñe la corrección:
 - Si Rubén solo copia la corrección del chat, la importa en la app (paso «Corrección» → elegir archivo o pegar el JSON).
 
 Las palabras dominadas no entran en el listado de vocabulario del día siguiente. La lista completa llega en el campo `dominadas` del último `respuestas-dia-NN.json`; `analitica/dominadas.json` es solo la copia local de la app y no está en el repositorio (los archivos de guardado van en `.gitignore`). Si no hay ninguna de las dos, pedirla antes de escribir el día.
+
+Las palabras que Rubén más falla en el repaso de la app llegan en el campo `sanguijuelas` del mismo JSON. Se vuelven a usar en la historia siguiente.

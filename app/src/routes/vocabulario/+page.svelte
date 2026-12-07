@@ -2,10 +2,13 @@
   import { onMount } from "svelte";
   import { api } from "#lib/api.ts";
   import { dominadas } from "#lib/dominadas.svelte.ts";
+  import { repaso, tarjetaDe } from "#lib/repaso.svelte.ts";
+  import type { Dia } from "#lib/types.ts";
   import { trCompare, trLower } from "#lib/tr.ts";
 
   type Fila = { lema: string; es: string; dias: number[] };
   let filas = $state<Fila[]>([]);
+  const porDia = new Map<number, Dia>();
   let q = $state("");
   let filtro = $state<"todas" | "aprender" | "dominadas">("todas");
 
@@ -14,6 +17,7 @@
     const m = new Map<string, Fila>();
     for (const r of resumen) {
       const d = await api.dia(r.dia);
+      porDia.set(d.dia, d);
       for (const v of d.vocabulario) {
         const f = m.get(v.lema) ?? { lema: v.lema, es: v.es, dias: [] };
         f.dias.push(d.dia);
@@ -25,6 +29,12 @@
     for (const l of dominadas.lemas) if (!m.has(l)) m.set(l, { lema: l, es: "", dias: [] });
     filas = [...m.values()].sort((a, b) => trCompare(a.lema, b.lema));
   });
+
+  /** La tarjeta sale del primer día en que aparece la palabra, con su frase. */
+  function repasar(f: Fila) {
+    const d = porDia.get(Math.min(...f.dias));
+    repaso.anadir([d ? tarjetaDe(d, f.lema, f.es) : { lema: f.lema, es: f.es }]);
+  }
 
   const visibles = $derived(
     filas.filter((f) => {
@@ -50,17 +60,21 @@
 </div>
 <div class="card" data-zona="Vocabulario">
   <table>
-    <thead><tr><th>Palabra</th><th>Español</th><th>Visto en</th><th>Dominada</th></tr></thead>
+    <thead><tr><th>Palabra</th><th>Español</th><th>Visto en</th><th>Repaso</th><th>Dominada</th></tr></thead>
     <tbody>
       {#each visibles as f (f.lema)}
         <tr>
           <td><b>{f.lema}</b></td>
           <td>{f.es}</td>
           <td>{f.dias.length ? f.dias.map((d) => `Día ${d}`).join(", ") : "—"}</td>
+          <td>
+            {#if repaso.tiene(f.lema)}<span class="chip ok">En el repaso</span>
+            {:else}<button class="btn mini" onclick={() => repasar(f)} aria-label="Añadir al repaso: {f.lema}">+ Repasar</button>{/if}
+          </td>
           <td><button class="toggle" class:on={dominadas.tiene(f.lema)} aria-pressed={dominadas.tiene(f.lema)} aria-label="Dominada: {f.lema}" onclick={() => dominadas.toggle(f.lema)}><span class="switch"></span></button></td>
         </tr>
       {:else}
-        <tr><td colspan="4" class="vacio">Nada que mostrar.</td></tr>
+        <tr><td colspan="5" class="vacio">Nada que mostrar.</td></tr>
       {/each}
     </tbody>
   </table>
@@ -73,5 +87,6 @@
   th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding: 8px; border-bottom: 1px solid var(--line); }
   td { padding: 9px 8px; border-bottom: 1px solid var(--line); }
   td b { font-family: var(--read); font-size: 16px; font-weight: 600; }
+  .mini { padding: 3px 10px; font-size: 12px; }
   .vacio { color: var(--muted); text-align: center; }
 </style>

@@ -2,17 +2,22 @@
   import { onMount } from "svelte";
   import { api } from "#lib/api.ts";
   import { dominadas } from "#lib/dominadas.svelte.ts";
+  import { repaso } from "#lib/repaso.svelte.ts";
+  import type { Resumen } from "#lib/srs.ts";
   import type { DiaResumen, Gramatica, Progreso } from "#lib/types.ts";
 
   let prog = $state<Progreso | null>(null);
   let dias = $state<DiaResumen[]>([]);
   let gram = $state<Gramatica | null>(null);
   let error = $state("");
+  let mazo = $state<Resumen | null>(null);
 
   onMount(async () => {
     try {
       [prog, dias] = await Promise.all([api.progreso(), api.dias()]);
       gram = await api.gramatica().catch(() => null);
+      await repaso.cargar();
+      mazo = await api.srs.resumen(repaso.reloj()).catch(() => null);
     } catch (e) {
       error = String(e);
     }
@@ -33,6 +38,8 @@
   const ultimo = $derived(dias[0]);
   const notas = $derived(dias.map((d) => d.nota).filter((x): x is number => x != null));
   const media = $derived(notas.length ? notas.reduce((a, b) => a + b, 0) / notas.length : null);
+  const pendientes = $derived(mazo ? mazo.pendientes.nuevas + mazo.pendientes.aprendiendo + mazo.pendientes.repaso : 0);
+  const aciertos = $derived(mazo?.revisiones_7d ? Math.round((mazo.aciertos_7d / mazo.revisiones_7d) * 100) : null);
   const temaDe = $derived(new Map((gram?.temas ?? []).filter((t) => t.foco).reverse().map((t) => [t.foco!, t.id])));
 </script>
 
@@ -69,6 +76,18 @@
     <div class="legend">desconocido <i style="background:var(--l0)"></i><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i> dominado</div>
   </div>
   <div class="col">
+    {#if mazo}
+      <div class="card">
+        <h3>Repaso</h3>
+        {#if mazo.total}
+          <p class="titulo">{pendientes ? `${pendientes} ${pendientes === 1 ? "tarjeta toca" : "tarjetas tocan"} hoy` : "Nada pendiente hoy"}</p>
+          <p class="sub" style="margin-bottom:14px">{mazo.total} en el mazo · {mazo.maduras} maduras · aciertos de la semana: {aciertos == null ? "—" : `${aciertos} %`}</p>
+          <a class="btn primary" href="/repaso">Repasar →</a>
+        {:else}
+          <p class="sub" style="margin-bottom:0">Aún no hay palabras. Haz clic en una palabra de la historia y pulsa «Repasar».</p>
+        {/if}
+      </div>
+    {/if}
     {#if ultimo}
       <div class="card">
         <h3>Seguir donde lo dejaste</h3>

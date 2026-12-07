@@ -23,6 +23,8 @@ Objetivo: saber qué está funcionando, qué no, y decidir el foco y el vocabula
 | `respuesta` | Sales de un campo de ejercicio | `dia`, `item_id`, `intentos` |
 | `export_respuestas` | Exportas el JSON | `dia` |
 | `import_correccion` | Importas la corrección | `dia`, `nota`, `aciertos`, `total` |
+| `repaso_anadir` | Mandas palabras al repaso | `lemas`, `nuevas` (cuántas entraron) |
+| `repaso` | Respondes una tarjeta del repaso | `lema`, `boton` (1 Again, 2 Hard, 3 Good), `estado` antes, `intervalo` nuevo, `ms` en la carta (máximo 60 s, como Anki) |
 
 Cada evento lleva `ts` (fecha y hora local) y `sesion` (id de la sesión de estudio). Los tiempos se cortan si no hay actividad en 5 minutos, para no contar la app abierta sin usar.
 
@@ -33,6 +35,7 @@ Cada evento lleva `ts` (fecha y hora local) y `sesion` (id de la sesión de estu
 | `dias` | Día, fecha, foco, tipo, temática, frases, nota, cierre, minutos totales |
 | `items` | Una fila por pregunta corregida: día, id, bloque, tipo, ok, tipo de error |
 | `progreso` | Historial de nivel de cada punto (fecha, antes, después). Sustituye a `analitica/progreso.json`, que se sigue exportando para Claude y Cursor. |
+| `tarjetas` / `revisiones` | Mazo de repaso tipo Anki: estado SM-2 de cada palabra y cada respuesta con el estado de antes (para deshacer) |
 | `palabras` | Lema, primera vez visto, veces visto, hovers, dominada (sí/no, fecha) |
 
 ## Métricas del dashboard

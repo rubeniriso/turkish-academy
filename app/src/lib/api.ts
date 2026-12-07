@@ -3,6 +3,8 @@
 // y guarda lo del alumno en localStorage, para poder probar la interfaz sin compilar Rust.
 
 import type { Correccion, Dia, DiaCorregido, DiaResumen, Dialogo, Gramatica, Progreso, Tema } from "./types";
+import * as srs from "./srs";
+import type { Cola, Mazo, NuevaTarjeta, Opciones, Reloj, Resumen } from "./srs";
 
 const enTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -93,6 +95,15 @@ function sinSoluciones(d: Dia): Dia {
   }
   return d;
 }
+
+// Mazo de repaso en el navegador: mismo comportamiento que db.rs, guardado en localStorage.
+const mazoLocal = {
+  leer: (): Mazo => ls.get<Mazo>("ta-mazo", { tarjetas: [], revisiones: [] }),
+  opciones: (): Opciones => ({ ...srs.OPCIONES_ANKI, ...ls.get<Partial<Opciones>>("ta-srs-opciones", {}) }),
+  async cola(r: Reloj): Promise<Cola> {
+    return srs.cola(mazoLocal.leer(), r, mazoLocal.opciones(), new Set(await api.dominadas()));
+  },
+};
 
 export const api = {
   enTauri,
@@ -216,8 +227,9 @@ export const api = {
       return invoke("export_respuestas", { dia, exportado, tiemposMin, dominadasNuevas, ruta: ruta ?? null });
     const { cierre = null, ...respuestas } = await api.respuestas(dia);
     const dominadas = (await api.dominadas()).sort();
+    const sanguijuelas = (await api.srs.resumen(srs.reloj())).sanguijuelas;
     return JSON.stringify(
-      { formato: "turkish-academy/respuestas@1", dia, exportado, tiempos_min: tiemposMin, cierre, respuestas, dominadas_nuevas: dominadasNuevas, dominadas },
+      { formato: "turkish-academy/respuestas@1", dia, exportado, tiempos_min: tiemposMin, cierre, respuestas, dominadas_nuevas: dominadasNuevas, dominadas, sanguijuelas },
       null,
       2,
     ) + "\n";
@@ -237,5 +249,76 @@ export const api = {
     a.download = nombre;
     a.click();
     return nombre;
+  },
+
+  /** Repaso espaciado tipo Anki. En Tauri, comandos srs_* de lib.rs. */
+  srs: {
+    async opciones(): Promise<Opciones> {
+      if (enTauri) return invoke("srs_opciones");
+      return mazoLocal.opciones();
+    },
+
+    async fijarOpciones(opciones: Opciones): Promise<void> {
+      if (enTauri) return invoke("srs_fijar_opciones", { opciones });
+      ls.set("ta-srs-opciones", opciones);
+    },
+
+    cola(reloj: Reloj): Promise<Cola> {
+      if (enTauri) return invoke("srs_cola", { reloj });
+      return mazoLocal.cola(reloj);
+    },
+
+    /** Botón 1 (Again), 2 (Hard) o 3 (Good). Devuelve la cola siguiente. */
+    async responder(id: number, boton: 1 | 2 | 3, reloj: Reloj, ms: number): Promise<Cola> {
+      if (enTauri) return invoke("srs_responder", { id, boton, reloj, ms });
+      const m = mazoLocal.leer();
+      const t = m.tarjetas.find((x) => x.id === id);
+      if (!t) throw new Error("Esa tarjeta ya no está en el mazo.");
+      const { id: _, lema, es, forma, forma_es, gram, frase, frase_es, dia, ...antes } = t;
+      const n = srs.responder(antes, boton, reloj.ahora, reloj.hoy, mazoLocal.opciones(), srs.semilla(id, t.repasos));
+      m.revisiones.push({ tarjeta: id, ts: reloj.ahora, dia: reloj.hoy, boton, estado: t.estado, intervalo: n.intervalo, ms: Math.min(Math.max(ms, 0), 60_000), antes });
+      Object.assign(t, n);
+      ls.set("ta-mazo", m);
+      return mazoLocal.cola(reloj);
+    },
+
+    async deshacer(reloj: Reloj): Promise<Cola> {
+      if (enTauri) return invoke("srs_deshacer", { reloj });
+      const m = mazoLocal.leer();
+      const r = m.revisiones.pop();
+      const t = r && m.tarjetas.find((x) => x.id === r.tarjeta);
+      if (t && r) Object.assign(t, r.antes);
+      ls.set("ta-mazo", m);
+      const c = await mazoLocal.cola(reloj);
+      // Como Anki: tras deshacer vuelve a salir esa misma tarjeta.
+      if (t && !(await api.dominadas()).includes(t.lema)) {
+        const o = mazoLocal.opciones();
+        return { ...c, tarjeta: t, previsto: srs.previsto(t, reloj.ahora, reloj.hoy, o, srs.semilla(t.id, t.repasos)), proxima: null };
+      }
+      return c;
+    },
+
+    /** Mete palabras en el mazo (sin duplicar) y devuelve todos los lemas que hay en él. */
+    async anadir(tarjetas: NuevaTarjeta[]): Promise<string[]> {
+      if (enTauri) return invoke("srs_anadir", { tarjetas });
+      const m = mazoLocal.leer();
+      let id = Math.max(0, ...m.tarjetas.map((t) => t.id));
+      for (const t of tarjetas) {
+        const lema = t.lema.trim();
+        if (lema && !m.tarjetas.some((x) => x.lema === lema)) m.tarjetas.push({ ...t, lema, id: ++id, ...srs.planNuevo() });
+      }
+      ls.set("ta-mazo", m);
+      return m.tarjetas.map((t) => t.lema);
+    },
+
+    lemas(): Promise<string[]> {
+      if (enTauri) return invoke("srs_lemas");
+      return Promise.resolve(mazoLocal.leer().tarjetas.map((t) => t.lema));
+    },
+
+    async resumen(reloj: Reloj): Promise<Resumen> {
+      if (enTauri) return invoke("srs_resumen", { reloj });
+      return srs.resumen(mazoLocal.leer(), reloj, mazoLocal.opciones(), new Set(await api.dominadas()));
+    },
   },
 };

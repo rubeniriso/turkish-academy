@@ -3,6 +3,7 @@
   import { onDestroy } from "svelte";
   import { api } from "#lib/api.ts";
   import { dominadas } from "#lib/dominadas.svelte.ts";
+  import { repaso, tarjetaDe } from "#lib/repaso.svelte.ts";
   import { trCompare } from "#lib/tr.ts";
   import type { Dia, DiaCorregido, Tema, Token } from "#lib/types.ts";
   import Texto from "#lib/components/Texto.svelte";
@@ -120,6 +121,19 @@
     aviso = "JSON copiado. Pégalo en el chat con Claude o Cursor.";
   }
 
+  async function repasar(lema: string, es?: string) {
+    if (!dia || repaso.tiene(lema)) return;
+    await repaso.anadir([tarjetaDe(dia, lema, es)]);
+  }
+
+  /** Todo el vocabulario del día que no está dominado ni en el mazo. */
+  const sinRepasar = $derived(vocab.filter((v) => !dominadas.tiene(v.lema) && !repaso.tiene(v.lema)));
+  async function repasarTodo() {
+    if (!dia || !sinRepasar.length) return;
+    const d = dia;
+    await repaso.anadir(sinRepasar.map((v) => tarjetaDe(d, v.lema, v.es)));
+  }
+
   const rellenas = $derived(Object.values(respuestas).filter((v) => v.trim()).length);
   const total = $derived(dia ? dia.ejercicios.reduce((s, b) => s + b.items.length, 0) : 0);
 </script>
@@ -157,11 +171,11 @@
         <article class="story" lang="tr" data-zona="Historia">
           {#each dia.historia as b}
             {#if b.tipo === "parrafo"}
-              <p><Texto tokens={b.tokens} onpalabra={abrirPop} /></p>
+              <p><Texto tokens={b.tokens} onpalabra={abrirPop} enRepaso={repaso.lemas} /></p>
             {:else}
               <figure>
                 {#if imagenes[b.src]}<img src={imagenes[b.src]} alt={b.alt ?? ""} />{:else}<div class="img-ph"></div>{/if}
-                {#if b.pie_tokens}<figcaption><Texto tokens={b.pie_tokens} onpalabra={abrirPop} /></figcaption>{:else if b.pie}<figcaption>{b.pie}</figcaption>{/if}
+                {#if b.pie_tokens}<figcaption><Texto tokens={b.pie_tokens} onpalabra={abrirPop} enRepaso={repaso.lemas} /></figcaption>{:else if b.pie}<figcaption>{b.pie}</figcaption>{/if}
               </figure>
             {/if}
           {/each}
@@ -176,10 +190,14 @@
       </div>
       <aside class="card vocab" data-zona="Kelimeler">
         <h3>Kelimeler · {porAprender} por aprender</h3>
-        <p class="note" style="margin:0 0 8px">Marca las que ya dominas. Dejan de subrayarse y no saldrán en las listas de días siguientes.</p>
+        <p class="note" style="margin:0 0 8px">Marca las que ya dominas. Dejan de subrayarse y no saldrán en las listas de días siguientes. Con <b>+</b> van al repaso.</p>
+        <button class="btn todo" disabled={!sinRepasar.length} onclick={repasarTodo}>
+          {sinRepasar.length ? `Añadir todo el vocabulario al repaso · ${sinRepasar.length}` : "Todo el vocabulario está en el repaso"}
+        </button>
         {#each vocab as v (v.lema)}
           <div class="row" class:mastered={dominadas.tiene(v.lema)}>
             <div><b>{v.lema}</b><span>{v.es}</span></div>
+            <button class="mas" class:on={repaso.tiene(v.lema)} disabled={repaso.tiene(v.lema)} title={repaso.tiene(v.lema) ? "Ya está en el repaso" : "Añadir al repaso"} aria-label="{repaso.tiene(v.lema) ? 'En el repaso' : 'Añadir al repaso'}: {v.lema}" onclick={() => repasar(v.lema, v.es)}>{repaso.tiene(v.lema) ? "✓" : "+"}</button>
             <button class="toggle" class:on={dominadas.tiene(v.lema)} aria-pressed={dominadas.tiene(v.lema)} aria-label="Dominada: {v.lema}" onclick={() => dominadas.toggle(v.lema, n)}><span class="switch"></span></button>
           </div>
         {/each}
@@ -222,6 +240,7 @@
     <div class="lemma">{l}</div>
     <div class="gram">{glosa.get(l) ?? pop.t.es}{pop.t.gram ? ` · aquí: ${pop.t.es} (${pop.t.gram})` : ""}</div>
     <button class="toggle" class:on={dominadas.tiene(l)} aria-pressed={dominadas.tiene(l)} onclick={() => dominadas.toggle(l, n)}><span class="switch"></span>Ya la domino</button>
+    <button class="btn repasar" disabled={repaso.tiene(l)} onclick={() => repasar(l, glosa.get(l))}>{repaso.tiene(l) ? "✓ En el repaso" : "+ Repasar"}</button>
     <p class="note" style="margin:10px 0 0">
       {dominadas.tiene(l) ? "En tu diccionario. No se subraya ni sale en próximas listas." : glosa.has(l) ? "Está en la lista de vocabulario de hoy." : "No está en la lista de hoy."}
     </p>
@@ -247,7 +266,12 @@
   .trad summary { font-family: var(--ui); cursor: pointer; color: var(--muted); font-size: 14px; }
   .finish { margin-top: 10px; }
   .vocab { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; }
-  .row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .todo { width: 100%; justify-content: center; font-size: 13px; margin-bottom: 8px; }
+  .mas { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font-weight: 700; padding: 0; line-height: 1; }
+  .mas:hover:not(:disabled) { border-color: var(--accent); }
+  .mas.on { background: var(--accent-soft); border-color: transparent; cursor: default; }
+  .repasar { margin-top: 10px; width: 100%; justify-content: center; font-size: 13px; padding: 6px 10px; }
+  .row { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
   .row b { font-family: var(--read); font-weight: 600; font-size: 15px; }
   .row span { color: var(--muted); display: block; font-size: 13px; }
   .row.mastered b { text-decoration: line-through; color: var(--muted); }

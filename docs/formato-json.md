@@ -86,11 +86,14 @@ Reglas:
     "preg_01": "b"
   },
   "dominadas_nuevas": ["ekmek", "çay"],
-  "dominadas": ["çay", "ekmek", "günaydın"]
+  "dominadas": ["çay", "ekmek", "günaydın"],
+  "sanguijuelas": ["uyanmak"]
 }
 ```
 
 `dominadas` es la lista completa del diccionario. `analitica/dominadas.json` no se sube al repositorio (está en `.gitignore`, como todos los archivos de guardado), así que es por aquí por donde Claude y Cursor la reciben.
+
+`sanguijuelas` son las palabras del repaso que se han fallado 8 veces o más (como las marca Anki). El mazo de repaso vive en SQLite y no se sube; por aquí llegan las que cuestan, para meterlas en la historia siguiente. Puede faltar en archivos antiguos.
 
 Este es el archivo que pegas en el chat. Basta con decir «corrige esto».
 

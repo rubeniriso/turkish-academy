@@ -17,15 +17,9 @@
   "lema": "çünkü",
   "es": "porque"
  },
- "havayı": {
+ "hava": {
   "lema": "hava",
-  "es": "el tiempo",
-  "gram": "acusativo · y de unión · a → ı"
- },
- "sevdim": {
-  "lema": "sevmek",
-  "es": "me gustó",
-  "gram": "-di · 1.ª sg. · e → i"
+  "es": "el tiempo"
  },
  "ve": {
   "lema": "ve",
@@ -256,10 +250,10 @@
   "lema": "yorgun",
   "es": "cansado"
  },
- "mu": {
-  "lema": "mi",
-  "es": "¿…?",
-  "gram": "pregunta · u → u"
+ "görünüyor": {
+  "lema": "görünmek",
+  "es": "se ven",
+  "gram": "-iyor · ü"
  },
  "biraz": {
   "lema": "biraz",
@@ -356,18 +350,9 @@
   "es": "tuve hambre",
   "gram": "-di · 1.ª sg. · k sorda, t · a → ı"
  },
- "güneş": {
-  "lema": "güneş",
-  "es": "sol"
- },
- "sıcak": {
-  "lema": "sıcak",
-  "es": "caliente"
- },
- "oldu": {
-  "lema": "olmak",
-  "es": "se puso",
-  "gram": "-di · 3.ª sg. · o → u"
+ "çok": {
+  "lema": "çok",
+  "es": "muy, mucho"
  },
  "gözlerimi": {
   "lema": "göz",
@@ -449,9 +434,9 @@
   "es": "no era",
   "gram": "-di · e → i"
  },
- "çiçek": {
-  "lema": "çiçek",
-  "es": "flor"
+ "resim": {
+  "lema": "resim",
+  "es": "cuadro"
  },
  "gördü": {
   "lema": "görmek",

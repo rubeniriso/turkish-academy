@@ -19,10 +19,10 @@ LEX = ROOT / "programa" / "lexico" / "dia-03.json"
 FRASES = 40
 
 PARRAFOS = [
-    "Cumartesi denize gittim, çünkü havayı sevdim ve Sena da geldi. Sabah sekizde evden çıktım. Durağa yürüdüm ve otobüse bindim. Otobüste yer vardı ama otobüs kalabalıktı. Sena kapıda durdu ve bana baktı. «Denize mi gidiyoruz?» dedi. «Evet, köprüden geçiyoruz ve sahile iniyoruz» dedim.",
-    "Köprü uzundu ve rüzgâr vardı. Köprüden şehri gördüm. Şehir güzeldi ama deniz daha güzeldi. Sahile indik. Kum sıcaktı ve su soğuktu. Sena kumda oturdu. «Gözlerin yorgun mu?» dedi. «Biraz, ama denize girmek istiyorum» dedim.",
-    "Suya girdim ve biraz yüzdüm. Su soğuktu ama temizdi. Sena beni kumda bekledi. Sonra çıktım, çünkü üşüdüm. Havluyu aldım ve yüzümü kuruladım. Kuma oturdum. Bir simit aldım, çünkü acıktım. Güneş sıcak oldu ve gözlerimi kapattım.",
-    "Sonra müzeye gittik, çünkü yağmur başladı. Müze sahile yakındı. Bilet aldım. Bilet çantadaydı. İçeride sessizdi ve bir film vardı. Filmi sevdik ama uzun değildi. Sena bir çiçek gördü. Çiçek maviydi ve küçüktü.",
+    "Cumartesi denize gittim, çünkü hava güzeldi ve Sena da geldi. Sabah sekizde evden çıktım. Durağa yürüdüm ve otobüse bindim. Otobüste yer vardı ama otobüs kalabalıktı. Sena kapıda durdu ve bana baktı. «Denize mi gidiyoruz?» dedi. «Evet, köprüden geçiyoruz ve sahile iniyoruz» dedim.",
+    "Köprü uzundu ve rüzgâr vardı. Köprüden şehri gördüm. Şehir güzeldi ama deniz daha güzeldi. Sahile indik. Kum sıcaktı ve su soğuktu. Sena kumda oturdu. «Gözlerin yorgun görünüyor» dedi. «Biraz, ama denize girmek istiyorum» dedim.",
+    "Suya girdim ve biraz yüzdüm. Su soğuktu ama temizdi. Sena beni kumda bekledi. Sonra çıktım, çünkü üşüdüm. Havluyu aldım ve yüzümü kuruladım. Kuma oturdum. Bir simit aldım, çünkü acıktım. Hava çok sıcaktı ve gözlerimi kapattım.",
+    "Sonra müzeye gittik, çünkü yağmur başladı. Müze sahile yakındı. Bilet aldım. Bilet çantadaydı. İçeride sessizdi ve bir film vardı. Filmi sevdik ama uzun değildi. Sena bir resim gördü. Resim maviydi ve küçüktü.",
     "Akşam köye döndük. Köy küçüktü ve göl yakındı. Gölde bir kayık vardı. Kayık suda durdu. Kayığa bindik ve biraz gittik. Su sakindi. Sena «Yarın yine gelir misin?» dedi. «Evet, pazar yine denize gelirim» dedim. Eve geç döndüm ve hemen yattım.",
 ]
 
@@ -34,10 +34,10 @@ INTRO = [
 ]
 
 TRAD = [
-    "El sábado fui al mar, porque me gustó el tiempo y Sena también vino. Salí de casa a las ocho de la mañana. Caminé hasta la parada y subí al autobús. En el autobús había sitio, pero el autobús estaba lleno. Sena se quedó en la puerta y me miró. «¿Vamos al mar?» dijo. «Sí, pasamos por el puente y bajamos a la orilla» dije.",
-    "El puente era largo y había viento. Desde el puente vi la ciudad. La ciudad era bonita, pero el mar era más bonito. Bajamos a la orilla. La arena estaba caliente y el agua estaba fría. Sena se sentó en la arena. «¿Tienes los ojos cansados?» dijo. «Un poco, pero quiero meterme en el mar» dije.",
-    "Me metí en el agua y nadé un poco. El agua estaba fría, pero estaba limpia. Sena me esperó en la arena. Luego salí, porque tenía frío. Cogí la toalla y me sequé la cara. Me senté en la arena. Compré un simit, porque tenía hambre. El sol se puso caliente y cerré los ojos.",
-    "Luego fuimos al museo, porque empezó a llover. El museo estaba cerca de la orilla. Compré la entrada. La entrada estaba en el bolso. Dentro estaba en silencio y había una película. Nos gustó la película, pero no era larga. Sena vio una flor. La flor era azul y era pequeña.",
+    "El sábado fui al mar, porque hacía buen tiempo y Sena también vino. Salí de casa a las ocho de la mañana. Caminé hasta la parada y subí al autobús. En el autobús había sitio, pero el autobús estaba lleno. Sena se quedó en la puerta y me miró. «¿Vamos al mar?» dijo. «Sí, pasamos por el puente y bajamos a la orilla» dije.",
+    "El puente era largo y había viento. Desde el puente vi la ciudad. La ciudad era bonita, pero el mar era más bonito. Bajamos a la orilla. La arena estaba caliente y el agua estaba fría. Sena se sentó en la arena. «Se te ven los ojos cansados» dijo. «Un poco, pero quiero meterme en el mar» dije.",
+    "Me metí en el agua y nadé un poco. El agua estaba fría, pero estaba limpia. Sena me esperó en la arena. Luego salí, porque tenía frío. Cogí la toalla y me sequé la cara. Me senté en la arena. Compré un simit, porque tenía hambre. Hacía mucho calor y cerré los ojos.",
+    "Luego fuimos al museo, porque empezó a llover. El museo estaba cerca de la orilla. Compré la entrada. La entrada estaba en el bolso. Dentro estaba en silencio y había una película. Nos gustó la película, pero no era larga. Sena vio un cuadro. El cuadro era azul y era pequeño.",
     "Por la tarde volvimos al pueblo. El pueblo era pequeño y el lago estaba cerca. En el lago había una barca. La barca estaba en el agua. Subimos a la barca y avanzamos un poco. El agua estaba en calma. Sena dijo «¿Vienes otra vez mañana?». «Sí, el domingo vuelvo otra vez al mar» dije. Volví a casa tarde y me acosté enseguida.",
 ]
 
@@ -48,7 +48,7 @@ GLOSARIO = [
     ("bilet", "entrada"),
     ("binmek", "subir"),
     ("biraz", "un poco"),
-    ("çiçek", "flor"),
+    ("çok", "muy, mucho"),
     ("çünkü", "porque"),
     ("daha", "más"),
     ("deniz", "mar"),
@@ -62,8 +62,8 @@ GLOSARIO = [
     ("girmek", "entrar"),
     ("göl", "lago"),
     ("görmek", "ver"),
+    ("görünmek", "verse, parecer"),
     ("göz", "ojo"),
-    ("güneş", "sol"),
     ("havlu", "toalla"),
     ("hemen", "enseguida"),
     ("inmek", "bajar"),
@@ -78,6 +78,7 @@ GLOSARIO = [
     ("mavi", "azul"),
     ("müze", "museo"),
     ("pazar", "domingo"),
+    ("resim", "cuadro"),
     ("sahil", "orilla"),
     ("sekiz", "ocho"),
     ("sessiz", "en silencio"),
@@ -249,8 +250,7 @@ def lexico() -> dict:
         "denize": e("deniz", "al mar", "dativo · i → e"),
         "gittim": e("gitmek", "fui", "-di · 1.ª sg. · t sorda"),
         "çünkü": e("çünkü", "porque"),
-        "havayı": e("hava", "el tiempo", "acusativo · y de unión · a → ı"),
-        "sevdim": e("sevmek", "me gustó", "-di · 1.ª sg. · e → i"),
+        "hava": e("hava", "el tiempo"),
         "ve": e("ve", "y"),
         "sena": e("Sena", "Sena"),
         "da": e("da", "también"),
@@ -300,7 +300,7 @@ def lexico() -> dict:
         "oturdu": e("oturmak", "se sentó", "-di · 3.ª sg. · u → u"),
         "gözlerin": e("göz", "tus ojos", "plural · posesivo 2.ª sg. · ö → e"),
         "yorgun": e("yorgun", "cansado"),
-        "mu": e("mi", "¿…?", "pregunta · u → u"),
+        "görünüyor": e("görünmek", "se ven", "-iyor · ü"),
         "biraz": e("biraz", "un poco"),
         "girmek": e("girmek", "entrar"),
         "istiyorum": e("istemek", "quiero", "-iyor · 1.ª sg."),
@@ -322,9 +322,7 @@ def lexico() -> dict:
         "bir": e("bir", "un, una"),
         "simit": e("simit", "simit, rosca de pan"),
         "acıktım": e("acıkmak", "tuve hambre", "-di · 1.ª sg. · k sorda, t · a → ı"),
-        "güneş": e("güneş", "sol"),
-        "sıcak": e("sıcak", "caliente"),
-        "oldu": e("olmak", "se puso", "-di · 3.ª sg. · o → u"),
+        "çok": e("çok", "muy, mucho"),
         "gözlerimi": e("göz", "mis ojos", "plural · posesivo · acusativo"),
         "kapattım": e("kapatmak", "cerré", "-di · 1.ª sg. · t sorda · a → ı"),
         "müzeye": e("müze", "al museo", "dativo · y de unión · e"),
@@ -342,7 +340,7 @@ def lexico() -> dict:
         "sevdik": e("sevmek", "nos gustó", "-di · 1.ª pl. · e → i"),
         "uzun": e("uzun", "largo"),
         "değildi": e("değil", "no era", "-di · e → i"),
-        "çiçek": e("çiçek", "flor"),
+        "resim": e("resim", "cuadro"),
         "gördü": e("görmek", "vio", "-di · 3.ª sg. · ö → ü"),
         "maviydi": e("mavi", "era azul", "-di · y de unión · i → i"),
         "küçüktü": e("küçük", "era pequeño", "-di · k sorda, t · ü → ü"),

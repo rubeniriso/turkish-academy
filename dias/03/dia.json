@@ -63,20 +63,18 @@
      "t": " "
     },
     {
-     "t": "havayı",
+     "t": "hava",
      "lema": "hava",
-     "es": "el tiempo",
-     "gram": "acusativo · y de unión · a → ı"
+     "es": "el tiempo"
     },
     {
      "t": " "
     },
     {
-     "t": "sevdim",
-     "lema": "sevmek",
-     "es": "me gustó",
-     "gram": "-di · 1.ª sg. · e → i",
-     "vocab": true
+     "t": "güzeldi",
+     "lema": "güzel",
+     "es": "era bonito",
+     "gram": "-di · e → i"
     },
     {
      "t": " "
@@ -407,7 +405,7 @@
      "t": "."
     }
    ],
-   "es": "El sábado fui al mar, porque me gustó el tiempo y Sena también vino. Salí de casa a las ocho de la mañana. Caminé hasta la parada y subí al autobús. En el autobús había sitio, pero el autobús estaba lleno. Sena se quedó en la puerta y me miró. «¿Vamos al mar?» dijo. «Sí, pasamos por el puente y bajamos a la orilla» dije."
+   "es": "El sábado fui al mar, porque hacía buen tiempo y Sena también vino. Salí de casa a las ocho de la mañana. Caminé hasta la parada y subí al autobús. En el autobús había sitio, pero el autobús estaba lleno. Sena se quedó en la puerta y me miró. «¿Vamos al mar?» dijo. «Sí, pasamos por el puente y bajamos a la orilla» dije."
   },
   {
    "tipo": "parrafo",
@@ -649,13 +647,14 @@
      "t": " "
     },
     {
-     "t": "mu",
-     "lema": "mi",
-     "es": "¿…?",
-     "gram": "pregunta · u → u"
+     "t": "görünüyor",
+     "lema": "görünmek",
+     "es": "se ven",
+     "gram": "-iyor · ü",
+     "vocab": true
     },
     {
-     "t": "?» "
+     "t": "» "
     },
     {
      "t": "dedi",
@@ -721,7 +720,7 @@
      "t": "."
     }
    ],
-   "es": "El puente era largo y había viento. Desde el puente vi la ciudad. La ciudad era bonita, pero el mar era más bonito. Bajamos a la orilla. La arena estaba caliente y el agua estaba fría. Sena se sentó en la arena. «¿Tienes los ojos cansados?» dijo. «Un poco, pero quiero meterme en el mar» dije."
+   "es": "El puente era largo y había viento. Desde el puente vi la ciudad. La ciudad era bonita, pero el mar era más bonito. Bajamos a la orilla. La arena estaba caliente y el agua estaba fría. Sena se sentó en la arena. «Se te ven los ojos cansados» dijo. «Un poco, pero quiero meterme en el mar» dije."
   },
   {
    "tipo": "parrafo",
@@ -996,27 +995,27 @@
      "t": ". "
     },
     {
-     "t": "Güneş",
-     "lema": "güneş",
-     "es": "sol",
+     "t": "Hava",
+     "lema": "hava",
+     "es": "el tiempo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "çok",
+     "lema": "çok",
+     "es": "muy, mucho",
      "vocab": true
     },
     {
      "t": " "
     },
     {
-     "t": "sıcak",
+     "t": "sıcaktı",
      "lema": "sıcak",
-     "es": "caliente"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "oldu",
-     "lema": "olmak",
-     "es": "se puso",
-     "gram": "-di · 3.ª sg. · o → u"
+     "es": "estaba caliente",
+     "gram": "-di · k sorda, t · a → ı"
     },
     {
      "t": " "
@@ -1049,7 +1048,7 @@
      "t": "."
     }
    ],
-   "es": "Me metí en el agua y nadé un poco. El agua estaba fría, pero estaba limpia. Sena me esperó en la arena. Luego salí, porque tenía frío. Cogí la toalla y me sequé la cara. Me senté en la arena. Compré un simit, porque tenía hambre. El sol se puso caliente y cerré los ojos."
+   "es": "Me metí en el agua y nadé un poco. El agua estaba fría, pero estaba limpia. Sena me esperó en la arena. Luego salí, porque tenía frío. Cogí la toalla y me sequé la cara. Me senté en la arena. Compré un simit, porque tenía hambre. Hacía mucho calor y cerré los ojos."
   },
   {
    "tipo": "parrafo",
@@ -1293,9 +1292,9 @@
      "t": " "
     },
     {
-     "t": "çiçek",
-     "lema": "çiçek",
-     "es": "flor",
+     "t": "resim",
+     "lema": "resim",
+     "es": "cuadro",
      "vocab": true
     },
     {
@@ -1312,9 +1311,9 @@
      "t": ". "
     },
     {
-     "t": "Çiçek",
-     "lema": "çiçek",
-     "es": "flor",
+     "t": "Resim",
+     "lema": "resim",
+     "es": "cuadro",
      "vocab": true
     },
     {
@@ -1349,7 +1348,7 @@
      "t": "."
     }
    ],
-   "es": "Luego fuimos al museo, porque empezó a llover. El museo estaba cerca de la orilla. Compré la entrada. La entrada estaba en el bolso. Dentro estaba en silencio y había una película. Nos gustó la película, pero no era larga. Sena vio una flor. La flor era azul y era pequeña."
+   "es": "Luego fuimos al museo, porque empezó a llover. El museo estaba cerca de la orilla. Compré la entrada. La entrada estaba en el bolso. Dentro estaba en silencio y había una película. Nos gustó la película, pero no era larga. Sena vio un cuadro. El cuadro era azul y era pequeño."
   },
   {
    "tipo": "parrafo",
@@ -1753,8 +1752,8 @@
    "es": "sábado"
   },
   {
-   "lema": "çiçek",
-   "es": "flor"
+   "lema": "çok",
+   "es": "muy, mucho"
   },
   {
    "lema": "çünkü",
@@ -1809,12 +1808,12 @@
    "es": "ver"
   },
   {
-   "lema": "göz",
-   "es": "ojo"
+   "lema": "görünmek",
+   "es": "verse, parecer"
   },
   {
-   "lema": "güneş",
-   "es": "sol"
+   "lema": "göz",
+   "es": "ojo"
   },
   {
    "lema": "havlu",
@@ -1871,6 +1870,10 @@
   {
    "lema": "pazar",
    "es": "domingo"
+  },
+  {
+   "lema": "resim",
+   "es": "cuadro"
   },
   {
    "lema": "sahil",

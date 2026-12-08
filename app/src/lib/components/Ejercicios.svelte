@@ -1,9 +1,17 @@
 <script lang="ts">
   import { api } from "#lib/api.ts";
-  import type { BloqueEjercicios, Item } from "#lib/types.ts";
+  import type { Bloque, BloqueEjercicios, Item } from "#lib/types.ts";
   import { componer, extraer, partir, type Huecos } from "#lib/huecos.ts";
 
-  let { dia, bloques, respuestas = $bindable() }: { dia: number; bloques: BloqueEjercicios[]; respuestas: Record<string, string> } = $props();
+  let {
+    dia,
+    bloques,
+    historia = [],
+    respuestas = $bindable(),
+  }: { dia: number; bloques: BloqueEjercicios[]; historia?: Bloque[]; respuestas: Record<string, string> } = $props();
+
+  // Comprensión: la historia, a la derecha de las preguntas, para tenerla a mano.
+  const parrafos = $derived(historia.flatMap((b) => (b.tipo === "parrafo" ? [b.tokens.map((t) => t.t).join("")] : [])));
 
   let ultimo: HTMLInputElement | null = null;
   const timers: Record<string, ReturnType<typeof setTimeout>> = {};
@@ -56,7 +64,9 @@
 </div>
 
 {#each bloques as b}
-  <section class="card bloque" data-zona={b.titulo}>
+  {@const conTexto = b.bloque === "comprension" && parrafos.length > 0}
+  <section class="card bloque" class:con-texto={conTexto} data-zona={b.titulo}>
+    <div class="preguntas">
     <h3>{b.titulo}</h3>
     {#if b.instruccion}<p class="instr">{b.instruccion}</p>{/if}
 
@@ -128,13 +138,24 @@
         {/each}
       </div>
     {/if}
+    </div>
+    {#if conTexto}
+      <aside class="texto" lang="tr" aria-label="Historia" data-zona="Historia">
+        <h4>Historia</h4>
+        {#each parrafos as p}<p>{p}</p>{/each}
+      </aside>
+    {/if}
   </section>
 {/each}
 
 <style>
-  .teclado { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 14px; position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 8px 0; }
+  .teclado { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 14px; position: sticky; top: var(--pasos, 0px); z-index: 3; background: var(--bg); padding: 8px 0; }
   .teclado .btn { padding: 4px 10px; font-family: var(--read); }
-  .bloque { margin-bottom: 16px; }
+  .bloque { margin-bottom: 16px; max-width: 900px; }
+  .bloque.con-texto { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .texto { position: sticky; top: calc(var(--pasos, 0px) + 60px); max-height: calc(100vh - var(--pasos, 0px) - 80px); overflow: auto; border-left: 1px solid var(--line); padding-left: 24px; font: 16px/1.7 var(--read); color: var(--ink); }
+  .texto h4 { font: 600 12px var(--ui); color: var(--muted); margin: 0 0 8px; }
+  .texto p { margin: 0 0 .9em; }
   .bloque h3 { font-size: 16px; color: var(--ink); margin-bottom: 4px; }
   .instr { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
   input, select { font: 15px var(--read); padding: 6px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; }

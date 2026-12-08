@@ -28,7 +28,7 @@ PARRAFOS = [
 
 INTRO = [
     "Ayer <em>et</em> salió <em>etti</em>. <em>et</em> acaba en e, vocal de delante, y el locativo pide esa e: <em>ette</em>. La t sorda se dobla. <em>etti</em> usa la vocal alta i.",
-    "La última vocal manda. e, i, ö, ü piden e: <em>denizde</em>, <em>köprüde</em>, <em>gölde</em>, <em>evden</em>, <em>denize</em>, <em>köprüye</em>, <em>şehire</em>. a, ı, o, u piden a: <em>kumda</em>, <em>suda</em>, <em>kayıkta</em>. Ayer <em>balık</em> salió <em>balığı</em>; eso es el acusativo. El dativo es <em>balığa</em>.",
+    "La última vocal manda. e, i, ö, ü piden e: <em>denizde</em>, <em>köprüde</em>, <em>gölde</em>, <em>evden</em>, <em>denize</em>, <em>köprüye</em>, <em>şehre</em>. a, ı, o, u piden a: <em>kumda</em>, <em>suda</em>, <em>kayıkta</em>. Ayer <em>balık</em> salió <em>balığı</em>; eso es el acusativo. El dativo es <em>balığa</em>.",
     "La consonante sorda sigue. Si la palabra acaba en p, ç, t, k, f, s, ş o h, la d se escribe t: <em>güneşte</em>, <em>bilette</em>, <em>cepte</em>. <em>beş</em> acaba en ş, así que <em>beşte</em>, no <em>beşde</em>. El dativo no lleva t.",
     "El relato es de algo ya pasado. <em>gittim</em>, <em>çıktım</em> y <em>gördüm</em> ya los conoces. No son el foco. El foco sigue siendo la vocal de delante. Hay cinco fallos y el cierre es «estoy a gusto», así que la armonía no sube.",
 ]
@@ -177,10 +177,10 @@ TRANS = [
     (
         "tr_05",
         "En «Akşam köye döndük.», cambia köy por şehir.",
-        "Akşam şehire döndük.",
+        "Akşam şehre döndük.",
         "transformación",
         "şehir",
-        "şehir acaba en i, vocal de delante: şehire. köy acaba en ö y también pide e: köye.",
+        "şehir pierde la i delante de vocal (şehr-), y la i de delante pide e: şehre. köy acaba en ö y también pide e: köye.",
     ),
     (
         "tr_06",

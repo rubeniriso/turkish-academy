@@ -282,6 +282,10 @@
   "es": "está pagando",
   "gram": "-iyor · ö redondea la e: ü"
  },
+ "diye": {
+  "lema": "diye",
+  "es": "que"
+ },
  "musun": {
   "lema": "mi",
   "es": "¿…?",
@@ -353,10 +357,20 @@
   "lema": "ama",
   "es": "pero"
  },
- "bitiyor": {
-  "lema": "bitmek",
-  "es": "se acaba",
-  "gram": "-iyor · i"
+ "kalmamış": {
+  "lema": "kalmak",
+  "es": "ya no queda",
+  "gram": "-miş negativo"
+ },
+ "simidi": {
+  "lema": "simit",
+  "es": "el simit",
+  "gram": "acusativo · i"
+ },
+ "alamıyor": {
+  "lema": "almak",
+  "es": "no puede llevarse",
+  "gram": "-ebil negativo · -iyor"
  },
  "yok": {
   "lema": "yok",
@@ -384,15 +398,10 @@
   "es": "busco",
   "gram": "-iyor · 1.ª sg. · a → ı"
  },
- "bulmuyorum": {
+ "bulamıyorum": {
   "lema": "bulmak",
-  "es": "no encuentro",
-  "gram": "negación · -iyor · 1.ª sg. · u"
- },
- "kalmıyor": {
-  "lema": "kalmak",
-  "es": "no queda",
-  "gram": "negación · -iyor · a → ı"
+  "es": "no puedo encontrar",
+  "gram": "-ebil negativo · -iyor · 1.ª sg."
  },
  "akşam": {
   "lema": "akşam",

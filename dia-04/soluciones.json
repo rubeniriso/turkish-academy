@@ -333,11 +333,11 @@
     "vocal": "i"
   },
   "tr_07": {
-    "respuesta": "Ben bir simit istiyorum ama bulmuyorum.",
+    "respuesta": "Ben bir simit istiyorum ama bulamıyorum.",
     "tipo": "transformación",
     "bloque": "transformacion",
-    "enunciado": "En «Ben bir simit arıyorum ama bulmuyorum.», cambia aramak por istemek.",
-    "explicacion": "ara acaba en vocal a, y esa a se hace ı: arıyorum. iste acaba en vocal e, y esa e se hace i: istiyorum. bulmuyorum no cambia.",
+    "enunciado": "En «Ben bir simit arıyorum ama bulamıyorum.», cambia aramak por istemek.",
+    "explicacion": "ara acaba en vocal a, y esa a se hace ı: arıyorum. iste acaba en vocal e, y esa e se hace i: istiyorum. bulamıyorum no cambia.",
     "raiz": "iste",
     "vocal": "i"
   },

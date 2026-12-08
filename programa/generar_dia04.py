@@ -21,9 +21,9 @@ FRASES = 40
 PARRAFOS = [
     "Pazarda geziyorum ve tezgahlara bakıyorum. Satıcı domates tartıyor. Domates kırmızı ve taze. Sena elma seçiyor. Elma küçük bir poşette duruyor. Poşet yeşil ve hafif. Bir adam fiyatı soruyor. Satıcı gülüyor ve fiyatı söylüyor.",
     "Ben de soğan alıyorum. Soğan taze ve beyaz. Sena «Bu elma tatlı mı?» soruyor. Satıcı «Evet, tatlı» diyor. Sena iki kilo istiyor. Satıcı tartıyor ve poşeti dolduruyor. Poşet ağır oluyor. Sena poşeti tutuyor.",
-    "Ben biber seçiyorum. Biber kırmızı ve parlak. Kasada bir sıra var. İnsanlar bekliyor. Bir kadın peynir alıyor ve parasını uzatıyor. Kasiyer parayı alıyor ve bozuk veriyor. Kadın poşeti kapatıyor. Sena «Sen de ödüyor musun?» soruyor.",
-    "«Evet, ödüyorum» diyorum. Kart çalışmıyor, çünkü kasa yavaş. Nakit veriyorum ve kasiyer bakıyor. Önde kalabalık var. Bir çocuk simit istiyor ama simit bitiyor. Satıcı «Simit yok, ekmek var» diyor. Çocuk ekmeğe bakıyor ve gülüyor. Anne ekmek alıyor.",
-    "Ekmek sıcak ve taze. Ben bir simit arıyorum ama bulmuyorum. Sena «Simit kalmıyor» diyor. Akşam oluyor ve pazar sakin kalıyor. Satıcılar tezgahı topluyorlar. Sena çiçek seçiyor. Çiçek mavi ve küçük. Satıcı çiçeği sarıyor.",
+    "Ben biber seçiyorum. Biber kırmızı ve parlak. Kasada bir sıra var. İnsanlar bekliyor. Bir kadın peynir alıyor ve parasını uzatıyor. Kasiyer parayı alıyor ve bozuk veriyor. Kadın poşeti kapatıyor. Sena «Sen de ödüyor musun?» diye soruyor.",
+    "«Evet, ödüyorum» diyorum. Kart çalışmıyor, çünkü kasa yavaş. Nakit veriyorum ve kasiyer bakıyor. Önde kalabalık var. Bir çocuk simit istiyor ama simit kalmamış ve simidi alamıyor. Sena «Simit kalmamış» diyor. Satıcı «Simit yok, ekmek var» diyor. Çocuk ekmeğe bakıyor ve gülüyor. Anne ekmek alıyor.",
+    "Ekmek sıcak ve taze. Ben bir simit arıyorum ama bulamıyorum. Akşam oluyor ve pazar sakin kalıyor. Satıcılar tezgahı topluyorlar. Sena çiçek seçiyor. Çiçek mavi ve küçük. Satıcı çiçeği sarıyor.",
 ]
 
 INTRO = [
@@ -37,8 +37,8 @@ TRAD = [
     "Estoy paseando por el mercado y miro los puestos. El vendedor pesa tomates. El tomate está rojo y fresco. Sena elige manzanas. La manzana está en una bolsa pequeña. La bolsa es verde y ligera. Un hombre pregunta el precio. El vendedor se ríe y dice el precio.",
     "Yo también compro cebolla. La cebolla está fresca y blanca. Sena pregunta: «¿Esta manzana está dulce?». El vendedor dice: «Sí, dulce». Sena quiere dos kilos. El vendedor pesa y llena la bolsa. La bolsa se pone pesada. Sena sujeta la bolsa.",
     "Yo elijo pimiento. El pimiento está rojo y brillante. En la caja hay una cola. La gente espera. Una mujer compra queso y tiende su dinero. El cajero coge el dinero y da el cambio. La mujer cierra la bolsa. Sena pregunta: «¿Tú también estás pagando?».",
-    "«Sí, estoy pagando» digo. La tarjeta no funciona, porque la caja va lenta. Doy efectivo y el cajero mira. Delante hay gente. Un niño quiere un simit, pero el simit se acaba. El vendedor dice: «No hay simit, hay pan». El niño mira el pan y se ríe. La madre compra pan.",
-    "El pan está caliente y fresco. Yo busco un simit, pero no lo encuentro. Sena dice: «No queda simit». Se hace de tarde y el mercado se queda tranquilo. Los vendedores recogen el puesto. Sena elige flores. La flor es azul y pequeña. El vendedor envuelve la flor.",
+    "«Sí, estoy pagando» digo. La tarjeta no funciona, porque la caja va lenta. Doy efectivo y el cajero mira. Delante hay gente. Un niño quiere un simit, pero ya no queda y no puede llevárselo. Sena dice: «Ya no queda simit». El vendedor dice: «No hay simit, hay pan». El niño mira el pan y se ríe. La madre compra pan.",
+    "El pan está caliente y fresco. Yo busco un simit, pero no puedo encontrarlo. Se hace de tarde y el mercado se queda tranquilo. Los vendedores recogen el puesto. Sena elige flores. La flor es azul y pequeña. El vendedor envuelve la flor.",
 ]
 
 GLOSARIO = [
@@ -53,6 +53,7 @@ GLOSARIO = [
     ("bulmak", "encontrar"),
     ("çalışmak", "funcionar"),
     ("çocuk", "niño"),
+    ("diye", "que"),
     ("doldurmak", "llenar"),
     ("domates", "tomate"),
     ("durmak", "estar, quedarse"),
@@ -151,10 +152,10 @@ TRANS = [
     ),
     (
         "tr_07",
-        "En «Ben bir simit arıyorum ama bulmuyorum.», cambia aramak por istemek.",
-        "Ben bir simit istiyorum ama bulmuyorum.",
+        "En «Ben bir simit arıyorum ama bulamıyorum.», cambia aramak por istemek.",
+        "Ben bir simit istiyorum ama bulamıyorum.",
         "iste",
-        "ara acaba en vocal a, y esa a se hace ı: arıyorum. iste acaba en vocal e, y esa e se hace i: istiyorum. bulmuyorum no cambia.",
+        "ara acaba en vocal a, y esa a se hace ı: arıyorum. iste acaba en vocal e, y esa e se hace i: istiyorum. bulamıyorum no cambia.",
     ),
     (
         "tr_08",
@@ -313,6 +314,7 @@ def lexico() -> dict:
         "kapatıyor": e("kapatmak", "cierra", "-iyor · a → ı"),
         "sen": e("sen", "tú"),
         "ödüyor": e("ödemek", "está pagando", "-iyor · ö redondea la e: ü"),
+        "diye": e("diye", "que"),
         "musun": e("mi", "¿…?", "pregunta · 2.ª sg. · o → u"),
         "ödüyorum": e("ödemek", "estoy pagando", "-iyor · 1.ª sg. · ü"),
         "diyorum": e("demek", "digo", "-iyor · 1.ª sg."),
@@ -329,15 +331,16 @@ def lexico() -> dict:
         "çocuk": e("çocuk", "niño"),
         "simit": e("simit", "simit"),
         "ama": e("ama", "pero"),
-        "bitiyor": e("bitmek", "se acaba", "-iyor · i"),
+        "kalmamış": e("kalmak", "ya no queda", "-miş negativo"),
+        "simidi": e("simit", "el simit", "acusativo · i"),
+        "alamıyor": e("almak", "no puede llevarse", "-ebil negativo · -iyor"),
         "yok": e("yok", "no hay"),
         "ekmek": e("ekmek", "pan"),
         "ekmeğe": e("ekmek", "al pan", "dativo · k → ğ · e"),
         "anne": e("anne", "madre"),
         "sıcak": e("sıcak", "caliente"),
         "arıyorum": e("aramak", "busco", "-iyor · 1.ª sg. · a → ı"),
-        "bulmuyorum": e("bulmak", "no encuentro", "negación · -iyor · 1.ª sg. · u"),
-        "kalmıyor": e("kalmak", "no queda", "negación · -iyor · a → ı"),
+        "bulamıyorum": e("bulmak", "no puedo encontrar", "-ebil negativo · -iyor · 1.ª sg."),
         "akşam": e("akşam", "por la tarde"),
         "pazar": e("pazar", "mercado"),
         "sakin": e("sakin", "tranquilo"),
@@ -614,9 +617,10 @@ def comprobar(filas: list[dict]) -> None:
         raise SystemExit(f"el glosario incluye dominadas: {cruce}")
     if GLOSARIO != sorted(GLOSARIO, key=lambda par: tr_key(par[0])):
         raise SystemExit("el glosario no está en orden alfabético turco")
+    # kalmamış lo pide la nativa: el simit ya no queda. El resto de -miş sigue fuera.
     prohibidas = re.findall(
         r"\b(için|ile|kadar|gibi|göre)\b|(miş|mış|muş|müş)|(meden|madan)\b|(erek|arak)\b",
-        texto,
+        texto.replace("kalmamış", ""),
     )
     if prohibidas:
         raise SystemExit(f"gramática no estudiada: {prohibidas}")

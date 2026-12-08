@@ -930,6 +930,15 @@
      "t": "?» "
     },
     {
+     "t": "diye",
+     "lema": "diye",
+     "es": "que",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
      "t": "soruyor",
      "lema": "sormak",
      "es": "pregunta",
@@ -1142,10 +1151,73 @@
      "t": " "
     },
     {
-     "t": "bitiyor",
-     "lema": "bitmek",
-     "es": "se acaba",
-     "gram": "-iyor · i"
+     "t": "kalmamış",
+     "lema": "kalmak",
+     "es": "ya no queda",
+     "gram": "-miş negativo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "simidi",
+     "lema": "simit",
+     "es": "el simit",
+     "gram": "acusativo · i"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "alamıyor",
+     "lema": "almak",
+     "es": "no puede llevarse",
+     "gram": "-ebil negativo · -iyor",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " «"
+    },
+    {
+     "t": "Simit",
+     "lema": "simit",
+     "es": "simit"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "kalmamış",
+     "lema": "kalmak",
+     "es": "ya no queda",
+     "gram": "-miş negativo",
+     "vocab": true
+    },
+    {
+     "t": "» "
+    },
+    {
+     "t": "diyor",
+     "lema": "demek",
+     "es": "dice",
+     "gram": "-iyor · e → i"
     },
     {
      "t": ". "
@@ -1273,7 +1345,7 @@
      "t": "."
     }
    ],
-   "es": "«Sí, estoy pagando» digo. La tarjeta no funciona, porque la caja va lenta. Doy efectivo y el cajero mira. Delante hay gente. Un niño quiere un simit, pero el simit se acaba. El vendedor dice: «No hay simit, hay pan». El niño mira el pan y se ríe. La madre compra pan."
+   "es": "«Sí, estoy pagando» digo. La tarjeta no funciona, porque la caja va lenta. Doy efectivo y el cajero mira. Delante hay gente. Un niño quiere un simit, pero ya no queda y no puede llevárselo. Sena dice: «Ya no queda simit». El vendedor dice: «No hay simit, hay pan». El niño mira el pan y se ríe. La madre compra pan."
   },
   {
    "tipo": "parrafo",
@@ -1353,46 +1425,11 @@
      "t": " "
     },
     {
-     "t": "bulmuyorum",
+     "t": "bulamıyorum",
      "lema": "bulmak",
-     "es": "no encuentro",
-     "gram": "negación · -iyor · 1.ª sg. · u",
+     "es": "no puedo encontrar",
+     "gram": "-ebil negativo · -iyor · 1.ª sg.",
      "vocab": true
-    },
-    {
-     "t": ". "
-    },
-    {
-     "t": "Sena",
-     "lema": "Sena",
-     "es": "Sena"
-    },
-    {
-     "t": " «"
-    },
-    {
-     "t": "Simit",
-     "lema": "simit",
-     "es": "simit"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "kalmıyor",
-     "lema": "kalmak",
-     "es": "no queda",
-     "gram": "negación · -iyor · a → ı",
-     "vocab": true
-    },
-    {
-     "t": "» "
-    },
-    {
-     "t": "diyor",
-     "lema": "demek",
-     "es": "dice",
-     "gram": "-iyor · e → i"
     },
     {
      "t": ". "
@@ -1565,7 +1602,7 @@
      "t": "."
     }
    ],
-   "es": "El pan está caliente y fresco. Yo busco un simit, pero no lo encuentro. Sena dice: «No queda simit». Se hace de tarde y el mercado se queda tranquilo. Los vendedores recogen el puesto. Sena elige flores. La flor es azul y pequeña. El vendedor envuelve la flor."
+   "es": "El pan está caliente y fresco. Yo busco un simit, pero no puedo encontrarlo. Se hace de tarde y el mercado se queda tranquilo. Los vendedores recogen el puesto. Sena elige flores. La flor es azul y pequeña. El vendedor envuelve la flor."
   }
  ],
  "vocabulario": [
@@ -1612,6 +1649,10 @@
   {
    "lema": "çocuk",
    "es": "niño"
+  },
+  {
+   "lema": "diye",
+   "es": "que"
   },
   {
    "lema": "doldurmak",
@@ -2076,10 +2117,10 @@
     },
     {
      "id": "tr_07",
-     "enunciado": "En «Ben bir simit arıyorum ama bulmuyorum.», cambia aramak por istemek.",
+     "enunciado": "En «Ben bir simit arıyorum ama bulamıyorum.», cambia aramak por istemek.",
      "tipo": "transformación",
-     "respuesta": "Ben bir simit istiyorum ama bulmuyorum.",
-     "explicacion": "ara acaba en vocal a, y esa a se hace ı: arıyorum. iste acaba en vocal e, y esa e se hace i: istiyorum. bulmuyorum no cambia.",
+     "respuesta": "Ben bir simit istiyorum ama bulamıyorum.",
+     "explicacion": "ara acaba en vocal a, y esa a se hace ı: arıyorum. iste acaba en vocal e, y esa e se hace i: istiyorum. bulamıyorum no cambia.",
      "raiz": "iste"
     },
     {

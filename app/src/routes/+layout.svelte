@@ -5,6 +5,7 @@
   import { dominadas } from "#lib/dominadas.svelte.ts";
   import { repaso } from "#lib/repaso.svelte.ts";
   import Buscador from "#lib/components/Buscador.svelte";
+  import { instalarCopiaLimpia } from "#lib/copia.ts";
 
   let { children } = $props();
   let tema = $state("light");
@@ -16,7 +17,9 @@
     repaso.cargar();
     // El contador de la navegación sigue al reloj: tarjetas en aprendizaje que vencen, día nuevo a las 4:00.
     const t = setInterval(() => repaso.refrescar(), 60_000);
-    return () => clearInterval(t);
+    // Al copiar, solo el texto: sin tooltips, botones ni popovers (#29).
+    const quitarCopia = instalarCopiaLimpia();
+    return () => (clearInterval(t), quitarCopia());
   });
 
   function cambiarTema() {

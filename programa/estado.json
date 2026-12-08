@@ -1,13 +1,13 @@
 {
   "proyecto": "turkish-academy",
   "github": "rubeniriso/turkish-academy",
-  "frases_escritas": 200,
+  "frases_escritas": 240,
   "frases_meta": 1000,
-  "dia_escrito": 4,
-  "foco_drill": "-iyor",
+  "dia_escrito": 5,
+  "foco_drill": "aoristo",
   "tipo_dia_1": "rutina de un personaje",
   "tematica_dia_1": "casa y mañana",
-  "dia_siguiente": "No escribir el día 5 hasta corregir la hoja del día 4. El foco es -iyor. El día 3 pasó con un 9,0 y la armonía quedó en fácil. El día 3.2 se queda.",
+  "dia_siguiente": "No escribir el día 6 hasta corregir la hoja del día 5. El foco es el aoristo. El día 4 pasó con un 9,6 y -iyor quedó en fácil.",
   "focos_restantes": [
     "armonía vocálica",
     "-iyor",
@@ -50,5 +50,7 @@
   "tipo_dia_3_2": "mensajes cortos",
   "tematica_dia_3_2": "ciudad y transporte",
   "tipo_dia_4": "descripción",
-  "tematica_dia_4": "compras"
+  "tematica_dia_4": "compras",
+  "tipo_dia_5": "propuesta y plan",
+  "tematica_dia_5": "familia y visitas"
 }

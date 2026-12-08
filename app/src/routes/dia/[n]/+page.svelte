@@ -70,6 +70,10 @@
     document.body.classList.remove("popping");
   });
 
+  // Alto de la barra de pasos, que se queda arriba al hacer scroll: lo demás que es sticky va debajo.
+  let altoPasos = $state(0);
+  $effect(() => document.documentElement.style.setProperty("--pasos", `${altoPasos}px`));
+
   function ir(p: Paso) {
     anotarTiempo();
     paso = p;
@@ -148,7 +152,7 @@
   <p class="sub" style="margin:0">Día {dia.dia} · {[dia.tipo, dia.tematica].filter(Boolean).join(" · ")} · foco: {dia.foco}</p>
   <h1 class="titulo">{dia.titulo}</h1>
 
-  <nav class="steps">
+  <nav class="steps" bind:offsetHeight={altoPasos}>
     <button class:on={paso === "intro"} onclick={() => ir("intro")}>1 · Antes de leer</button>
     <button class:on={paso === "historia"} onclick={() => ir("historia")}>2 · Historia</button>
     {#if dia.guia?.length}
@@ -223,7 +227,7 @@
     </div>
   {:else}
     <div class="ex" data-zona="Ejercicios">
-      <Ejercicios dia={n} bloques={dia.ejercicios} bind:respuestas />
+      <Ejercicios dia={n} bloques={dia.ejercicios} historia={dia.historia} bind:respuestas />
       <div class="actions">
         <button class="btn primary" onclick={exportar}>⇩ Exportar respuestas (.json)</button>
         <button class="btn" onclick={copiar}>Copiar JSON</button>
@@ -249,7 +253,7 @@
 
 <style>
   .titulo { font-family: var(--read); font-size: 34px; }
-  .steps { display: flex; gap: 6px; margin: 6px 0 22px; }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 10px 0; position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
   .steps button { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 6px 14px; font-weight: 600; font-size: 13px; color: var(--ink-2); }
   .steps button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .nota-chip { margin-left: 8px; background: var(--accent); color: var(--accent-ink); border-radius: 99px; padding: 0 7px; font-size: 12px; }
@@ -265,7 +269,7 @@
   .trad { font-family: var(--read); color: var(--ink-2); max-width: 68ch; margin: 10px 0 20px; }
   .trad summary { font-family: var(--ui); cursor: pointer; color: var(--muted); font-size: 14px; }
   .finish { margin-top: 10px; }
-  .vocab { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; }
+  .vocab { position: sticky; top: calc(var(--pasos, 0px) + 12px); max-height: calc(100vh - var(--pasos, 0px) - 24px); overflow: auto; }
   .todo { width: 100%; justify-content: center; font-size: 13px; margin-bottom: 8px; }
   .mas { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font-weight: 700; padding: 0; line-height: 1; }
   .mas:hover:not(:disabled) { border-color: var(--accent); }
@@ -278,13 +282,13 @@
   .pop { position: absolute; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.18); padding: 12px 14px; width: 260px; font-size: 14px; }
   .lemma { font-family: var(--read); font-size: 20px; font-weight: 600; }
   .gram { color: var(--muted); font-size: 12px; margin: 2px 0 10px; }
-  .ex { max-width: 900px; }
+  .ex { max-width: 1160px; }
   .guia { max-width: 900px; }
   .guia .note a { color: var(--accent); }
   .indice { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; }
   .indice a { font-size: 13px; text-decoration: none; border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 4px 12px; color: var(--ink-2); }
   .indice a:hover { border-color: var(--accent); }
-  .tema { margin-bottom: 16px; scroll-margin-top: 16px; }
+  .tema { margin-bottom: 16px; scroll-margin-top: calc(var(--pasos, 0px) + 12px); }
   .tema h2 { font-family: var(--read); font-size: 24px; margin: 0 0 6px; }
   .actions { display: flex; gap: 10px; align-items: center; position: sticky; bottom: 0; background: var(--bg); padding: 14px 0; border-top: 1px solid var(--line); margin-top: 20px; }
 </style>

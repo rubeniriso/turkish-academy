@@ -288,11 +288,11 @@
     "vocal": "e"
   },
   "dat_sehir": {
-    "respuesta": "şehire",
+    "respuesta": "şehre",
     "tipo": "dativo",
     "bloque": "sufijo",
     "enunciado": "şehir + dativo",
-    "explicacion": "şehir acaba en i (adelante), así que el dativo lleva e. El dativo no empieza por d y no lleva t: şehire.",
+    "explicacion": "şehir pierde la i cuando el sufijo empieza por vocal: şehr-. La última vocal sigue siendo i (adelante), así que el dativo lleva e: şehre. Igual que ağız → ağzı, burun → burnu.",
     "raiz": "şehir",
     "vocal": "e"
   },
@@ -360,11 +360,11 @@
     "vocal": "e"
   },
   "tr_05": {
-    "respuesta": "Akşam şehire döndük.",
+    "respuesta": "Akşam şehre döndük.",
     "tipo": "transformación",
     "bloque": "transformacion",
     "enunciado": "En «Akşam köye döndük.», cambia köy por şehir.",
-    "explicacion": "şehir acaba en i, vocal de delante: şehire. köy acaba en ö y también pide e: köye.",
+    "explicacion": "şehir pierde la i delante de vocal (şehr-), y la i de delante pide e: şehre. köy acaba en ö y también pide e: köye.",
     "raiz": "şehir",
     "vocal": "e"
   },

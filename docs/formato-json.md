@@ -69,6 +69,7 @@ Reglas:
 - `guia` lista temas de `gramatica/` (sin `.md`). La app los enseña en el paso «Guía», entre la historia y los ejercicios. Sale de `dia-NN/meta.json`.
 - `vocabulario` va en orden alfabético turco (a, b, c, ç, d, e, f, g, ğ, h, ı, i, j, k, l, m, n, o, ö, p, r, s, ş, t, u, ü, v, y, z). Al escribir un día nuevo, Claude o Cursor leen `analitica/dominadas.json` y no meten esos lemas en el listado.
 - Bloques de ejercicios que entiende la app: `sufijo` y `transformacion` (hueco de texto), `paradigma` (tabla verbo × persona, enunciado «verbo · persona»), `comprension` (opciones a, b, c, d) y `cierre` (`nota` con `max`, `cierre` con opciones).
+- En `transformacion`, cada ítem lleva `frase`: la frase de la respuesta con las palabras que cambian entre corchetes y la forma de partida dentro (`"Çantam [kapıda] duruyor."`, o `"[Montumu] giyiyorum, çünkü [montum] kalın."` si cambian dos). La app enseña la frase fija con un hueco por corchete y la palabra de partida de pista, así que solo se escribe la palabra que cambia. `convertir_dia.py` la calcula sola comparando la frase del enunciado («…») con `respuesta`; en `soluciones.json` se puede dar a mano con `frase`. Lo exportado sigue siendo la frase entera.
 - `respuesta` y `explicacion` solo están en `dia.json`. La app no las enseña ni las exporta.
 
 ## 2. `respuestas-dia-NN.json`: lo que exporta la app

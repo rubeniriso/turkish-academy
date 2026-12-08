@@ -2259,7 +2259,8 @@
      "tipo": "transformación",
      "respuesta": "Sena sahilde oturdu.",
      "explicacion": "sahil acaba en i, vocal de delante, y la l no es sorda: sahilde. kum acaba en u y pide a: kumda.",
-     "raiz": "sahil"
+     "raiz": "sahil",
+     "frase": "Sena [kumda] oturdu."
     },
     {
      "id": "tr_02",
@@ -2267,7 +2268,8 @@
      "tipo": "transformación",
      "respuesta": "Kayık gölde durdu.",
      "explicacion": "göl acaba en ö, vocal de delante: gölde. su acaba en u y pide a: suda.",
-     "raiz": "göl"
+     "raiz": "göl",
+     "frase": "Kayık [suda] durdu."
     },
     {
      "id": "tr_03",
@@ -2275,7 +2277,8 @@
      "tipo": "transformación",
      "respuesta": "Bilet cepteydi.",
      "explicacion": "cep acaba en e y en p sorda: cepte. Luego entra la y de unión del pasado: cepteydi. çanta acaba en a y pide a: çantada.",
-     "raiz": "cep"
+     "raiz": "cep",
+     "frase": "Bilet [çantadaydı]."
     },
     {
      "id": "tr_04",
@@ -2283,7 +2286,8 @@
      "tipo": "transformación",
      "respuesta": "Denizde bir kayık vardı.",
      "explicacion": "deniz acaba en i, vocal de delante, y la z no es sorda: denizde. Las dos son de delante, así que la vocal no cambia.",
-     "raiz": "deniz"
+     "raiz": "deniz",
+     "frase": "[Gölde] bir kayık vardı."
     },
     {
      "id": "tr_05",
@@ -2291,7 +2295,8 @@
      "tipo": "transformación",
      "respuesta": "Akşam şehire döndük.",
      "explicacion": "şehir acaba en i, vocal de delante: şehire. köy acaba en ö y también pide e: köye.",
-     "raiz": "şehir"
+     "raiz": "şehir",
+     "frase": "Akşam [köye] döndük."
     },
     {
      "id": "tr_06",
@@ -2299,7 +2304,8 @@
      "tipo": "transformación",
      "respuesta": "Köprüye indik.",
      "explicacion": "köprü acaba en ü, vocal de delante, y acaba en vocal: entra la y, köprüye. sahil acaba en consonante: sahile, sin y.",
-     "raiz": "köprü"
+     "raiz": "köprü",
+     "frase": "[Sahile] indik."
     },
     {
      "id": "tr_07",
@@ -2307,7 +2313,8 @@
      "tipo": "transformación",
      "respuesta": "Trende yer vardı ama tren kalabalıktı.",
      "explicacion": "Si la palabra sale dos veces, cambian las dos. tren acaba en e y en n sonora: trende. otobüs acaba en s sorda: otobüste.",
-     "raiz": "tren"
+     "raiz": "tren",
+     "frase": "[Otobüste] yer vardı ama [otobüs] kalabalıktı."
     },
     {
      "id": "tr_08",
@@ -2315,7 +2322,8 @@
      "tipo": "transformación",
      "respuesta": "Göle mi gidiyoruz?",
      "explicacion": "göl acaba en ö, vocal de delante: göle. mi no cambia, porque la e de göle también pide mi.",
-     "raiz": "göl"
+     "raiz": "göl",
+     "frase": "[Denize] mi gidiyoruz?"
     }
    ]
   },

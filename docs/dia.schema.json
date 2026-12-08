@@ -191,6 +191,10 @@
                 "raiz": {
                   "type": "string"
                 },
+                "frase": {
+                  "type": "string",
+                  "description": "Solo en transformacion: la frase con las palabras que cambian entre corchetes, con la forma de partida dentro."
+                },
                 "opciones": {
                   "type": "array",
                   "items": {

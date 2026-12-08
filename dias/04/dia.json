@@ -2073,7 +2073,8 @@
      "tipo": "transformación",
      "respuesta": "Satıcı domates seçiyor.",
      "explicacion": "tart acaba en a, así que delante de -yor va ı: tartıyor. seç acaba en e: seçiyor.",
-     "raiz": "seç"
+     "raiz": "seç",
+     "frase": "Satıcı domates [tartıyor]."
     },
     {
      "id": "tr_02",
@@ -2081,7 +2082,8 @@
      "tipo": "transformación",
      "respuesta": "Sena elma alıyor.",
      "explicacion": "seç acaba en e: seçiyor. al acaba en a: alıyor.",
-     "raiz": "al"
+     "raiz": "al",
+     "frase": "Sena elma [seçiyor]."
     },
     {
      "id": "tr_03",
@@ -2089,7 +2091,8 @@
      "tipo": "transformación",
      "respuesta": "Sena poşeti alıyor.",
      "explicacion": "tut acaba en u: tutuyor. al acaba en a: alıyor. poşeti no cambia.",
-     "raiz": "al"
+     "raiz": "al",
+     "frase": "Sena poşeti [tutuyor]."
     },
     {
      "id": "tr_04",
@@ -2097,7 +2100,8 @@
      "tipo": "transformación",
      "respuesta": "Satıcı bakıyor ve fiyatı söylüyor.",
      "explicacion": "gül acaba en ü: gülüyor. bak acaba en a: bakıyor. söyle acaba en e, pero la ö redondea la vocal: söylüyor, y no cambia.",
-     "raiz": "bak"
+     "raiz": "bak",
+     "frase": "Satıcı [gülüyor] ve fiyatı söylüyor."
     },
     {
      "id": "tr_05",
@@ -2105,7 +2109,8 @@
      "tipo": "transformación",
      "respuesta": "Ben biber arıyorum.",
      "explicacion": "seç acaba en e: seçiyorum. ara acaba en vocal a, y esa a se hace ı: arıyorum.",
-     "raiz": "ara"
+     "raiz": "ara",
+     "frase": "Ben biber [seçiyorum]."
     },
     {
      "id": "tr_06",
@@ -2113,7 +2118,8 @@
      "tipo": "transformación",
      "respuesta": "Kart geçmiyor, çünkü kasa yavaş.",
      "explicacion": "çalış acaba en ı, así que la negación es çalışmıyor. geç acaba en e: geçmiyor. La negación se queda.",
-     "raiz": "geç"
+     "raiz": "geç",
+     "frase": "Kart [çalışmıyor], çünkü kasa yavaş."
     },
     {
      "id": "tr_07",
@@ -2121,7 +2127,8 @@
      "tipo": "transformación",
      "respuesta": "Ben bir simit istiyorum ama bulamıyorum.",
      "explicacion": "ara acaba en vocal a, y esa a se hace ı: arıyorum. iste acaba en vocal e, y esa e se hace i: istiyorum. bulamıyorum no cambia.",
-     "raiz": "iste"
+     "raiz": "iste",
+     "frase": "Ben bir simit [arıyorum] ama bulamıyorum."
     },
     {
      "id": "tr_08",
@@ -2129,7 +2136,8 @@
      "tipo": "transformación",
      "respuesta": "Çocuk ekmeğe bakıyor ve soruyor.",
      "explicacion": "gül acaba en ü: gülüyor. sor acaba en o: soruyor. ekmeğe no cambia: ekmek acaba en k y el dativo ablanda la k en ğ.",
-     "raiz": "sor"
+     "raiz": "sor",
+     "frase": "Çocuk ekmeğe bakıyor ve [gülüyor]."
     }
    ]
   },

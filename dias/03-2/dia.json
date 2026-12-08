@@ -1878,7 +1878,8 @@
      "tipo": "transformación",
      "respuesta": "Otobüs gitmiyor.",
      "explicacion": "gel acaba en e: gelmiyor. git acaba en i y ante la m la t no pasa a d: gitmiyor.",
-     "raiz": "git"
+     "raiz": "git",
+     "frase": "Otobüs [gelmiyor]."
     },
     {
      "id": "tr_02",
@@ -1886,7 +1887,8 @@
      "tipo": "transformación",
      "respuesta": "Kalabalık iniyor.",
      "explicacion": "art acaba en a, así que delante de -yor va ı: artıyor. in acaba en i: iniyor.",
-     "raiz": "in"
+     "raiz": "in",
+     "frase": "Kalabalık [artıyor]."
     },
     {
      "id": "tr_03",
@@ -1894,7 +1896,8 @@
      "tipo": "transformación",
      "respuesta": "Bir taksi duruyor ama binmiyorum, çünkü param az.",
      "explicacion": "geç acaba en e: geçiyor. dur acaba en u: duruyor. binmiyorum no cambia.",
-     "raiz": "dur"
+     "raiz": "dur",
+     "frase": "Bir taksi [geçiyor] ama binmiyorum, çünkü param az."
     },
     {
      "id": "tr_04",
@@ -1902,7 +1905,8 @@
      "tipo": "transformación",
      "respuesta": "Sena bakıyor.",
      "explicacion": "gül acaba en ü: gülüyor. bak acaba en a: bakıyor.",
-     "raiz": "bak"
+     "raiz": "bak",
+     "frase": "Sena [gülüyor]."
     },
     {
      "id": "tr_05",
@@ -1910,7 +1914,8 @@
      "tipo": "transformación",
      "respuesta": "Bir vapur geliyor.",
      "explicacion": "kalk acaba en a: kalkıyor. gel acaba en e: geliyor.",
-     "raiz": "gel"
+     "raiz": "gel",
+     "frase": "Bir vapur [kalkıyor]."
     },
     {
      "id": "tr_06",
@@ -1918,7 +1923,8 @@
      "tipo": "transformación",
      "respuesta": "Vapur iskelede bekliyor.",
      "explicacion": "dur acaba en u: duruyor. bekle acaba en vocal e, y esa e se hace i: bekliyor.",
-     "raiz": "bekle"
+     "raiz": "bekle",
+     "frase": "Vapur iskelede [duruyor]."
     },
     {
      "id": "tr_07",
@@ -1926,7 +1932,8 @@
      "tipo": "transformación",
      "respuesta": "Biz kaldırımda yürüyoruz.",
      "explicacion": "bekle acaba en e: bekliyoruz. yürü acaba en ü, que ya es la vocal alta: yürüyoruz.",
-     "raiz": "yürü"
+     "raiz": "yürü",
+     "frase": "Biz kaldırımda [bekliyoruz]."
     },
     {
      "id": "tr_08",
@@ -1934,7 +1941,8 @@
      "tipo": "transformación",
      "respuesta": "Akşam oluyor ve eve gidiyoruz.",
      "explicacion": "dön acaba en ö: dönüyoruz. git acaba en i y la t pasa a d ante vocal: gidiyoruz.",
-     "raiz": "git"
+     "raiz": "git",
+     "frase": "Akşam oluyor ve eve [dönüyoruz]."
     }
    ]
   },

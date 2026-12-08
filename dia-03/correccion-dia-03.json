@@ -115,7 +115,10 @@
       "ok": true
     },
     "dat_sehir": {
-      "ok": true
+      "ok": true,
+      "dada": "şehire",
+      "correcta": "şehre",
+      "comentario": "Escribió şehire, que era la clave de entonces. La forma es şehre: şehir pierde la i delante de un sufijo que empieza por vocal (TDK, şehir, -hri). La nota del día no se toca."
     },
     "dat_su": {
       "ok": true
@@ -147,7 +150,10 @@
       "comentario": "Vocal de atrás. denizde está bien. var acaba en a, vocal de atrás, así que el pasado lleva ı: vardı, no vardi."
     },
     "tr_05": {
-      "ok": true
+      "ok": true,
+      "dada": "Akşam şehire döndük.",
+      "correcta": "Akşam şehre döndük.",
+      "comentario": "La frase es Akşam şehre döndük. şehir pierde la i delante del dativo. Lo escrito coincidía con la clave vieja; la nota del día no se toca."
     },
     "tr_06": {
       "ok": true

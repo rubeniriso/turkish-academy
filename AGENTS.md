@@ -59,6 +59,8 @@ Plantillas: [programa/plantilla-historia.html](programa/plantilla-historia.html)
 
 Armonía vocálica en todos los sufijos. Mutación `p/ç/t/k` (`mutfak` → `mutfağa`, `gitmek` → `gidiyor`). Tras consonante sorda (`p ç t k`), el locativo y el ablativo llevan `t` (`buçukta`, `yataktan`). `mi` separado y armonizado. Apóstrofo en nombres propios (`Sena'ya`). Caso que pide el verbo (`gitmek` y `binmek` con dativo, `inmek` y `çıkmak` de un sitio con ablativo). Verbo al final. Horas naturales (`sekiz buçukta`). Sin calcos del español (`açım`, `dişlerimi fırçaladım`).
 
+Antes de publicar una forma turca en una corrección o en una clave, compruébala en una fuente fiable (TDK, diccionario de armonía y casos). No des por buena una forma solo porque encaja el patrón. *şehir* con dativo es *şehre*: la i cae delante de vocal (TDK: *şehir, -hri*). *şehirde* y *şehirden* no la pierden, porque el sufijo empieza por consonante. *şehirden şehire* solo vale en ese binomio.
+
 ## Orden de los focos
 
 Armonía y sufijos, `-iyor`, aoristo, `-di`, `-ecek`, `-miş`, casos de uno en uno, posesivos e izafet, `-ebil` y `-meli`, condicional `-se` y `-seydi`, optativo, relativos, `-ince` / `-ip` / `-erek`, pasiva y causativo.

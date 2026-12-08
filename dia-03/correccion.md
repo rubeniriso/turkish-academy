@@ -157,8 +157,8 @@ El foco es -iyor. El día 4 es una descripción de las compras. La armonía qued
 - Bien.
 ### dat_sehir · şehir + dativo
 - Escrito: şehire
-- Esperado: şehire
-- Bien.
+- Esperado: şehre
+- Escribió şehire, que era la clave de entonces. La forma es şehre: şehir pierde la i delante de un sufijo que empieza por vocal (TDK, şehir, -hri). La nota del día no se toca.
 ### dat_su · su + dativo
 - Escrito: suya
 - Esperado: suya
@@ -194,8 +194,8 @@ El foco es -iyor. El día 4 es una descripción de las compras. La armonía qued
 - Tipo: vocal de atrás.
 ### tr_05 · En «Akşam köye döndük.», cambia köy por şehir.
 - Escrito: Akşam şehire döndük.
-- Esperado: Akşam şehire döndük.
-- Bien.
+- Esperado: Akşam şehre döndük.
+- Misma forma. Lo escrito coincidía con la clave vieja. La frase es Akşam şehre döndük.
 ### tr_06 · En «Sahile indik.», cambia sahil por köprü.
 - Escrito: Köprüye indik.
 - Esperado: Köprüye indik.

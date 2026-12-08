@@ -149,6 +149,9 @@ def vocal_de(stem: str) -> str:
 def forma_caso(stem: str, caso: str, propio: bool = False) -> str:
     vocal = vocal_de(stem)
     if caso == "dativo":
+        # TDK: şehir, -hri. La i cae ante un sufijo que empieza por vocal.
+        if stem == "şehir":
+            return "şehre"
         if stem[-1] in "aeıioöuü":
             cuerpo = "y" + vocal
             return f"{stem}'{cuerpo}" if propio else stem + cuerpo
@@ -166,6 +169,12 @@ def explicar_sufijo(stem: str, caso: str, respuesta: str) -> str:
     lado = "adelante" if lv in FRONT else "atrás"
     vocal = vocal_de(stem)
     if caso == "dativo":
+        if stem == "şehir":
+            return (
+                "şehir pierde la i cuando el sufijo empieza por vocal: şehr-. "
+                "La última vocal sigue siendo i (adelante), así que el dativo lleva e: şehre. "
+                "Igual que ağız → ağzı, burun → burnu."
+            )
         extra = ""
         if stem[-1] in "aeıioöuü":
             extra = " Acaba en vocal, así que entra la y de unión."

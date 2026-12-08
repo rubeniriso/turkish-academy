@@ -100,9 +100,13 @@
             <div class="enunciado">{it.enunciado}</div>
             <div class="resp">
               <span class="tuya" lang="tr">{texto(it, dada)}</span>
-              {#if !r.ok}<span class="flecha">→</span><span class="buena" lang="tr">{texto(it, r.correcta ?? sol?.respuesta)}</span>{/if}
+              {#if r.correcta && r.correcta !== dada}
+                <span class="flecha">→</span><span class="buena" lang="tr">{texto(it, r.correcta)}</span>
+              {:else if !r.ok}
+                <span class="flecha">→</span><span class="buena" lang="tr">{texto(it, sol?.respuesta)}</span>
+              {/if}
             </div>
-            {#if !r.ok && (r.comentario || sol?.explicacion)}
+            {#if r.comentario || (!r.ok && sol?.explicacion)}
               <p class="expl">{#if r.tipo_error}<span class="tipo">{r.tipo_error}</span>{/if}{r.comentario ?? sol?.explicacion}</p>
             {/if}
           </div>

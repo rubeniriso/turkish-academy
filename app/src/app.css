@@ -30,6 +30,8 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 15px; line-height: 1.5; }
 button { font: inherit; color: inherit; cursor: pointer; }
+/* Los añadidos de la interfaz no entran en la selección (#29). El resto lo quita src/lib/copia.ts. */
+button, [data-nocopy], [role=tooltip] { -webkit-user-select: none; user-select: none; }
 a { color: inherit; }
 h1 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 4px; }
 .sub { color: var(--muted); margin: 0 0 24px; }

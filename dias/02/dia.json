@@ -3558,7 +3558,8 @@
      "tipo": "locativo",
      "respuesta": "Süt masada duruyor ve soğuk.",
      "explicacion": "masa acaba en vocal a, así que el locativo lleva da, no ta: masada. dolap acaba en p sorda: dolapta.",
-     "raiz": "masa"
+     "raiz": "masa",
+     "frase": "Süt [dolapta] duruyor ve soğuk."
     },
     {
      "id": "tr_02",
@@ -3566,7 +3567,8 @@
      "tipo": "locativo",
      "respuesta": "Ceketim dolapta duruyor.",
      "explicacion": "dolap acaba en a y en p sorda, así que el locativo es dolapta. sandalye acaba en vocal: sandalyede.",
-     "raiz": "dolap"
+     "raiz": "dolap",
+     "frase": "Ceketim [sandalyede] duruyor."
     },
     {
      "id": "tr_03",
@@ -3574,7 +3576,8 @@
      "tipo": "ablativo",
      "respuesta": "Yarın saat birde evden çıkıyorum, sonra parktan lokantaya yürüyorum.",
      "explicacion": "ev acaba en vocal e, así que el ablativo lleva d: evden. ofis acaba en s sorda: ofisten.",
-     "raiz": "ev"
+     "raiz": "ev",
+     "frase": "Yarın saat birde [ofisten] çıkıyorum, sonra parktan lokantaya yürüyorum."
     },
     {
      "id": "tr_04",
@@ -3582,7 +3585,8 @@
      "tipo": "locativo",
      "respuesta": "Dolapta süt var.",
      "explicacion": "dolap acaba en a y en p sorda: dolapta. market acaba en e y en t sorda: markette.",
-     "raiz": "dolap"
+     "raiz": "dolap",
+     "frase": "[Markette] süt var."
     },
     {
      "id": "tr_05",
@@ -3590,7 +3594,8 @@
      "tipo": "locativo",
      "respuesta": "Ofiste yürüyoruz.",
      "explicacion": "ofis acaba en i y en s sorda: ofiste. park acaba en a y en k sorda: parkta. Las dos llevan t.",
-     "raiz": "ofis"
+     "raiz": "ofis",
+     "frase": "[Parkta] yürüyoruz."
     },
     {
      "id": "tr_06",
@@ -3598,7 +3603,8 @@
      "tipo": "locativo",
      "respuesta": "Sabah beşte ofiste çay içiyorum, ama öğlen o çay yetmiyor.",
      "explicacion": "beş acaba en e y en ş sorda: beşte. dokuz acaba en u y en z sonora: dokuzda, no dokuzde ni dokuzta.",
-     "raiz": "beş"
+     "raiz": "beş",
+     "frase": "Sabah [dokuzda] ofiste çay içiyorum, ama öğlen o çay yetmiyor."
     },
     {
      "id": "tr_07",
@@ -3606,7 +3612,8 @@
      "tipo": "locativo",
      "respuesta": "Sabah sekizde ofiste çay içiyorum, ama öğlen o çay yetmiyor.",
      "explicacion": "sekiz acaba en i y en z sonora: sekizde. La z no pide t. dokuz pide a, sekiz pide e.",
-     "raiz": "sekiz"
+     "raiz": "sekiz",
+     "frase": "Sabah [dokuzda] ofiste çay içiyorum, ama öğlen o çay yetmiyor."
     },
     {
      "id": "tr_08",
@@ -3614,7 +3621,8 @@
      "tipo": "dativo",
      "respuesta": "Evet, markete gidiyoruz.",
      "explicacion": "market acaba en e, así que el dativo es markete. El dativo no lleva t. lokanta acaba en vocal: lokantaya.",
-     "raiz": "market"
+     "raiz": "market",
+     "frase": "Evet, [lokantaya] gidiyoruz."
     }
    ]
   },

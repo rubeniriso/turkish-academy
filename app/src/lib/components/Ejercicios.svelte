@@ -1,6 +1,7 @@
 <script lang="ts">
   import { api } from "#lib/api.ts";
   import type { BloqueEjercicios, Item } from "#lib/types.ts";
+  import { componer, extraer, partir, type Huecos } from "#lib/huecos.ts";
 
   let { dia, bloques, respuestas = $bindable() }: { dia: number; bloques: BloqueEjercicios[]; respuestas: Record<string, string> } = $props();
 
@@ -19,6 +20,20 @@
     ultimo.setRangeText(ch, ultimo.selectionStart ?? 0, ultimo.selectionEnd ?? 0, "end");
     ultimo.dispatchEvent(new Event("input", { bubbles: true }));
     ultimo.focus();
+  }
+
+  // Transformación: lo escrito en cada hueco, por id. La frase entera va a `respuestas`.
+  let huecos: Record<string, string[]> = $state({});
+
+  function valoresHuecos(it: Item, h: Huecos): string[] | null {
+    return huecos[it.id] ?? extraer(h, respuestas[it.id]);
+  }
+
+  function escribirHueco(it: Item, h: Huecos, i: number, valor: string) {
+    const vals = [...(valoresHuecos(it, h) ?? h.pistas.map(() => ""))];
+    vals[i] = valor;
+    huecos[it.id] = vals;
+    guardar(it.id, componer(h, vals));
   }
 
   // Paradigma: «kalkmak · ben» → filas por verbo, columnas por persona.
@@ -91,11 +106,25 @@
     {:else}
       <div class="items" class:largo={b.bloque === "transformacion"}>
         {#each b.items as it}
+          {@const h = b.bloque === "transformacion" && it.frase ? partir(it.frase) : null}
+          {@const vals = h ? valoresHuecos(it, h) : null}
+          {#if h && vals}
+            <div class="item">
+              <span class="q">{it.enunciado}</span>
+              <div class="frase" lang="tr">
+                {#each h.fijos as fijo, i}{fijo}{#if i < h.pistas.length}<input class="hueco" lang="tr" spellcheck="false" autocomplete="off"
+                      size={Math.max(h.pistas[i].length, 5) + 2} placeholder={h.pistas[i]} aria-label="Hueco {i + 1}: {h.pistas[i]}"
+                      value={vals[i] ?? ""} onfocus={(e) => (ultimo = e.currentTarget)}
+                      oninput={(e) => escribirHueco(it, h, i, e.currentTarget.value)} />{/if}{/each}
+              </div>
+            </div>
+          {:else}
           <label class="item">
             <span class="q">{it.enunciado}</span>
             <input lang="tr" spellcheck="false" autocomplete="off" value={respuestas[it.id] ?? ""}
               onfocus={(e) => (ultimo = e.currentTarget)} oninput={(e) => guardar(it.id, e.currentTarget.value)} />
           </label>
+          {/if}
         {/each}
       </div>
     {/if}
@@ -115,6 +144,9 @@
   .item { display: grid; grid-template-columns: 1fr 190px; gap: 10px; align-items: center; font-size: 14px; }
   .items.largo .item { grid-template-columns: 1fr; gap: 4px; }
   .q { color: var(--ink-2); }
+  .frase { font: 17px/2.1 var(--read); color: var(--ink); }
+  .frase .hueco { width: auto; display: inline-block; margin: 0 3px; padding: 2px 7px; font-size: 16px; }
+  .frase .hueco::placeholder { color: var(--muted); opacity: 0.6; }
   .paradigma { display: grid; gap: 6px 8px; align-items: center; }
   .pers { color: var(--muted); font-size: 12px; text-align: center; }
   .verbo { font-family: var(--read); font-weight: 600; }

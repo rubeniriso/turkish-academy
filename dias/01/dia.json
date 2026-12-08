@@ -3132,7 +3132,8 @@
      "tipo": "locativo",
      "respuesta": "Çantam masada duruyor.",
      "explicacion": "La vocal no cuadra: masa acaba en a, así que el locativo lleva a: masada.",
-     "raiz": "masa"
+     "raiz": "masa",
+     "frase": "Çantam [kapıda] duruyor."
     },
     {
      "id": "tr_02",
@@ -3140,7 +3141,8 @@
      "tipo": "locativo",
      "respuesta": "Elbiselerim yatakta duruyor.",
      "explicacion": "La vocal no cuadra: yatak acaba en a, así que el locativo lleva a; y tras k sorda la d pasa a t: yatakta.",
-     "raiz": "yatak"
+     "raiz": "yatak",
+     "frase": "Elbiselerim [sandalyede] duruyor."
     },
     {
      "id": "tr_03",
@@ -3148,7 +3150,8 @@
      "tipo": "locativo",
      "respuesta": "Saat sekizde evden çıkıyorum.",
      "explicacion": "La vocal no cuadra: sekiz acaba en i, así que el locativo lleva e: sekizde.",
-     "raiz": "sekiz"
+     "raiz": "sekiz",
+     "frase": "Saat [dokuzda] evden çıkıyorum."
     },
     {
      "id": "tr_04",
@@ -3156,7 +3159,8 @@
      "tipo": "dativo",
      "respuesta": "Sonra mutfağa gidiyorum.",
      "explicacion": "La vocal no cuadra: mutfak acaba en a, así que el dativo lleva a; ante vocal la k se ablanda en ğ: mutfağa.",
-     "raiz": "mutfak"
+     "raiz": "mutfak",
+     "frase": "Sonra [banyoya] gidiyorum."
     },
     {
      "id": "tr_05",
@@ -3164,7 +3168,8 @@
      "tipo": "dativo",
      "respuesta": "Masaya yürüyorum ve çantamı alıyorum.",
      "explicacion": "La vocal no cuadra: masa acaba en vocal a: el dativo lleva a y entra la y de unión: masaya.",
-     "raiz": "masa"
+     "raiz": "masa",
+     "frase": "[Kapıya] yürüyorum ve çantamı alıyorum."
     },
     {
      "id": "tr_06",
@@ -3172,7 +3177,8 @@
      "tipo": "acusativo",
      "respuesta": "Pencereyi kapatıyorum, sonra merdivenlerden iniyorum.",
      "explicacion": "La vocal no cuadra: pencere acaba en vocal e: el acusativo lleva i y entra la y de unión: pencereyi.",
-     "raiz": "pencere"
+     "raiz": "pencere",
+     "frase": "[Kapıyı] kapatıyorum, sonra merdivenlerden iniyorum."
     },
     {
      "id": "tr_07",
@@ -3180,7 +3186,8 @@
      "tipo": "posesivo",
      "respuesta": "Gömleğimi giyiyorum, çünkü gömleğim kalın.",
      "explicacion": "La vocal no cuadra: gömlek acaba en e, así que el posesivo lleva i; ante vocal la k se ablanda en ğ: gömleğim, gömleğimi.",
-     "raiz": "gömlek"
+     "raiz": "gömlek",
+     "frase": "[Montumu] giyiyorum, çünkü [montum] kalın."
     },
     {
      "id": "tr_08",
@@ -3188,7 +3195,8 @@
      "tipo": "ablativo",
      "respuesta": "Saat dokuzda ofisten çıkıyorum.",
      "explicacion": "La vocal no cuadra: ofis acaba en i, así que el ablativo lleva e; tras s sorda la d pasa a t: ofisten.",
-     "raiz": "ofis"
+     "raiz": "ofis",
+     "frase": "Saat dokuzda [evden] çıkıyorum."
     }
    ]
   },

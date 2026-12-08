@@ -17,6 +17,8 @@ export interface Item {
   enunciado: string;
   tipo: string;
   raiz?: string;
+  /** Solo en transformación: frase con las palabras que cambian entre corchetes, «Çantam [kapıda] duruyor.». */
+  frase?: string;
   opciones?: string[];
   max?: number;
 }

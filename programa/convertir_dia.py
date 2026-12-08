@@ -135,6 +135,47 @@ def tokenizar(texto: str, lexico: dict, vocab: set[str], faltan: set[str]) -> li
     return tokens
 
 
+TOKEN = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?|[^\w]+|\d+", re.UNICODE)
+
+
+def frase_con_huecos(enunciado: str, respuesta) -> str | None:
+    """Frase de la respuesta con las palabras que cambian entre corchetes.
+
+    Dentro del corchete va la forma de partida, que la app enseña de pista:
+    «Çantam kapıda duruyor.» + «Çantam masada duruyor.» → «Çantam [kapıda] duruyor.».
+    El resto de la frase es el de la respuesta, para que frase fija + huecos dé la respuesta exacta.
+    """
+    m = re.search(r"«([^»]+)»", enunciado)
+    if not m or not isinstance(respuesta, str):
+        return None
+    a, b = TOKEN.findall(m.group(1).strip()), TOKEN.findall(respuesta.strip())
+    es_palabra = lambda t: bool(re.match(r"[^\W_]", t))
+    pa = [i for i, t in enumerate(a) if es_palabra(t)]
+    pb = [i for i, t in enumerate(b) if es_palabra(t)]
+    if not pa or not pb:
+        return None
+    huecos: dict[int, str] = {}  # índice de token en b → forma de partida
+    if len(pa) == len(pb):
+        for ia, ib in zip(pa, pb):
+            if a[ia] != b[ib]:
+                huecos[ib] = a[ia]
+    else:
+        # Cambia el número de palabras: un solo hueco del primer cambio al último.
+        ini = 0
+        while ini < min(len(pa), len(pb)) and a[pa[ini]] == b[pb[ini]]:
+            ini += 1
+        fin = 0
+        while fin < min(len(pa), len(pb)) - ini and a[pa[-1 - fin]] == b[pb[-1 - fin]]:
+            fin += 1
+        a0, a1 = pa[ini], pa[len(pa) - 1 - fin]
+        b0, b1 = pb[ini], pb[len(pb) - 1 - fin]
+        b = b[:b0] + ["".join(b[b0:b1 + 1])] + b[b1 + 1:]
+        huecos[b0] = "".join(a[a0:a1 + 1])
+    if not huecos:
+        return None
+    return "".join(f"[{huecos[i]}]" if i in huecos else t for i, t in enumerate(b))
+
+
 def ejercicios(soluciones: dict, instrucciones: dict | None = None) -> list[dict]:
     instrucciones = instrucciones or {}
     bloques: dict[str, dict] = {}
@@ -152,6 +193,10 @@ def ejercicios(soluciones: dict, instrucciones: dict | None = None) -> list[dict
         for k in ("raiz", "opciones"):
             if k in v:
                 item[k] = v[k]
+        if b == "transformacion":
+            frase = v.get("frase") or frase_con_huecos(v["enunciado"], v["respuesta"])
+            if frase:
+                item["frase"] = frase
         if id_ == "nota":
             item["max"] = 8
         if id_ == "cierre":

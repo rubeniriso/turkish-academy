@@ -6,10 +6,11 @@
 
   let {
     dia,
+    extra = null,
     bloques,
     historia = [],
     respuestas = $bindable(),
-  }: { dia: number; bloques: BloqueEjercicios[]; historia?: Bloque[]; respuestas: Record<string, string> } = $props();
+  }: { dia: number; extra?: number | null; bloques: BloqueEjercicios[]; historia?: Bloque[]; respuestas: Record<string, string> } = $props();
 
   // Comprensión: la historia, a la derecha de las preguntas, para tenerla a mano.
   const parrafos = $derived(historia.flatMap((b) => (b.tipo === "parrafo" ? [b.tokens.map((t) => t.t).join("")] : [])));
@@ -20,7 +21,7 @@
   function guardar(id: string, valor: string, inmediato = false) {
     respuestas[id] = valor;
     clearTimeout(timers[id]);
-    const f = () => api.guardarRespuesta(dia, id, valor);
+    const f = () => api.guardarRespuesta(dia, id, valor, extra);
     inmediato ? f() : (timers[id] = setTimeout(f, 400));
   }
 

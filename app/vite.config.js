@@ -20,7 +20,12 @@ function repoEnNavegador() {
       server.middlewares.use("/repo/", (req, res, next) => {
         const rel = decodeURIComponent((req.url || "").split("?")[0]).replace(/^\//, "");
         if (rel === "dias/") {
-          const dias = fs.readdirSync(path.join(REPO, "dias")).filter((/** @type {string} */ d) => /^\d+$/.test(d) && fs.existsSync(path.join(REPO, "dias", d, "dia.json")));
+          const dias = fs.readdirSync(path.join(REPO, "dias")).filter((/** @type {string} */ d) => {
+            if (!fs.existsSync(path.join(REPO, "dias", d, "dia.json"))) return false;
+            if (/^\d+$/.test(d)) return true;
+            // El 3.2 se dejó fuera de la lista a propósito. El 5.2 sí entra.
+            return d !== "03-2" && /^\d{2}-\d+$/.test(d);
+          });
           res.setHeader("Content-Type", "application/json");
           return res.end(JSON.stringify(dias));
         }

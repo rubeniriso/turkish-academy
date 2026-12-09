@@ -55,13 +55,50 @@ pub fn leer_curso(repo: &Path) -> Value {
     })
 }
 
-fn ruta_dia(repo: &Path, dia: i64) -> PathBuf {
-    repo.join("dias").join(format!("{dia:02}"))
+/// Carpeta `dias/05` o, si es un extra, `dias/05-2`. El 03-2 no entra en la lista.
+pub fn carpeta_dia(dia: i64, extra: Option<i64>) -> String {
+    match extra {
+        Some(e) if e > 0 => format!("{dia:02}-{e}"),
+        _ => format!("{dia:02}"),
+    }
+}
+
+/// Clave de guardado (respuestas, corrección importada). Un extra no pisa al día principal:
+/// el 5.2 queda en 5002 y el día 5 sigue en 5.
+pub fn clave_dia(dia: i64, extra: Option<i64>) -> i64 {
+    match extra {
+        Some(e) if e > 0 => dia * 1000 + e,
+        _ => dia,
+    }
+}
+
+fn ruta_dia(repo: &Path, dia: i64, extra: Option<i64>) -> PathBuf {
+    repo.join("dias").join(carpeta_dia(dia, extra))
+}
+
+/// `05` → (5, None). `05-2` → (5, Some(2)). `03-2` no: ese extra se dejó fuera a propósito.
+fn parse_carpeta(nombre: &str) -> Option<(i64, Option<i64>)> {
+    if nombre.chars().all(|c| c.is_ascii_digit()) {
+        return nombre.parse().ok().map(|d| (d, None));
+    }
+    if nombre == "03-2" {
+        return None;
+    }
+    let (a, b) = nombre.split_once('-')?;
+    if a.len() != 2 || !a.chars().all(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    if b.is_empty() || !b.chars().all(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    Some((a.parse().ok()?, Some(b.parse().ok()?)))
 }
 
 #[derive(Serialize)]
 pub struct DiaResumen {
     pub dia: i64,
+    /// Número de práctica extra (`2` en el 5.2). Vacío en un día normal.
+    pub extra: Option<i64>,
     pub titulo: String,
     pub fecha: Option<String>,
     pub foco: Option<String>,
@@ -81,9 +118,9 @@ pub fn listar_dias(repo: &Path) -> Result<Vec<DiaResumen>, String> {
         let e = e.map_err(|e| e.to_string())?;
         let nombre = e.file_name();
         let nombre = nombre.to_string_lossy();
-        if !nombre.chars().all(|c| c.is_ascii_digit()) {
+        let Some((dia, extra)) = parse_carpeta(&nombre) else {
             continue;
-        }
+        };
         let f = e.path().join("dia.json");
         if !f.is_file() {
             continue;
@@ -96,7 +133,8 @@ pub fn listar_dias(repo: &Path) -> Result<Vec<DiaResumen>, String> {
             .and_then(|b| b["src"].as_str())
             .map(str::to_string);
         v.push(DiaResumen {
-            dia: j["dia"].as_i64().ok_or_else(|| format!("{}: falta dia", f.display()))?,
+            dia,
+            extra,
             titulo: s("titulo").unwrap_or_default(),
             fecha: s("fecha"),
             foco: s("foco"),
@@ -107,16 +145,16 @@ pub fn listar_dias(repo: &Path) -> Result<Vec<DiaResumen>, String> {
             nota: None,
         });
     }
-    v.sort_by(|a, b| b.dia.cmp(&a.dia));
+    v.sort_by(|a, b| b.dia.cmp(&a.dia).then(b.extra.unwrap_or(0).cmp(&a.extra.unwrap_or(0))));
     Ok(v)
 }
 
 /// Dónde puede estar la corrección de un día, en orden. La primera es la oficial (AGENTS.md).
-pub fn rutas_correccion(repo: &Path, dia: i64) -> [PathBuf; 3] {
-    let nn = format!("{dia:02}");
+pub fn rutas_correccion(repo: &Path, dia: i64, extra: Option<i64>) -> [PathBuf; 3] {
+    let nn = carpeta_dia(dia, extra);
     [
         repo.join(format!("dia-{nn}")).join(format!("correccion-dia-{nn}.json")),
-        ruta_dia(repo, dia).join("correccion.json"),
+        ruta_dia(repo, dia, extra).join("correccion.json"),
         repo.join("output").join(format!("dia-{nn}")).join(format!("correccion-dia-{nn}.json")),
     ]
 }
@@ -144,8 +182,8 @@ pub fn validar_correccion(v: &Value, dia: Option<i64>) -> Result<i64, String> {
 }
 
 /// La corrección del día en el repositorio, si existe y es válida.
-pub fn leer_correccion(repo: &Path, dia: i64) -> Option<Value> {
-    rutas_correccion(repo, dia)
+pub fn leer_correccion(repo: &Path, dia: i64, extra: Option<i64>) -> Option<Value> {
+    rutas_correccion(repo, dia, extra)
         .iter()
         .filter(|p| p.is_file())
         .filter_map(|p| leer_json(p).ok())
@@ -153,8 +191,8 @@ pub fn leer_correccion(repo: &Path, dia: i64) -> Option<Value> {
 }
 
 /// Respuestas y explicaciones del día, por id. Solo se enseñan cuando el día está corregido.
-pub fn leer_soluciones(repo: &Path, dia: i64) -> Result<Value, String> {
-    let j = leer_json(&ruta_dia(repo, dia).join("dia.json"))?;
+pub fn leer_soluciones(repo: &Path, dia: i64, extra: Option<i64>) -> Result<Value, String> {
+    let j = leer_json(&ruta_dia(repo, dia, extra).join("dia.json"))?;
     let mut m = Map::new();
     for b in j["ejercicios"].as_array().into_iter().flatten() {
         for it in b["items"].as_array().into_iter().flatten() {
@@ -167,8 +205,8 @@ pub fn leer_soluciones(repo: &Path, dia: i64) -> Result<Value, String> {
 }
 
 /// El día sin soluciones: la app no enseña `respuesta` ni `explicacion` antes de la corrección.
-pub fn leer_dia(repo: &Path, dia: i64) -> Result<Value, String> {
-    let mut j = leer_json(&ruta_dia(repo, dia).join("dia.json"))?;
+pub fn leer_dia(repo: &Path, dia: i64, extra: Option<i64>) -> Result<Value, String> {
+    let mut j = leer_json(&ruta_dia(repo, dia, extra).join("dia.json"))?;
     if let Some(bloques) = j["ejercicios"].as_array_mut() {
         for b in bloques {
             if let Some(items) = b["items"].as_array_mut() {
@@ -185,12 +223,12 @@ pub fn leer_dia(repo: &Path, dia: i64) -> Result<Value, String> {
 }
 
 /// Imagen de un día como data URL. Solo rutas relativas dentro de la carpeta del día.
-pub fn leer_imagen(repo: &Path, dia: i64, src: &str) -> Result<String, String> {
+pub fn leer_imagen(repo: &Path, dia: i64, extra: Option<i64>, src: &str) -> Result<String, String> {
     let rel = Path::new(src);
     if rel.components().any(|c| !matches!(c, Component::Normal(_))) {
         return Err(format!("ruta no permitida: {src}"));
     }
-    let p = ruta_dia(repo, dia).join(rel);
+    let p = ruta_dia(repo, dia, extra).join(rel);
     let bytes = fs::read(&p).map_err(|e| format!("{}: {e}", p.display()))?;
     let mime = match p.extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase).as_deref() {
         Some("png") => "image/png",
@@ -342,11 +380,11 @@ mod tests {
 
     #[test]
     fn correccion_del_dia_1() {
-        let c = leer_correccion(&repo(), 1).expect("dia-01/correccion-dia-01.json");
+        let c = leer_correccion(&repo(), 1, None).expect("dia-01/correccion-dia-01.json");
         assert_eq!(c["dia"], 1);
         assert!(c["items"]["loc_ev"]["ok"].as_bool().unwrap());
-        assert!(leer_correccion(&repo(), 99).is_none());
-        let s = leer_soluciones(&repo(), 1).unwrap();
+        assert!(leer_correccion(&repo(), 99, None).is_none());
+        let s = leer_soluciones(&repo(), 1, None).unwrap();
         assert_eq!(s["loc_ev"]["respuesta"], "evde");
     }
 
@@ -361,7 +399,7 @@ mod tests {
 
     #[test]
     fn dia_1_sin_soluciones() {
-        let d = leer_dia(&repo(), 1).unwrap();
+        let d = leer_dia(&repo(), 1, None).unwrap();
         assert_eq!(d["titulo"], "Sabah");
         let s = d["ejercicios"].to_string();
         assert!(!s.contains("\"respuesta\"") && !s.contains("\"explicacion\""));
@@ -370,8 +408,14 @@ mod tests {
     #[test]
     fn lista_del_mas_reciente_al_mas_antiguo() {
         let v = listar_dias(&repo()).unwrap();
-        assert!(v.windows(2).all(|w| w[0].dia > w[1].dia));
+        let orden = |d: &DiaResumen| (d.dia, d.extra.unwrap_or(0));
+        assert!(v.windows(2).all(|w| orden(&w[0]) >= orden(&w[1])));
+        assert!(v.windows(2).any(|w| orden(&w[0]) > orden(&w[1])));
         assert_eq!(v.last().unwrap().dia, 1);
+        assert!(v.iter().any(|d| d.dia == 5 && d.extra == Some(2) && d.titulo == "Ne yeriz"));
+        assert!(v.iter().all(|d| !(d.dia == 3 && d.extra == Some(2))));
+        assert_eq!(leer_dia(&repo(), 5, Some(2)).unwrap()["titulo"], "Ne yeriz");
+        assert_ne!(leer_dia(&repo(), 5, None).unwrap()["titulo"], "Ne yeriz");
     }
 
     #[test]
@@ -405,8 +449,8 @@ mod tests {
 
     #[test]
     fn imagen_no_sale_de_la_carpeta() {
-        assert!(leer_imagen(&repo(), 1, "../../AGENTS.md").is_err());
-        assert!(leer_imagen(&repo(), 1, "images/kalkiyor.jpg").unwrap().starts_with("data:image/jpeg;base64,"));
+        assert!(leer_imagen(&repo(), 1, None, "../../AGENTS.md").is_err());
+        assert!(leer_imagen(&repo(), 1, None, "images/kalkiyor.jpg").unwrap().starts_with("data:image/jpeg;base64,"));
     }
 
     #[test]
@@ -424,7 +468,7 @@ mod tests {
 
     #[test]
     fn la_guia_del_dia_1_existe() {
-        let d = leer_dia(&repo(), 1).unwrap();
+        let d = leer_dia(&repo(), 1, None).unwrap();
         for id in d["guia"].as_array().unwrap() {
             leer_gramatica(&repo(), id.as_str().unwrap()).unwrap();
         }

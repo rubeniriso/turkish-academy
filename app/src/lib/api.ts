@@ -58,6 +58,28 @@ async function getText(rel: string): Promise<string> {
 
 const nn = (n: number) => String(n).padStart(2, "0");
 
+/** `dias/05` o `dias/05-2`. El 3.2 no se lista; el 5.2 sí. */
+export function carpetaDia(dia: number, extra?: number | null): string {
+  return extra ? `${nn(dia)}-${extra}` : nn(dia);
+}
+
+/** El 5.2 se guarda en 5002 para no pisar las respuestas ni la corrección del día 5. */
+export function claveDia(dia: number, extra?: number | null): number {
+  return extra ? dia * 1000 + extra : dia;
+}
+
+export function etiquetaDia(d: { dia: number; extra?: number | null }): string {
+  return d.extra ? `${d.dia}.${d.extra}` : String(d.dia);
+}
+
+export function rutaDia(d: { dia: number; extra?: number | null }): string {
+  return d.extra ? `/dia/${d.dia}-${d.extra}` : `/dia/${d.dia}`;
+}
+
+function tauriDia(dia: number, extra?: number | null): { dia: number; extra?: number } {
+  return extra ? { dia, extra } : { dia };
+}
+
 /** Misma comprobación que repo::validar_correccion en Rust. */
 export function validarCorreccion(v: unknown, dia?: number): Correccion {
   const c = v as Correccion;
@@ -72,10 +94,11 @@ export function validarCorreccion(v: unknown, dia?: number): Correccion {
 }
 
 /** Navegador: importada en localStorage, si no la del repo (rutas de repo::rutas_correccion). */
-async function correccionNavegador(n: number): Promise<{ c: Correccion; origen: DiaCorregido["origen"] } | null> {
-  const local = ls.get<Correccion | null>(`ta-corr-${n}`, null);
+async function correccionNavegador(n: number, extra?: number | null): Promise<{ c: Correccion; origen: DiaCorregido["origen"] } | null> {
+  const carpeta = carpetaDia(n, extra);
+  const local = ls.get<Correccion | null>(`ta-corr-${claveDia(n, extra)}`, null);
   if (local) return { c: local, origen: "importada" };
-  for (const rel of [`dia-${nn(n)}/correccion-dia-${nn(n)}.json`, `dias/${nn(n)}/correccion.json`, `output/dia-${nn(n)}/correccion-dia-${nn(n)}.json`]) {
+  for (const rel of [`dia-${carpeta}/correccion-dia-${carpeta}.json`, `dias/${carpeta}/correccion.json`, `output/dia-${carpeta}/correccion-dia-${carpeta}.json`]) {
     const v = await getJSON<unknown>(rel).catch(() => null);
     if (v) {
       try {
@@ -117,24 +140,28 @@ export const api = {
   async dias(): Promise<DiaResumen[]> {
     if (enTauri) return invoke("list_dias");
     const nums = await getJSON<string[]>("dias/");
+    const extras = nums.map((n) => {
+      const m = /^(\d{2})-(\d+)$/.exec(n);
+      return m ? Number(m[2]) : null;
+    });
     const v = await Promise.all(nums.map((n) => getJSON<Dia>(`dias/${n}/dia.json`)));
-    const notas = await Promise.all(v.map(async (d) => (await correccionNavegador(d.dia))?.c.nota ?? null));
+    const notas = await Promise.all(v.map(async (d, i) => (await correccionNavegador(d.dia, extras[i]))?.c.nota ?? null));
     return v
-      .map((d, i) => ({ ...d, portada: d.historia.find((b) => b.tipo === "imagen")?.src ?? null, nota: notas[i] }) as DiaResumen)
-      .sort((a, b) => b.dia - a.dia);
+      .map((d, i) => ({ ...d, extra: extras[i], portada: d.historia.find((b) => b.tipo === "imagen")?.src ?? null, nota: notas[i] }) as DiaResumen)
+      .sort((a, b) => b.dia - a.dia || (b.extra ?? 0) - (a.extra ?? 0));
   },
 
-  async dia(n: number): Promise<Dia> {
-    if (enTauri) return invoke("get_dia", { dia: n });
-    return sinSoluciones(await getJSON<Dia>(`dias/${String(n).padStart(2, "0")}/dia.json`));
+  async dia(n: number, extra?: number | null): Promise<Dia> {
+    if (enTauri) return invoke("get_dia", tauriDia(n, extra));
+    return sinSoluciones(await getJSON<Dia>(`dias/${carpetaDia(n, extra)}/dia.json`));
   },
 
   /** Corrección y soluciones del día, o null si aún no está corregido. */
-  async correccion(n: number): Promise<DiaCorregido | null> {
-    if (enTauri) return invoke("get_correccion", { dia: n });
-    const r = await correccionNavegador(n);
+  async correccion(n: number, extra?: number | null): Promise<DiaCorregido | null> {
+    if (enTauri) return invoke("get_correccion", tauriDia(n, extra));
+    const r = await correccionNavegador(n, extra);
     if (!r) return null;
-    const d = await getJSON<Dia>(`dias/${nn(n)}/dia.json`);
+    const d = await getJSON<Dia>(`dias/${carpetaDia(n, extra)}/dia.json`);
     const soluciones: DiaCorregido["soluciones"] = {};
     for (const b of d.ejercicios) for (const it of b.items as unknown as { id: string; respuesta: unknown; explicacion?: string }[])
       soluciones[it.id] = { respuesta: it.respuesta, explicacion: it.explicacion };
@@ -142,8 +169,8 @@ export const api = {
   },
 
   /** Guarda una corrección pegada o leída de un archivo. Devuelve el día. */
-  async importarCorreccion(texto: string, dia?: number): Promise<number> {
-    if (enTauri) return invoke("import_correccion", { dia: dia ?? null, texto });
+  async importarCorreccion(texto: string, dia?: number, extra?: number | null): Promise<number> {
+    if (enTauri) return invoke("import_correccion", { dia: dia ?? null, ...(extra ? { extra } : {}), texto });
     let v: unknown;
     try {
       v = JSON.parse(texto.trim());
@@ -151,18 +178,18 @@ export const api = {
       throw new Error(`No es un JSON válido: ${(e as Error).message}`);
     }
     const c = validarCorreccion(v, dia);
-    ls.set(`ta-corr-${c.dia}`, c);
+    ls.set(`ta-corr-${claveDia(c.dia, extra)}`, c);
     return c.dia;
   },
 
-  async borrarCorreccion(n: number): Promise<void> {
-    if (enTauri) return invoke("delete_correccion", { dia: n });
-    localStorage.removeItem(`ta-corr-${n}`);
+  async borrarCorreccion(n: number, extra?: number | null): Promise<void> {
+    if (enTauri) return invoke("delete_correccion", tauriDia(n, extra));
+    localStorage.removeItem(`ta-corr-${claveDia(n, extra)}`);
   },
 
-  imagen(dia: number, src: string): Promise<string> {
-    if (enTauri) return invoke("get_imagen", { dia, src });
-    return Promise.resolve(`/repo/dias/${String(dia).padStart(2, "0")}/${src}`);
+  imagen(dia: number, src: string, extra?: number | null): Promise<string> {
+    if (enTauri) return invoke("get_imagen", { ...tauriDia(dia, extra), src });
+    return Promise.resolve(`/repo/dias/${carpetaDia(dia, extra)}/${src}`);
   },
 
   async dialogo(): Promise<Dialogo> {
@@ -207,16 +234,17 @@ export const api = {
     return [...s];
   },
 
-  respuestas(dia: number): Promise<Record<string, string>> {
-    if (enTauri) return invoke("get_respuestas", { dia });
-    return Promise.resolve(ls.get(`ta-resp-${dia}`, {}));
+  respuestas(dia: number, extra?: number | null): Promise<Record<string, string>> {
+    if (enTauri) return invoke("get_respuestas", tauriDia(dia, extra));
+    return Promise.resolve(ls.get(`ta-resp-${claveDia(dia, extra)}`, {}));
   },
 
-  async guardarRespuesta(dia: number, item: string, valor: string): Promise<void> {
-    if (enTauri) return invoke("save_respuesta", { dia, item, valor });
-    const r = ls.get<Record<string, string>>(`ta-resp-${dia}`, {});
+  async guardarRespuesta(dia: number, item: string, valor: string, extra?: number | null): Promise<void> {
+    if (enTauri) return invoke("save_respuesta", { ...tauriDia(dia, extra), item, valor });
+    const clave = claveDia(dia, extra);
+    const r = ls.get<Record<string, string>>(`ta-resp-${clave}`, {});
     r[item] = valor;
-    ls.set(`ta-resp-${dia}`, r);
+    ls.set(`ta-resp-${clave}`, r);
   },
 
   evento(tipo: string, dia: number | null, datos: Record<string, unknown> = {}): void {
@@ -224,11 +252,11 @@ export const api = {
   },
 
   /** Devuelve el JSON de respuestas. Si hay `ruta`, Rust lo escribe en disco. */
-  async exportar(dia: number, tiemposMin: Record<string, number>, dominadasNuevas: string[], ruta?: string): Promise<string> {
+  async exportar(dia: number, tiemposMin: Record<string, number>, dominadasNuevas: string[], ruta?: string, extra?: number | null): Promise<string> {
     const exportado = new Date().toISOString();
     if (enTauri)
-      return invoke("export_respuestas", { dia, exportado, tiemposMin, dominadasNuevas, ruta: ruta ?? null });
-    const { cierre = null, ...respuestas } = await api.respuestas(dia);
+      return invoke("export_respuestas", { ...tauriDia(dia, extra), exportado, tiemposMin, dominadasNuevas, ruta: ruta ?? null });
+    const { cierre = null, ...respuestas } = await api.respuestas(dia, extra);
     const dominadas = (await api.dominadas()).sort();
     const sanguijuelas = (await api.srs.resumen(srs.reloj())).sanguijuelas;
     return JSON.stringify(

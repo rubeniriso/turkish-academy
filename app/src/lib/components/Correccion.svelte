@@ -4,14 +4,15 @@
   import { api } from "#lib/api.ts";
   import type { Dia, DiaCorregido, Item } from "#lib/types.ts";
 
-  let { dia, corr, respuestas, oncambio }: {
+  let { dia, extra = null, corr, respuestas, oncambio }: {
     dia: Dia;
+    extra?: number | null;
     corr: DiaCorregido | null;
     respuestas: Record<string, string>;
     oncambio: () => void;
   } = $props();
 
-  const nn = $derived(String(dia.dia).padStart(2, "0"));
+  const nn = $derived(extra ? `${String(dia.dia).padStart(2, "0")}-${extra}` : String(dia.dia).padStart(2, "0"));
   let pegado = $state("");
   let aviso = $state("");
   let soloFallos = $state(false);
@@ -20,7 +21,7 @@
   async function importar(texto: string) {
     aviso = "";
     try {
-      await api.importarCorreccion(texto, dia.dia);
+      await api.importarCorreccion(texto, dia.dia, extra);
       pegado = "";
       importando = false;
       oncambio();
@@ -37,7 +38,7 @@
   }
 
   async function quitar() {
-    await api.borrarCorreccion(dia.dia);
+    await api.borrarCorreccion(dia.dia, extra);
     oncambio();
   }
 

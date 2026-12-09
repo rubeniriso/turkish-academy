@@ -11,9 +11,16 @@
   import Ejercicios from "#lib/components/Ejercicios.svelte";
   import Markdown from "#lib/components/Markdown.svelte";
   import Correccion from "#lib/components/Correccion.svelte";
+  import { etiquetaDia } from "#lib/api.ts";
 
   type Paso = "intro" | "historia" | "guia" | "ejercicios" | "correccion";
-  const n = $derived(Number(page.params.n));
+  const param = $derived(page.params.n ?? "");
+  const partes = $derived.by(() => {
+    const m = /^(\d+)-(\d+)$/.exec(param);
+    if (m) return { dia: Number(m[1]), extra: Number(m[2]) };
+    return { dia: Number(param), extra: null as number | null };
+  });
+  const etiqueta = $derived(etiquetaDia(partes));
   let dia = $state<Dia | null>(null);
   let imagenes = $state<Record<string, string>>({});
   let guia = $state<{ tema: Tema; cuerpo: string }[]>([]);
@@ -32,32 +39,37 @@
     const ms = Date.now() - desde;
     desde = Date.now();
     if (ms < 5 * 60_000 * 6) tiempos[paso] = (tiempos[paso] ?? 0) + ms; // descarta saltos de más de 30 min
-    localStorage.setItem(`ta-tiempos-${n}`, JSON.stringify(tiempos));
+    localStorage.setItem(`ta-tiempos-${etiqueta}`, JSON.stringify(tiempos));
   }
 
   $effect(() => {
-    const num = n;
+    const { dia: num, extra } = partes;
+    const et = etiqueta;
     dia = null;
     guia = [];
     corr = null;
     error = "";
-    tiempos = JSON.parse(localStorage.getItem(`ta-tiempos-${num}`) ?? "{}");
-    leido = localStorage.getItem(`ta-leido-${num}`) === "1";
-    Promise.all([api.dia(num), api.respuestas(num)])
+    if (!Number.isInteger(num) || num < 1) {
+      error = `Día no válido: ${param}`;
+      return;
+    }
+    tiempos = JSON.parse(localStorage.getItem(`ta-tiempos-${et}`) ?? "{}");
+    leido = localStorage.getItem(`ta-leido-${et}`) === "1";
+    Promise.all([api.dia(num, extra), api.respuestas(num, extra)])
       .then(([d, r]) => {
         dia = d;
         respuestas = r;
-        cargarCorreccion(num, true);
+        cargarCorreccion(num, extra, true);
         if (Object.keys(r).length) leido = true;
         Promise.all((d.guia ?? []).map((id) => api.tema(id))).then((g) => (guia = g));
         for (const b of d.historia)
-          if (b.tipo === "imagen") api.imagen(num, b.src).then((u) => (imagenes[b.src] = u));
+          if (b.tipo === "imagen") api.imagen(num, b.src, extra).then((u) => (imagenes[b.src] = u));
       })
       .catch((e) => (error = String(e)));
   });
 
-  function cargarCorreccion(num = n, abrir = false) {
-    api.correccion(num)
+  function cargarCorreccion(num = partes.dia, extra = partes.extra, abrir = false) {
+    api.correccion(num, extra)
       .then((c) => {
         corr = c;
         if (c) leido = true;
@@ -84,7 +96,7 @@
 
   function terminarHistoria() {
     leido = true;
-    localStorage.setItem(`ta-leido-${n}`, "1");
+    localStorage.setItem(`ta-leido-${etiqueta}`, "1");
     ir(dia?.guia?.length ? "guia" : "ejercicios");
   }
 
@@ -92,7 +104,7 @@
     const r = el.getBoundingClientRect();
     pop = { t, x: Math.min(r.left + scrollX, innerWidth - 280), y: r.bottom + scrollY + 8 };
     document.body.classList.add("popping");
-    api.evento("palabra_clic", n, { lema: t.lema, forma: t.t });
+    api.evento("palabra_clic", partes.dia, { lema: t.lema, forma: t.t, extra: partes.extra });
   }
   function cerrarPop() {
     pop = null;
@@ -106,12 +118,12 @@
   async function exportar() {
     anotarTiempo();
     const mins = Object.fromEntries(Object.entries(tiempos).map(([k, ms]) => [k, Math.round(ms / 60000)]));
-    const nombre = `respuestas-dia-${String(n).padStart(2, "0")}.json`;
+    const nombre = `respuestas-dia-${partes.extra ? `${String(partes.dia).padStart(2, "0")}-${partes.extra}` : String(partes.dia).padStart(2, "0")}.json`;
     try {
       const r = await api.guardarComo(
         nombre,
-        () => api.exportar(n, mins, [...dominadas.nuevas]),
-        (ruta) => api.exportar(n, mins, [...dominadas.nuevas], ruta),
+        () => api.exportar(partes.dia, mins, [...dominadas.nuevas], undefined, partes.extra),
+        (ruta) => api.exportar(partes.dia, mins, [...dominadas.nuevas], ruta, partes.extra),
       );
       if (r) aviso = `Guardado: ${r}. Pégalo en el chat con Claude o Cursor y pide que lo corrijan.`;
     } catch (e) {
@@ -122,7 +134,7 @@
   async function copiar() {
     anotarTiempo();
     const mins = Object.fromEntries(Object.entries(tiempos).map(([k, ms]) => [k, Math.round(ms / 60000)]));
-    await navigator.clipboard.writeText(await api.exportar(n, mins, [...dominadas.nuevas]));
+    await navigator.clipboard.writeText(await api.exportar(partes.dia, mins, [...dominadas.nuevas], undefined, partes.extra));
     aviso = "JSON copiado. Pégalo en el chat con Claude o Cursor.";
   }
 
@@ -150,7 +162,7 @@
 {:else if !dia}
   <p class="sub">Cargando…</p>
 {:else}
-  <p class="sub" style="margin:0">Día {dia.dia} · {[dia.tipo, dia.tematica].filter(Boolean).join(" · ")} · foco: {dia.foco}</p>
+  <p class="sub" style="margin:0">Día {etiqueta} · {[dia.tipo, dia.tematica].filter(Boolean).join(" · ")} · foco: {dia.foco}</p>
   <h1 class="titulo">{dia.titulo}</h1>
 
   <nav class="steps" bind:offsetHeight={altoPasos}>
@@ -203,7 +215,7 @@
           <div class="row" class:mastered={dominadas.tiene(v.lema)}>
             <div><b>{v.lema}</b><span>{v.es}</span></div>
             <button class="mas" class:on={repaso.tiene(v.lema)} disabled={repaso.tiene(v.lema)} title={repaso.tiene(v.lema) ? "Ya está en el repaso" : "Añadir al repaso"} aria-label="{repaso.tiene(v.lema) ? 'En el repaso' : 'Añadir al repaso'}: {v.lema}" onclick={() => repasar(v.lema, v.es)}>{repaso.tiene(v.lema) ? "✓" : "+"}</button>
-            <button class="toggle" class:on={dominadas.tiene(v.lema)} aria-pressed={dominadas.tiene(v.lema)} aria-label="Dominada: {v.lema}" onclick={() => dominadas.toggle(v.lema, n)}><span class="switch"></span></button>
+            <button class="toggle" class:on={dominadas.tiene(v.lema)} aria-pressed={dominadas.tiene(v.lema)} aria-label="Dominada: {v.lema}" onclick={() => dominadas.toggle(v.lema, partes.dia)}><span class="switch"></span></button>
           </div>
         {/each}
       </aside>
@@ -224,11 +236,11 @@
     </div>
   {:else if paso === "correccion"}
     <div class="ex">
-      <Correccion {dia} {corr} {respuestas} oncambio={() => cargarCorreccion()} />
+      <Correccion {dia} extra={partes.extra} {corr} {respuestas} oncambio={() => cargarCorreccion()} />
     </div>
   {:else}
     <div class="ex" data-zona="Ejercicios">
-      <Ejercicios dia={n} bloques={dia.ejercicios} historia={dia.historia} bind:respuestas />
+      <Ejercicios dia={partes.dia} extra={partes.extra} bloques={dia.ejercicios} historia={dia.historia} bind:respuestas />
       <div class="actions">
         <button class="btn primary" onclick={exportar}>⇩ Exportar respuestas (.json)</button>
         <button class="btn" onclick={copiar}>Copiar JSON</button>
@@ -244,7 +256,7 @@
   <div class="pop" style="left:{pop.x}px; top:{pop.y}px" role="dialog" aria-label={l}>
     <div class="lemma">{l}</div>
     <div class="gram">{glosa.get(l) ?? pop.t.es}{pop.t.gram ? ` · aquí: ${pop.t.es} (${pop.t.gram})` : ""}</div>
-    <button class="toggle" class:on={dominadas.tiene(l)} aria-pressed={dominadas.tiene(l)} onclick={() => dominadas.toggle(l, n)}><span class="switch"></span>Ya la domino</button>
+    <button class="toggle" class:on={dominadas.tiene(l)} aria-pressed={dominadas.tiene(l)} onclick={() => dominadas.toggle(l, partes.dia)}><span class="switch"></span>Ya la domino</button>
     <button class="btn repasar" disabled={repaso.tiene(l)} onclick={() => repasar(l, glosa.get(l))}>{repaso.tiene(l) ? "✓ En el repaso" : "+ Repasar"}</button>
     <p class="note" style="margin:10px 0 0">
       {dominadas.tiene(l) ? "En tu diccionario. No se subraya ni sale en próximas listas." : glosa.has(l) ? "Está en la lista de vocabulario de hoy." : "No está en la lista de hoy."}

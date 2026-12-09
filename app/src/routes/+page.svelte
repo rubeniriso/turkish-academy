@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { api } from "#lib/api.ts";
+  import { api, etiquetaDia, rutaDia } from "#lib/api.ts";
   import { dominadas } from "#lib/dominadas.svelte.ts";
   import { repaso } from "#lib/repaso.svelte.ts";
   import type { Resumen } from "#lib/srs.ts";
@@ -91,9 +91,9 @@
     {#if ultimo}
       <div class="card">
         <h3>Seguir donde lo dejaste</h3>
-        <p class="titulo">Día {ultimo.dia} · {ultimo.titulo}</p>
+        <p class="titulo">Día {etiquetaDia(ultimo)} · {ultimo.titulo}</p>
         <p class="sub" style="margin-bottom:14px">{[ultimo.tipo, ultimo.tematica].filter(Boolean).join(" · ")}</p>
-        <a class="btn primary" href="/dia/{ultimo.dia}">Abrir →</a>
+        <a class="btn primary" href={rutaDia(ultimo)}>Abrir →</a>
       </div>
     {/if}
     <div class="card">

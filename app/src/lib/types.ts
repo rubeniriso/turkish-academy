@@ -49,6 +49,7 @@ export interface Dia {
 
 export interface DiaResumen {
   dia: number;
+  extra?: number | null;
   titulo: string;
   fecha?: string | null;
   foco?: string | null;

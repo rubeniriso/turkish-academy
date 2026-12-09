@@ -1,17 +1,17 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { api } from "#lib/api.ts";
+  import { api, etiquetaDia, rutaDia } from "#lib/api.ts";
   import { fechaCorta } from "#lib/idioma.ts";
   import type { DiaResumen } from "#lib/types.ts";
 
   let dias = $state<DiaResumen[]>([]);
-  let portadas = $state<Record<number, string>>({});
+  let portadas = $state<Record<string, string>>({});
   let error = $state("");
 
   onMount(async () => {
     try {
       dias = await api.dias();
-      for (const d of dias) if (d.portada) api.imagen(d.dia, d.portada).then((u) => (portadas[d.dia] = u));
+      for (const d of dias) if (d.portada) api.imagen(d.dia, d.portada, d.extra).then((u) => (portadas[rutaDia(d)] = u));
     } catch (e) {
       error = String(e);
     }
@@ -23,13 +23,13 @@
 {#if error}<p class="error">{error}</p>{/if}
 
 <div class="days">
-  {#each dias as d (d.dia)}
-    <a class="card day" href="/dia/{d.dia}">
-      <div class="top"><span>Día {d.dia}{d.fecha ? ` · ${fechaCorta(d.fecha)}` : ""}</span>{#if d.nota != null}<span class="chip ok">Nota {d.nota.toLocaleString("es-ES", { maximumFractionDigits: 1 })}</span>{:else}<span class="chip todo">Pendiente</span>{/if}</div>
-      {#if portadas[d.dia]}
-        <div class="thumb" style="background-image:url({portadas[d.dia]})"></div>
+  {#each dias as d (`${d.dia}-${d.extra ?? 0}`)}
+    <a class="card day" href={rutaDia(d)}>
+      <div class="top"><span>Día {etiquetaDia(d)}{d.fecha ? ` · ${fechaCorta(d.fecha)}` : ""}</span>{#if d.nota != null}<span class="chip ok">Nota {d.nota.toLocaleString("es-ES", { maximumFractionDigits: 1 })}</span>{:else}<span class="chip todo">Pendiente</span>{/if}</div>
+      {#if portadas[rutaDia(d)]}
+        <div class="thumb" style="background-image:url({portadas[rutaDia(d)]})"></div>
       {:else}
-        <div class="thumb ph">{d.dia}</div>
+        <div class="thumb ph">{etiquetaDia(d)}</div>
       {/if}
       <h4>{d.titulo}</h4>
       <div class="meta">{[d.tipo, d.tematica].filter(Boolean).join(" · ")}</div>

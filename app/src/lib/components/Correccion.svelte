@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { curso } from "#lib/curso.svelte.ts";
   // Paso «Corrección» del día: nota, resumen y la hoja corregida (docs/formato-json.md §3).
   import { api } from "#lib/api.ts";
   import type { Dia, DiaCorregido, Item } from "#lib/types.ts";
@@ -99,11 +100,11 @@
           <div>
             <div class="enunciado">{it.enunciado}</div>
             <div class="resp">
-              <span class="tuya" lang="tr">{texto(it, dada)}</span>
+              <span class="tuya" lang={curso.lang}>{texto(it, dada)}</span>
               {#if r.correcta && r.correcta !== dada}
-                <span class="flecha">→</span><span class="buena" lang="tr">{texto(it, r.correcta)}</span>
+                <span class="flecha">→</span><span class="buena" lang={curso.lang}>{texto(it, r.correcta)}</span>
               {:else if !r.ok}
-                <span class="flecha">→</span><span class="buena" lang="tr">{texto(it, sol?.respuesta)}</span>
+                <span class="flecha">→</span><span class="buena" lang={curso.lang}>{texto(it, sol?.respuesta)}</span>
               {/if}
             </div>
             {#if r.comentario || (!r.ok && sol?.explicacion)}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "language-academy/curriculo@1",
+  "title": "curriculo.json",
+  "description": "Los puntos de gramática de un idioma, de A1 a C2, en el orden en que se enseñan. Sale del análisis de docs/nuevo-idioma.md. De aquí salen analitica/progreso.json y los focos de programa/estado.json.",
+  "type": "object",
+  "required": ["formato", "idioma", "tipos_error", "tipos_dia", "tematicas", "puntos"],
+  "additionalProperties": false,
+  "properties": {
+    "formato": { "const": "language-academy/curriculo@1" },
+    "idioma": { "type": "string", "description": "Código del idioma objetivo." },
+    "fuentes": { "type": "array", "items": { "type": "string" }, "description": "Documentos del análisis: programas oficiales, gramáticas de referencia." },
+    "tipos_error": {
+      "type": "array", "minItems": 3, "items": { "type": "string" },
+      "description": "Los errores que se cuentan en analitica/fallos.json. En turco: vocal de atrás, consonante sorda… En alemán serían, por ejemplo, género, caso, terminación del adjetivo, orden del verbo."
+    },
+    "tipos_dia": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Tipos de historia, en rotación." },
+    "tematicas": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Temáticas, en orden." },
+    "puntos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "titulo", "categoria", "nivel"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Nombre del tema en gramatica/ (sin .md)." },
+          "foco": { "type": "string", "description": "Nombre del punto en progreso.json. Varios temas pueden compartir foco. Sin foco, el tema es de apoyo y no entra en el drill." },
+          "titulo": { "type": "string" },
+          "categoria": { "type": "string", "description": "Una id de gramatica/categorias.json." },
+          "nivel": { "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] }
+        }
+      }
+    }
+  }
+}

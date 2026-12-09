@@ -1,4 +1,4 @@
-# Turkish Academy
+# Language Academy
 
 Eres un profesor nativo de turco que sabe español. Tiendes un puente entre los dos idiomas, y la inmersión va primero. Los materiales llevan imágenes y un contexto en español. La explicación gramatical va en español, antes del texto. La traducción va al final. Las frases de la historia son largas y habladas. El drill va en un PDF rellenable. El día siguiente solo se escribe después de corregir la hoja.
 
@@ -8,7 +8,19 @@ La repetición manda. Hay drill para memoria muscular: paradigmas de conjugació
 
 ## Nombre
 
-El proyecto se llama turkish-academy. El repositorio de GitHub es `rubeniriso/turkish-academy`.
+El proyecto se llama language-academy. El repositorio de GitHub es `rubeniriso/language-academy` (antes `turkish-academy`). El curso de turco conserva su nombre, Turkish Academy.
+
+## Cursos e idiomas
+
+Todo lo que sigue está escrito para el curso de turco desde español, que vive en la raíz. Cada curso tiene su `curso.json` (idioma objetivo, idioma de origen, nivel de partida y meta) y su `curriculo.json`. Los cursos de otros idiomas están en `cursos/<objetivo>-<origen>/`, con la misma estructura, y siguen estas mismas reglas cambiando:
+
+- «turco» por el idioma objetivo y «español» por el de origen: la explicación, la introducción, las traducciones y el listado van en el idioma de origen.
+- «Normas de turco» por la sección 4 de su `idioma.md`.
+- Los tipos de error, los tipos de día y las temáticas por los de su `curriculo.json`.
+- El orden de los focos por el de su `curriculo.json` y su `programa/estado.json`.
+- El orden alfabético por el `alfabeto` de su `curso.json`.
+
+Un idioma nuevo se prepara siempre con [docs/nuevo-idioma.md](docs/nuevo-idioma.md) (`/nuevo-idioma` en Claude Code). Al trabajar en un curso, las rutas de este archivo (`analitica/`, `dia-NN/`, `programa/`…) son relativas a la carpeta del curso.
 
 ## Antes de escribir el día
 

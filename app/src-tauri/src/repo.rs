@@ -1,4 +1,7 @@
-//! Lectura del contenido del repositorio: dias/NN/dia.json, analitica/ y programa/.
+//! Lectura del contenido de un curso: curso.json, dias/NN/dia.json, analitica/ y programa/.
+//!
+//! Un curso es una carpeta con curso.json y dias/. El turco está en la raíz del
+//! repositorio; los demás, en cursos/<objetivo>-<origen>/ (docs/nuevo-idioma.md).
 
 use base64::Engine;
 use serde::Serialize;
@@ -6,21 +9,50 @@ use serde_json::{Map, Value};
 use std::fs;
 use std::path::{Component, Path, PathBuf};
 
-const ALFABETO: &str = "abcçdefgğhıijklmnoöprsştuüvyz";
-
-/// Un repositorio válido tiene AGENTS.md y la carpeta dias/.
+/// Un curso válido tiene curso.json (o, como antes, AGENTS.md) y la carpeta dias/.
 pub fn es_repo(p: &Path) -> bool {
-    p.join("AGENTS.md").is_file() && p.join("dias").is_dir()
+    (p.join("curso.json").is_file() || p.join("AGENTS.md").is_file()) && p.join("dias").is_dir()
 }
 
-/// Busca el repositorio subiendo desde `desde`.
-pub fn buscar_repo(desde: &Path) -> Option<PathBuf> {
-    desde.ancestors().find(|p| es_repo(p)).map(Path::to_path_buf)
+/// Id del curso de una carpeta (campo `id` de curso.json). Sin curso.json, el turco de siempre.
+pub fn id_curso(p: &Path) -> String {
+    leer_json(&p.join("curso.json"))
+        .ok()
+        .and_then(|v| v["id"].as_str().map(str::to_string))
+        .unwrap_or_else(|| "tr-es".into())
+}
+
+/// Busca el curso subiendo desde `desde`. Con `id`, solo vale ese curso: la carpeta
+/// misma o `cursos/<id>/` dentro de un antecesor (el repositorio clonado).
+pub fn buscar_curso(desde: &Path, id: Option<&str>) -> Option<PathBuf> {
+    desde.ancestors().find_map(|p| match id {
+        None => es_repo(p).then(|| p.to_path_buf()),
+        Some(id) if es_repo(p) && id_curso(p) == id => Some(p.to_path_buf()),
+        Some(id) => {
+            let c = p.join("cursos").join(id);
+            es_repo(&c).then_some(c)
+        }
+    })
 }
 
 fn leer_json(p: &Path) -> Result<Value, String> {
     let s = fs::read_to_string(p).map_err(|e| format!("{}: {e}", p.display()))?;
     serde_json::from_str(&s).map_err(|e| format!("{}: {e}", p.display()))
+}
+
+/// curso.json, con lo mínimo si falta: el turco desde español, como antes de haber cursos.
+pub fn leer_curso(repo: &Path) -> Value {
+    leer_json(&repo.join("curso.json")).unwrap_or_else(|_| {
+        serde_json::json!({
+            "formato": "language-academy/curso@1",
+            "id": "tr-es",
+            "nombre": "Turkish Academy",
+            "siglas": "TA",
+            "objetivo": { "codigo": "tr", "nombre": "turco", "alfabeto": "abcçdefgğhıijklmnoöprsştuüvyz", "minusculas": { "I": "ı", "İ": "i" }, "equivalentes": { "â": "a" } },
+            "origen": { "codigo": "es", "nombre": "español" },
+            "nivel": { "inicio": "B1", "meta": "C1" }
+        })
+    })
 }
 
 fn ruta_dia(repo: &Path, dia: i64) -> PathBuf {
@@ -195,16 +227,29 @@ pub fn leer_dominadas_archivo(repo: &Path) -> Vec<String> {
         .unwrap_or_default()
 }
 
-fn clave_tr(s: &str) -> Vec<usize> {
+/// Clave para ordenar en el alfabeto del idioma del curso. Sin alfabeto, orden Unicode.
+fn clave(s: &str, curso: &Value) -> Vec<usize> {
+    let o = &curso["objetivo"];
+    let mut s = s.to_string();
+    for campo in ["minusculas", "equivalentes"] {
+        for (k, v) in o[campo].as_object().into_iter().flatten() {
+            s = s.replace(k.as_str(), v.as_str().unwrap_or_default());
+        }
+        if campo == "minusculas" {
+            s = s.to_lowercase();
+        }
+    }
+    let alfabeto: Vec<char> = o["alfabeto"].as_str().unwrap_or_default().chars().collect();
     s.chars()
-        .map(|c| ALFABETO.chars().position(|a| a == c).unwrap_or(100 + c as usize))
+        .map(|c| alfabeto.iter().position(|&a| a == c).unwrap_or(100 + c as usize))
         .collect()
 }
 
-/// Escribe analitica/dominadas.json en orden alfabético turco, para Claude y Cursor.
+/// Escribe analitica/dominadas.json en el orden alfabético del idioma, para Claude y Cursor.
 pub fn escribir_dominadas(repo: &Path, lemas: &[String]) -> Result<(), String> {
+    let curso = leer_curso(repo);
     let mut v = lemas.to_vec();
-    v.sort_by_key(|s| clave_tr(s));
+    v.sort_by_key(|s| clave(s, &curso));
     v.dedup();
     let p = repo.join("analitica/dominadas.json");
     let s = serde_json::to_string_pretty(&v).map_err(|e| e.to_string())? + "\n";
@@ -291,7 +336,8 @@ mod tests {
 
     #[test]
     fn encuentra_el_repo() {
-        assert_eq!(buscar_repo(Path::new(env!("CARGO_MANIFEST_DIR"))), Some(repo()));
+        assert_eq!(buscar_curso(Path::new(env!("CARGO_MANIFEST_DIR")), None), Some(repo()));
+        assert_eq!(buscar_curso(Path::new(env!("CARGO_MANIFEST_DIR")), Some("tr-es")), Some(repo()));
     }
 
     #[test]
@@ -335,7 +381,8 @@ mod tests {
         let puntos = p["progreso"]["puntos"].as_object().unwrap();
         let temas = d["temas"].as_array().unwrap();
         assert_eq!(temas.len(), 10);
-        assert_eq!(p["estado"]["foco_drill"], "-iyor");
+        // El foco cambia con cada corrección: basta con que sea un punto del progreso.
+        assert!(puntos.contains_key(p["estado"]["foco_drill"].as_str().unwrap()));
         let mut abiertos = 0;
         for t in temas {
             let punto = t["punto"].as_str().unwrap();
@@ -385,8 +432,41 @@ mod tests {
 
     #[test]
     fn orden_turco() {
+        let curso = leer_curso(&repo());
         let mut v = vec!["zeytin", "çay", "ışık", "cam", "iyi", "şeker"];
-        v.sort_by_key(|s| clave_tr(s));
+        v.sort_by_key(|s| clave(s, &curso));
         assert_eq!(v, vec!["cam", "çay", "ışık", "iyi", "şeker", "zeytin"]);
+    }
+
+    #[test]
+    fn el_curso_de_la_raiz_es_turco() {
+        let c = leer_curso(&repo());
+        assert_eq!(c["id"], "tr-es");
+        assert_eq!(c["objetivo"]["codigo"], "tr");
+    }
+
+    #[test]
+    fn orden_sin_alfabeto() {
+        let curso = serde_json::json!({ "objetivo": { "codigo": "de" } });
+        let mut v = vec!["Zeit", "apfel", "Baum"];
+        v.sort_by_key(|s| clave(s, &curso));
+        assert_eq!(v, vec!["apfel", "Baum", "Zeit"]);
+    }
+
+    #[test]
+    fn busca_el_curso_por_id() {
+        let base = std::env::temp_dir().join(format!("la-cursos-{}", std::process::id()));
+        let de = base.join("cursos/de-es");
+        fs::create_dir_all(de.join("dias")).unwrap();
+        fs::create_dir_all(base.join("dias")).unwrap();
+        fs::write(de.join("curso.json"), r#"{"id":"de-es"}"#).unwrap();
+        fs::write(base.join("curso.json"), r#"{"id":"tr-es"}"#).unwrap();
+        let dentro = de.join("dias");
+        assert_eq!(buscar_curso(&base, Some("de-es")), Some(de.clone()));
+        assert_eq!(buscar_curso(&dentro, Some("de-es")), Some(de.clone()));
+        assert_eq!(buscar_curso(&dentro, Some("tr-es")), Some(base.clone()));
+        assert_eq!(buscar_curso(&base, None), Some(base.clone()));
+        assert_eq!(buscar_curso(&base, Some("fr-es")), None);
+        fs::remove_dir_all(&base).unwrap();
     }
 }

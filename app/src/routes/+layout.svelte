@@ -4,6 +4,7 @@
   import { onMount } from "svelte";
   import { dominadas } from "#lib/dominadas.svelte.ts";
   import { repaso } from "#lib/repaso.svelte.ts";
+  import { curso } from "#lib/curso.svelte.ts";
   import Buscador from "#lib/components/Buscador.svelte";
   import { instalarCopiaLimpia } from "#lib/copia.ts";
 
@@ -43,7 +44,7 @@
 
 <div class="app">
   <aside class="nav">
-    <div class="brand"><span class="mark">TA</span>Turkish Academy</div>
+    <div class="brand"><span class="mark">{curso.siglas}</span>{curso.datos.nombre}</div>
     {#each nav as n}
       <a href={n.href} class:on={activo(n.href)}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{@html n.icon}</svg>

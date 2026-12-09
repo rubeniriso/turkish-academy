@@ -68,7 +68,7 @@ const texto = (f: Token[]) => f.map((t) => t.t).join("").trim();
 
 /**
  * Tarjeta de una palabra con la frase de la historia donde sale por primera vez.
- * La frase traducida se toma del párrafo traducido si tiene las mismas frases que el turco.
+ * La frase traducida se toma del párrafo traducido si tiene las mismas frases que el original.
  */
 export function tarjetaDe(dia: Dia, lema: string, es?: string): NuevaTarjeta {
   const glosa = es ?? dia.vocabulario.find((v) => v.lema === lema)?.es;

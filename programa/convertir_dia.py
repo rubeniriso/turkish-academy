@@ -6,7 +6,9 @@ foco y guía de gramática) y programa/lexico/dia-NN.json, y escribe dias/NN/dia
 (más las imágenes). Falla si alguna palabra de la
 historia no está en el léxico, para que ningún hover quede vacío.
 
-Uso: programa/convertir_dia.py 1 [--tipo "..."] [--tematica "..."] [--fecha AAAA-MM-DD]
+Uso: programa/convertir_dia.py 1 [--tipo "..."] [--tematica "..."] [--fecha AAAA-MM-DD] [--curso cursos/de-es]
+
+Sin --curso, el curso es el de la raíz (turco desde español).
 """
 
 from __future__ import annotations
@@ -19,10 +21,15 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = ROOT / "docs" / "dia.schema.json"
-WORD = re.compile(r"[A-Za-zÂÎÛâîûÇĞİÖŞÜçğıöşü'’]+")
-ALFABETO = "abcçdefgğhıijklmnoöprsştuüvyz"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import curso as cursos  # noqa: E402
+
+REPO = cursos.REPO
+SCHEMA = REPO / "docs" / "dia.schema.json"
+# Letras de cualquier alfabeto, con apóstrofo dentro (Sena'ya).
+WORD = re.compile(r"(?:[^\W\d_]|['’])+")
+ROOT = REPO
+CURSO = cursos.cargar(REPO)
 
 BLOQUES = {
     "sufijo": ("1 · Sufijo suelto", "Escribe la palabra entera. La vocal sale de la última vocal de la palabra, y el mismo sufijo se repite con otra vocal."),
@@ -34,11 +41,13 @@ BLOQUES = {
 
 
 def tr_lower(s: str) -> str:
-    return s.replace("I", "ı").replace("İ", "i").lower().replace("’", "'")
+    """Minúsculas del idioma del curso (en turco, I → ı)."""
+    return cursos.minusculas(s, CURSO).replace("’", "'")
 
 
 def tr_key(s: str):
-    return [ALFABETO.index(c) if c in ALFABETO else 100 + ord(c) for c in tr_lower(s).replace("â", "a")]
+    """Orden alfabético del idioma del curso."""
+    return cursos.clave(s, CURSO)
 
 
 class Historia(HTMLParser):
@@ -212,7 +221,12 @@ def main(argv=None) -> int:
     ap.add_argument("--tipo", default=None)
     ap.add_argument("--tematica", default=None)
     ap.add_argument("--foco", default=None)
+    ap.add_argument("--curso", default=None, help="Carpeta del curso (por defecto, la raíz: turco)")
     args = ap.parse_args(argv)
+    global ROOT, CURSO
+    if args.curso:
+        ROOT = Path(args.curso).resolve()
+        CURSO = cursos.cargar(ROOT)
     if re.fullmatch(r"\d+", args.dia):
         dia_num = int(args.dia)
         nn = f"{dia_num:02d}"
@@ -271,7 +285,7 @@ def main(argv=None) -> int:
         "foco": args.foco or meta.get("foco") or estado.get("foco_drill"),
         "tipo": args.tipo or meta.get("tipo") or estado.get(f"tipo_dia_{args.dia}"),
         "tematica": args.tematica or meta.get("tematica") or estado.get(f"tematica_dia_{args.dia}"),
-        "nivel_cefr": "B1",
+        "nivel_cefr": meta.get("nivel_cefr") or CURSO["nivel"]["inicio"],
         "frases": frases,
         "intro_es": h.intro,
         "guia": guia or None,

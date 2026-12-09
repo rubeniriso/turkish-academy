@@ -1,10 +1,11 @@
 <script lang="ts">
+  import { curso } from "#lib/curso.svelte.ts";
   import { onMount } from "svelte";
   import { api } from "#lib/api.ts";
   import { dominadas } from "#lib/dominadas.svelte.ts";
   import { repaso, tarjetaDe } from "#lib/repaso.svelte.ts";
   import type { Dia } from "#lib/types.ts";
-  import { trCompare, trLower } from "#lib/tr.ts";
+  import { comparar, lower } from "#lib/idioma.ts";
 
   type Fila = { lema: string; es: string; dias: number[] };
   let filas = $state<Fila[]>([]);
@@ -27,7 +28,7 @@
     // Dominadas que no están en ninguna lista (marcadas desde el texto).
     await dominadas.cargar();
     for (const l of dominadas.lemas) if (!m.has(l)) m.set(l, { lema: l, es: "", dias: [] });
-    filas = [...m.values()].sort((a, b) => trCompare(a.lema, b.lema));
+    filas = [...m.values()].sort((a, b) => comparar(a.lema, b.lema));
   });
 
   /** La tarjeta sale del primer día en que aparece la palabra, con su frase. */
@@ -38,8 +39,8 @@
 
   const visibles = $derived(
     filas.filter((f) => {
-      const t = trLower(q.trim());
-      const ok = !t || trLower(f.lema).includes(t) || f.es.toLowerCase().includes(t);
+      const t = lower(q.trim());
+      const ok = !t || lower(f.lema).includes(t) || f.es.toLowerCase().includes(t);
       const d = dominadas.tiene(f.lema);
       return ok && (filtro === "todas" || (filtro === "dominadas") === d);
     }),
@@ -51,7 +52,7 @@
     <h1>Vocabulario</h1>
     <p class="sub">Todas las palabras de las listas. Las dominadas forman tu diccionario y ya no se subrayan.</p>
   </div>
-  <input class="search" placeholder="Buscar en turco o en español…" bind:value={q} />
+  <input class="search" placeholder={`Buscar en ${curso.objetivo} o en ${curso.origen}…`} bind:value={q} />
 </div>
 <div class="filters">
   <button class="chip" class:on={filtro === "todas"} onclick={() => (filtro = "todas")}>Todas · {filas.length}</button>

@@ -4,7 +4,7 @@ El mismo procedimiento para cualquier par de idiomas. El turco desde el español
 
 Vocabulario: **objetivo** es el idioma que se aprende; **origen**, el que habla el alumno. Las explicaciones, traducciones y glosas van en el de origen.
 
-En Claude Code, todo esto lo hace `/nuevo-idioma <objetivo> <origen> <nivel>` (por ejemplo `/nuevo-idioma de es B1`).
+Todo esto lo hace `/nuevo-idioma <objetivo> <origen> <nivel>` (por ejemplo `/nuevo-idioma de es B1`), en Claude Code o en Cursor con cualquier modelo (Claude, Grok, GPT…). Los pasos del comando están en [comandos/nuevo-idioma.md](comandos/nuevo-idioma.md). Los scripts de Python validan cada paso, así que el resultado no depende del modelo: si `comprobar` pasa, el curso está bien formado.
 
 ## 0. Crear la carpeta
 

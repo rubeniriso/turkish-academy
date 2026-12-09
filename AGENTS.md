@@ -20,7 +20,15 @@ Todo lo que sigue está escrito para el curso de turco desde español, que vive 
 - El orden de los focos por el de su `curriculo.json` y su `programa/estado.json`.
 - El orden alfabético por el `alfabeto` de su `curso.json`.
 
-Un idioma nuevo se prepara siempre con [docs/nuevo-idioma.md](docs/nuevo-idioma.md) (`/nuevo-idioma` en Claude Code). Al trabajar en un curso, las rutas de este archivo (`analitica/`, `dia-NN/`, `programa/`…) son relativas a la carpeta del curso.
+Un idioma nuevo se prepara siempre con [docs/nuevo-idioma.md](docs/nuevo-idioma.md) (`/nuevo-idioma`). Al trabajar en un curso, las rutas de este archivo (`analitica/`, `dia-NN/`, `programa/`…) son relativas a la carpeta del curso.
+
+## Comandos
+
+Los mismos tres comandos en Claude Code (`.claude/commands/`) y en Cursor con cualquier modelo (`.cursor/commands/`). Los dos remiten a los pasos de [docs/comandos/](docs/comandos/), que son los que mandan. Un agente sin comandos puede leer esos archivos directamente.
+
+- `/corregir`: corrige un `respuestas-dia-NN.json` ([docs/comandos/corregir.md](docs/comandos/corregir.md)).
+- `/nuevo-dia`: escribe el día siguiente ([docs/comandos/nuevo-dia.md](docs/comandos/nuevo-dia.md)).
+- `/nuevo-idioma <objetivo> <origen> <nivel>`: prepara un curso nuevo ([docs/comandos/nuevo-idioma.md](docs/comandos/nuevo-idioma.md)).
 
 ## Antes de escribir el día
 

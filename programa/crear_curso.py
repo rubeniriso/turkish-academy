@@ -85,7 +85,7 @@ def nuevo(a) -> int:
         plantilla.replace("{objetivo}", nombre_obj).replace("{origen}", nombre_ori)
         .replace("{codigo}", a.objetivo).replace("{nivel}", a.nivel).replace("{meta}", a.meta),
         encoding="utf-8")
-    print(f"Creado {dst.relative_to(REPO)}. Siguiente paso: el análisis del idioma (docs/nuevo-idioma.md, o /nuevo-idioma en Claude Code).")
+    print(f"Creado {dst.relative_to(REPO)}. Siguiente paso: el análisis del idioma (docs/nuevo-idioma.md, o /nuevo-idioma en Claude Code o Cursor).")
     return 0
 
 

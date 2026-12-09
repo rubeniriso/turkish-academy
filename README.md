@@ -6,7 +6,7 @@ Historias y ejercicios para aprender un idioma desde otro, de A1 a C2. Cada día
 
 Cada curso es una carpeta con `curso.json` (idioma que se aprende, idioma del alumno, nivel de partida y meta, nombre de la app) y la misma estructura que el turco: `dias/`, `gramatica/`, `analitica/`, `programa/`. El turco vive en la raíz; los demás, en `cursos/<objetivo>-<origen>/`.
 
-- **Crear un curso**: `/nuevo-idioma de es B1` en Claude Code, o a mano con [docs/nuevo-idioma.md](docs/nuevo-idioma.md). Analiza el idioma con fuentes, escribe su currículo A1–C2 (`curriculo.json`), su gramática y el progreso de partida según tu nivel.
+- **Crear un curso**: `/nuevo-idioma de es B1` en Claude Code o en Cursor (con cualquier modelo, también Grok), o a mano con [docs/nuevo-idioma.md](docs/nuevo-idioma.md). Analiza el idioma con fuentes, escribe su currículo A1–C2 (`curriculo.json`), su gramática y el progreso de partida según tu nivel.
 - **Estudiar**: cada alumno clona el repositorio y usa Claude Code o Cursor para corregir sus hojas y escribir el día siguiente (`/corregir`, `/nuevo-dia`). La app solo lee la carpeta del curso.
 - **Ejecutable de un curso**: `cd app && npm run curso -- ../cursos/de-es build` (Linux: .deb, .rpm, AppImage; Windows: .exe y .msi). También desde GitHub Actions → «Ejecutable de un curso». Detalles en [app/README.md](app/README.md#un-curso-de-otro-idioma).
 
@@ -29,7 +29,7 @@ El día abre con una introducción en español. Después va la historia en dos c
 | `analitica/progreso.json` | Nivel de cada punto de lengua |
 | `analitica/fallos.json` | Tipos de error de las correcciones |
 | `AGENTS.md` | Cómo se escribe el día siguiente (Cursor y Claude) |
-| `CLAUDE.md`, `.claude/commands/` | Perfil de Claude: importa `AGENTS.md` y añade `/corregir`, `/nuevo-dia` y `/nuevo-idioma` |
+| `CLAUDE.md`, `.claude/commands/`, `.cursor/commands/` | Perfil de Claude y comandos `/corregir`, `/nuevo-dia` y `/nuevo-idioma` para Claude Code y Cursor. Los pasos de cada uno están en `docs/comandos/` |
 | `gramatica/` | Guía de gramática por categorías (un `.md` por tema). La app la enseña en Gramática y antes de los ejercicios |
 | `curso.json`, `curriculo.json` | El curso de turco: idiomas, niveles y los puntos de gramática de A1 a B1 en orden |
 | `cursos/` | Los cursos de otros idiomas, con la misma estructura |

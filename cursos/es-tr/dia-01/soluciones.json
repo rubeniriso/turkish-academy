@@ -1,0 +1,190 @@
+{
+  "s_dia": {
+    "respuesta": "día",
+    "tipo": "tilde",
+    "bloque": "sufijo",
+    "enunciado": "dia",
+    "explicacion": "DLE günü día yazar. Vurgu i’dedir; kuralın beklediği hecede olmadığı için tilde konur. Çoğulu da aynı: días."
+  },
+  "s_dias": {
+    "respuesta": "días",
+    "tipo": "tilde",
+    "bloque": "sufijo",
+    "enunciado": "dias",
+    "explicacion": "Çoğul da i’de vurgulanır: días. Selam Buenos días bu biçimi kullanır."
+  },
+  "s_arbol": {
+    "respuesta": "árbol",
+    "tipo": "tilde",
+    "bloque": "sufijo",
+    "enunciado": "arbol",
+    "explicacion": "DLE ağacı árbol yazar. Vurgu ilk hecededir, tilde á üzerindedir."
+  },
+  "s_espanol": {
+    "respuesta": "español",
+    "tipo": "ñ",
+    "bloque": "sufijo",
+    "enunciado": "espanol",
+    "explicacion": "ñ, n’den ayrı harftir. Dilin adı español’dur, eril addır: hablo español."
+  },
+  "s_espana": {
+    "respuesta": "España",
+    "tipo": "ñ",
+    "bloque": "sufijo",
+    "enunciado": "Espana",
+    "explicacion": "Ülkenin adı España’dır: ñ ve büyük E. DLE madde başı España."
+  },
+  "s_tu": {
+    "respuesta": "tú",
+    "tipo": "tú",
+    "bloque": "sufijo",
+    "enunciado": "tu (sen)",
+    "explicacion": "«Sen» tú’dur, tilde alır. «Senin» tu’dur, tilde almaz: tu libro."
+  },
+  "s_que": {
+    "respuesta": "qué",
+    "tipo": "tilde",
+    "bloque": "sufijo",
+    "enunciado": "que (soru)",
+    "explicacion": "Soru sözcüğü tilde alır: qué, quién, dónde, cómo. Düz bağlaç que tilde almaz; bu günde o bağlaç yok."
+  },
+  "s_porque": {
+    "respuesta": "porque",
+    "tipo": "porque",
+    "bloque": "sufijo",
+    "enunciado": "por que (çünkü)",
+    "explicacion": "«Çünkü» tek kelimedir ve tilde almaz: porque. «Neden?» iki kelimedir ve tilde alır: ¿por qué?"
+  },
+  "s_hable": {
+    "respuesta": "hablé",
+    "tipo": "tilde",
+    "bloque": "sufijo",
+    "enunciado": "hable (dün, ben)",
+    "explicacion": "Geçmiş, birinci kişi, son hece vurgulu: hablé. Şimdiki birinci kişi hablo’dur, tilde almaz."
+  },
+  "s_hablo": {
+    "respuesta": "habló",
+    "tipo": "tilde",
+    "bloque": "sufijo",
+    "enunciado": "hablo (dün, o)",
+    "explicacion": "Geçmiş, üçüncü kişi, son hece vurgulu: habló. hablo tilde almaz; o, şimdiki birinci kişidir."
+  },
+  "t_que": {
+    "respuesta": "¿Qué estudias y dónde vives?",
+    "tipo": "tilde",
+    "bloque": "transformacion",
+    "enunciado": "«¿Que estudias y dónde vives?» Yazımı düzelt.",
+    "explicacion": "Soru sözcüğü qué tilde alır. dónde zaten doğru: vurgu o’da."
+  },
+  "t_porque_q": {
+    "respuesta": "¿Por qué vives en Madrid?",
+    "tipo": "porque",
+    "bloque": "transformacion",
+    "enunciado": "«¿Por que vives en Madrid?» Yazımı düzelt.",
+    "explicacion": "«Neden?» iki kelimedir: por ve qué. qué tilde alır. porque tek kelime olurdu ve «çünkü» derdi."
+  },
+  "t_porque": {
+    "respuesta": "Estoy en España porque me gusta.",
+    "tipo": "porque",
+    "bloque": "transformacion",
+    "enunciado": "«Estoy en España por que me gusta.» Yazımı düzelt.",
+    "explicacion": "«Çünkü» tek kelimedir, tilde almaz: porque. İki kelime por qué soru olur."
+  },
+  "t_arbol": {
+    "respuesta": "Hay un árbol y hay un libro.",
+    "tipo": "tilde",
+    "bloque": "transformacion",
+    "enunciado": "«Hay un arbol y hay un libro.» Yazımı düzelt.",
+    "explicacion": "ağaç árbol: vurgu ilk hecede, tilde á. libro değişmez."
+  },
+  "t_dias": {
+    "respuesta": "Una semana tiene siete días.",
+    "tipo": "tilde",
+    "bloque": "transformacion",
+    "enunciado": "«Una semana tiene siete dias.» Yazımı düzelt.",
+    "explicacion": "Çoğul días, i’de tilde. DLE örneği de yedi günü böyle yazar."
+  },
+  "t_tu": {
+    "respuesta": "Yo soy Elena, ¿y tú?",
+    "tipo": "tú",
+    "bloque": "transformacion",
+    "enunciado": "«Yo soy Elena, ¿y tu?» Yazımı düzelt.",
+    "explicacion": "Burada «sen» soruluyor: tú, tilde var. tu «senin»dir ve ismin önüne gelir: tu libro."
+  },
+  "t_hable": {
+    "respuesta": "Hablé con Ana.",
+    "tipo": "tilde",
+    "bloque": "transformacion",
+    "enunciado": "«Hable con Ana.» Yazımı düzelt.",
+    "explicacion": "Dün ben konuştum: hablé. Son hece vurgulu, é tilde alır. hablo şimdiki zamandır."
+  },
+  "t_espanol": {
+    "respuesta": "Estudio español y hablo español.",
+    "tipo": "ñ",
+    "bloque": "transformacion",
+    "enunciado": "«Estudio espanol y hablo espanol.» Yazımı düzelt.",
+    "explicacion": "İki español de değişir. ñ ayrı harftir. Dilin adı eril: estudio español, hablo español."
+  },
+  "preg_01": {
+    "respuesta": "b",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "¿Dónde vive Ana?",
+    "explicacion": "Ana der: Vivo en Madrid.",
+    "opciones": ["en el libro", "en Madrid", "en el árbol", "en el tren"]
+  },
+  "preg_02": {
+    "respuesta": "a",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "¿Qué estudia Elena?",
+    "explicacion": "Elena der: Estudio español.",
+    "opciones": ["español", "un mapa", "un tren", "un árbol"]
+  },
+  "preg_03": {
+    "respuesta": "a",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "Una semana tiene…",
+    "explicacion": "Metin: Una semana tiene siete días.",
+    "opciones": ["siete días", "un libro", "un tren", "un mapa"]
+  },
+  "preg_04": {
+    "respuesta": "a",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "Hay un árbol y hay…",
+    "explicacion": "Metin: Hay un árbol y hay un libro.",
+    "opciones": ["un libro", "un tren", "un mapa", "siete días"]
+  },
+  "preg_05": {
+    "respuesta": "b",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "¿Quién habló?",
+    "explicacion": "Elena der: Ana habló.",
+    "opciones": ["el libro", "Ana", "el mapa", "el día"]
+  },
+  "preg_06": {
+    "respuesta": "b",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "Elena está en España…",
+    "explicacion": "«Çünkü» porque’dur, tek kelime. por qué soru olur.",
+    "opciones": ["por qué me gusta", "porque me gusta", "por que me gusta", "qué me gusta"]
+  },
+  "nota": {
+    "respuesta": null,
+    "tipo": "nota",
+    "bloque": "cierre",
+    "enunciado": "Anlama notun, 8 üzerinden.",
+    "explicacion": ""
+  },
+  "cierre": {
+    "respuesta": null,
+    "tipo": "cierre",
+    "bloque": "cierre",
+    "enunciado": "Nasıl gidiyor?",
+    "explicacion": ""
+  }
+}

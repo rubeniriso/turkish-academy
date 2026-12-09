@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { curso } from "#lib/curso.svelte.ts";
   // Repaso espaciado tipo Anki: Espacio gira la carta; 1 Again, 2 Hard, 3 Good; Ctrl+Z deshace.
   import { onDestroy, onMount } from "svelte";
   import { api } from "#lib/api.ts";
@@ -143,15 +144,15 @@
       {@const [antes, forma, despues] = partes(t.frase ?? "", t.forma)}
       <div class="card carta">
         <div class="cara">
-          <div class="palabra" lang="tr">{t.lema}</div>
-          {#if t.frase}<p class="frase" lang="tr">{antes}<mark>{forma}</mark>{despues}</p>{/if}
+          <div class="palabra" lang={curso.lang}>{t.lema}</div>
+          {#if t.frase}<p class="frase" lang={curso.lang}>{antes}<mark>{forma}</mark>{despues}</p>{/if}
         </div>
         {#if girada}
           <hr />
           <div class="dorso">
             <div class="es">{t.es}</div>
             {#if t.forma && t.forma_es && t.forma !== t.lema}
-              <p class="aqui">aquí: <i lang="tr">{t.forma}</i> → {t.forma_es}{t.gram ? ` (${t.gram})` : ""}</p>
+              <p class="aqui">aquí: <i lang={curso.lang}>{t.forma}</i> → {t.forma_es}{t.gram ? ` (${t.gram})` : ""}</p>
             {:else if t.gram}
               <p class="aqui">{t.gram}</p>
             {/if}
@@ -214,7 +215,7 @@
         <p class="note">Llevan 21 días o más entre repasos. Si las tienes, márcalas como dominadas: salen del repaso y de las listas de días siguientes.</p>
         {#each resumen.para_dominar as p (p.lema)}
           <div class="fila">
-            <div><b lang="tr">{p.lema}</b><span>{p.es} · {p.intervalo} d</span></div>
+            <div><b lang={curso.lang}>{p.lema}</b><span>{p.es} · {p.intervalo} d</span></div>
             <button class="btn" onclick={() => dominar(p.lema)}>Ya la domino</button>
           </div>
         {/each}
@@ -222,7 +223,7 @@
       {#if resumen.sanguijuelas.length}
         <h3>Sanguijuelas</h3>
         <p class="note">Las que más fallas. Van en el JSON de respuestas para que la historia siguiente las use.</p>
-        <p lang="tr">{resumen.sanguijuelas.join(", ")}</p>
+        <p lang={curso.lang}>{resumen.sanguijuelas.join(", ")}</p>
       {/if}
     </aside>
   {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { curso } from "#lib/curso.svelte.ts";
   import { api } from "#lib/api.ts";
   import type { Bloque, BloqueEjercicios, Item } from "#lib/types.ts";
   import { componer, extraer, partir, type Huecos } from "#lib/huecos.ts";
@@ -77,7 +78,7 @@
         {#each t.verbos as [verbo, items]}
           <span class="verbo">{verbo}</span>
           {#each items as it}
-            <input lang="tr" spellcheck="false" autocomplete="off" aria-label={it.enunciado} value={respuestas[it.id] ?? ""}
+            <input lang={curso.lang} spellcheck="false" autocomplete="off" aria-label={it.enunciado} value={respuestas[it.id] ?? ""}
               onfocus={(e) => (ultimo = e.currentTarget)} oninput={(e) => guardar(it.id, e.currentTarget.value)} />
           {/each}
         {/each}
@@ -121,8 +122,8 @@
           {#if h && vals}
             <div class="item">
               <span class="q">{it.enunciado}</span>
-              <div class="frase" lang="tr">
-                {#each h.fijos as fijo, i}{fijo}{#if i < h.pistas.length}<input class="hueco" lang="tr" spellcheck="false" autocomplete="off"
+              <div class="frase" lang={curso.lang}>
+                {#each h.fijos as fijo, i}{fijo}{#if i < h.pistas.length}<input class="hueco" lang={curso.lang} spellcheck="false" autocomplete="off"
                       size={Math.max(h.pistas[i].length, 5) + 2} placeholder={h.pistas[i]} aria-label="Hueco {i + 1}: {h.pistas[i]}"
                       value={vals[i] ?? ""} onfocus={(e) => (ultimo = e.currentTarget)}
                       oninput={(e) => escribirHueco(it, h, i, e.currentTarget.value)} />{/if}{/each}
@@ -131,7 +132,7 @@
           {:else}
           <label class="item">
             <span class="q">{it.enunciado}</span>
-            <input lang="tr" spellcheck="false" autocomplete="off" value={respuestas[it.id] ?? ""}
+            <input lang={curso.lang} spellcheck="false" autocomplete="off" value={respuestas[it.id] ?? ""}
               onfocus={(e) => (ultimo = e.currentTarget)} oninput={(e) => guardar(it.id, e.currentTarget.value)} />
           </label>
           {/if}
@@ -140,7 +141,7 @@
     {/if}
     </div>
     {#if conTexto}
-      <aside class="texto" lang="tr" aria-label="Historia" data-zona="Historia">
+      <aside class="texto" lang={curso.lang} aria-label="Historia" data-zona="Historia">
         <h4>Historia</h4>
         {#each parrafos as p}<p>{p}</p>{/each}
       </aside>

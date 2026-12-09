@@ -1,6 +1,16 @@
-# Turkish Academy
+# Language Academy
 
-Repaso de turco B1. Cada día dura una hora y media y tiene un solo foco.
+Historias y ejercicios para aprender un idioma desde otro, de A1 a C2. Cada día dura una hora y media y tiene un solo foco. El primer curso es **Turkish Academy**: turco desde español, B1 → C1, en la raíz de este repositorio.
+
+## Cursos
+
+Cada curso es una carpeta con `curso.json` (idioma que se aprende, idioma del alumno, nivel de partida y meta, nombre de la app) y la misma estructura que el turco: `dias/`, `gramatica/`, `analitica/`, `programa/`. El turco vive en la raíz; los demás, en `cursos/<objetivo>-<origen>/`.
+
+- **Crear un curso**: `/nuevo-idioma de es B1` en Claude Code o en Cursor (con cualquier modelo, también Grok), o a mano con [docs/nuevo-idioma.md](docs/nuevo-idioma.md). Analiza el idioma con fuentes, escribe su currículo A1–C2 (`curriculo.json`), su gramática y el progreso de partida según tu nivel.
+- **Estudiar**: cada alumno clona el repositorio y usa Claude Code o Cursor para corregir sus hojas y escribir el día siguiente (`/corregir`, `/nuevo-dia`). La app solo lee la carpeta del curso.
+- **Ejecutable de un curso**: `cd app && npm run curso -- ../cursos/de-es build` (Linux: .deb, .rpm, AppImage; Windows: .exe y .msi). También desde GitHub Actions → «Ejecutable de un curso». Detalles en [app/README.md](app/README.md#un-curso-de-otro-idioma).
+
+## El curso de turco
 
 El día abre con una introducción en español. Después va la historia en dos columnas: el turco a la izquierda y el glosario a la derecha, en orden alfabético turco. La traducción de las frases queda al final. El drill va en un PDF rellenable.
 
@@ -19,9 +29,11 @@ El día abre con una introducción en español. Después va la historia en dos c
 | `analitica/progreso.json` | Nivel de cada punto de lengua |
 | `analitica/fallos.json` | Tipos de error de las correcciones |
 | `AGENTS.md` | Cómo se escribe el día siguiente (Cursor y Claude) |
-| `CLAUDE.md`, `.claude/commands/` | Perfil de Claude: importa `AGENTS.md` y añade `/corregir` y `/nuevo-dia` |
+| `CLAUDE.md`, `.claude/commands/`, `.cursor/commands/` | Perfil de Claude y comandos `/corregir`, `/nuevo-dia` y `/nuevo-idioma` para Claude Code y Cursor. Los pasos de cada uno están en `docs/comandos/` |
 | `gramatica/` | Guía de gramática por categorías (un `.md` por tema). La app la enseña en Gramática y antes de los ejercicios |
-| `docs/` | Stack de la app, niveles B1→C1, analíticas y formatos JSON |
+| `curso.json`, `curriculo.json` | El curso de turco: idiomas, niveles y los puntos de gramática de A1 a B1 en orden |
+| `cursos/` | Los cursos de otros idiomas, con la misma estructura |
+| `docs/` | Stack de la app, niveles B1→C1, analíticas, formatos JSON y cómo preparar un idioma nuevo |
 | `mockups/` | Mockup navegable de la app de escritorio |
 
 El día siguiente se escribe al devolver la hoja rellena.

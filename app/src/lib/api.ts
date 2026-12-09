@@ -2,7 +2,7 @@
 // En `npm run dev` abierto en un navegador normal, lee el repo por /repo/ (vite.config.js)
 // y guarda lo del alumno en localStorage, para poder probar la interfaz sin compilar Rust.
 
-import type { Correccion, Dia, DiaCorregido, DiaResumen, Dialogo, Gramatica, Progreso, Tema } from "./types";
+import type { Correccion, Curso, Dia, DiaCorregido, DiaResumen, Dialogo, Gramatica, Progreso, Tema } from "./types";
 import * as srs from "./srs";
 import type { Cola, Mazo, NuevaTarjeta, Opciones, Reloj, Resumen } from "./srs";
 
@@ -110,6 +110,9 @@ export const api = {
 
   repo: (): Promise<string | null> => (enTauri ? invoke("get_repo") : Promise.resolve("(navegador)")),
   setRepo: (ruta: string): Promise<void> => invoke("set_repo", { ruta }),
+
+  /** curso.json del curso abierto. */
+  curso: (): Promise<Curso> => (enTauri ? invoke("get_curso") : getJSON<Curso>("curso.json")),
 
   async dias(): Promise<DiaResumen[]> {
     if (enTauri) return invoke("list_dias");

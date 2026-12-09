@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "language-academy/curso@1",
+  "title": "curso.json",
+  "description": "Describe un curso: qué idioma se aprende, desde qué idioma y en qué nivel. Uno por carpeta de curso (la raíz para el turco, cursos/<objetivo>-<origen>/ para los demás).",
+  "type": "object",
+  "required": ["formato", "id", "nombre", "objetivo", "origen", "nivel", "app"],
+  "additionalProperties": false,
+  "$defs": {
+    "nivel": { "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+    "idioma": {
+      "type": "object",
+      "required": ["codigo", "nombre"],
+      "properties": {
+        "codigo": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$", "description": "Código BCP 47: tr, de, ja, pt-BR…" },
+        "nombre": { "type": "string", "description": "Nombre del idioma en el idioma de origen: turco, alemán…" }
+      }
+    }
+  },
+  "properties": {
+    "formato": { "const": "language-academy/curso@1" },
+    "id": { "type": "string", "pattern": "^[a-z]{2,3}(-[a-z0-9]+)*$", "description": "<objetivo>-<origen>, como tr-es o de-en." },
+    "nombre": { "type": "string", "description": "Nombre de la app de este curso: Turkish Academy, German Academy…" },
+    "siglas": { "type": "string", "maxLength": 3, "description": "Las letras del logo. Por defecto, las iniciales del nombre." },
+    "descripcion": { "type": "string" },
+    "objetivo": {
+      "description": "El idioma que se aprende.",
+      "allOf": [{ "$ref": "#/$defs/idioma" }],
+      "properties": {
+        "codigo": true,
+        "nombre": true,
+        "endonimo": { "type": "string", "description": "Nombre del idioma en ese idioma: Türkçe, Deutsch…" },
+        "escritura": { "type": "string", "description": "latina, cirílica, árabe, kanji y kana, hangul…" },
+        "direccion": { "enum": ["ltr", "rtl"], "default": "ltr" },
+        "alfabeto": { "type": "string", "description": "Letras en minúscula y en orden alfabético. Sin él, se ordena con Intl.Collator del código." },
+        "minusculas": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Mayúsculas que no bajan bien con toLowerCase: I → ı en turco." },
+        "equivalentes": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Letras que ordenan como otra: â → a." }
+      },
+      "additionalProperties": false
+    },
+    "origen": { "description": "El idioma del alumno: explicaciones, traducciones y glosas.", "$ref": "#/$defs/idioma" },
+    "nivel": {
+      "type": "object",
+      "required": ["inicio", "meta"],
+      "additionalProperties": false,
+      "properties": {
+        "inicio": { "$ref": "#/$defs/nivel", "description": "El nivel en que está el alumno al empezar." },
+        "meta": { "$ref": "#/$defs/nivel" }
+      }
+    },
+    "app": {
+      "type": "object",
+      "required": ["identificador", "binario"],
+      "additionalProperties": false,
+      "properties": {
+        "identificador": { "type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$", "description": "Identificador de Tauri. Decide dónde guarda la app el SQLite: no cambiarlo después de empezar." },
+        "binario": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+      }
+    }
+  }
+}

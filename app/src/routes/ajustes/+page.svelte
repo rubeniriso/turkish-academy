@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { curso } from "#lib/curso.svelte.ts";
   import { onMount } from "svelte";
   import { api } from "#lib/api.ts";
   import { repaso } from "#lib/repaso.svelte.ts";
@@ -30,14 +31,16 @@
 
   async function elegir() {
     const { open } = await import("@tauri-apps/plugin-dialog");
-    const r = await open({ directory: true, title: "Carpeta del repositorio turkish-academy" });
+    const r = await open({ directory: true, title: `Carpeta del curso ${curso.datos.nombre}` });
     if (typeof r === "string") ruta = r;
   }
 
   async function guardar() {
     try {
       await api.setRepo(ruta);
-      repo = ruta;
+      repo = await api.repo();
+      ruta = repo ?? ruta;
+      await curso.cargar();
       msg = "Guardado.";
     } catch (e) {
       msg = String(e);
@@ -46,17 +49,23 @@
 </script>
 
 <h1>Ajustes</h1>
-<p class="sub">La app lee los días de la carpeta del repositorio y guarda tu progreso en local.</p>
+<p class="sub">La app lee los días de la carpeta del curso y guarda tu progreso en local.</p>
+
+<div class="card" style="max-width: 720px; margin-bottom: 16px">
+  <h3>Curso</h3>
+  <p><b>{curso.datos.nombre}</b>: aprendes <b>{curso.objetivo}</b> desde el <b>{curso.origen}</b>, de {curso.datos.nivel.inicio} a {curso.datos.nivel.meta}.</p>
+  <p class="note">Sale de <code>curso.json</code>. Para otro idioma o nivel: <code>docs/nuevo-idioma.md</code> en el repositorio.</p>
+</div>
 
 <div class="card" style="max-width: 720px">
-  <h3>Carpeta del repositorio</h3>
+  <h3>Carpeta del curso</h3>
   {#if api.enTauri}
     <div class="fila">
-      <input bind:value={ruta} placeholder="/home/ruben/turkish-academy" />
+      <input bind:value={ruta} placeholder="/home/ruben/language-academy" />
       <button class="btn" onclick={elegir}>Elegir…</button>
       <button class="btn primary" onclick={guardar} disabled={!ruta || ruta === repo}>Guardar</button>
     </div>
-    <p class="note">Debe contener <code>AGENTS.md</code> y la carpeta <code>dias/</code>. También se puede fijar con la variable <code>TURKISH_ACADEMY_REPO</code>.</p>
+    <p class="note">La carpeta del curso (con <code>curso.json</code> y <code>dias/</code>) o el repositorio clonado que la contiene en <code>cursos/</code>. También se puede fijar con la variable <code>LANGUAGE_ACADEMY_CURSO</code>.</p>
     {#if msg}<p class:error={msg !== "Guardado."}>{msg}</p>{/if}
   {:else}
     <p class="note">Modo navegador (desarrollo): se lee el repo desde el servidor de Vite y lo tuyo se guarda en el navegador.</p>

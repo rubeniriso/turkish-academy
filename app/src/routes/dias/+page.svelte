@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { api } from "#lib/api.ts";
-  import { fechaCorta } from "#lib/tr.ts";
+  import { fechaCorta } from "#lib/idioma.ts";
   import type { DiaResumen } from "#lib/types.ts";
 
   let dias = $state<DiaResumen[]>([]);

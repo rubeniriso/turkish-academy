@@ -25,25 +25,37 @@ impl App {
             .lock()
             .unwrap()
             .clone()
-            .ok_or_else(|| "No encuentro la carpeta del repositorio. Elígela en Ajustes.".into())
+            .ok_or_else(|| "No encuentro la carpeta del curso. Elígela en Ajustes.".into())
     }
 }
 
-/// Orden: variable TURKISH_ACADEMY_REPO, ajuste guardado, carpeta actual o del ejecutable.
+/// El curso para el que se compiló este ejecutable (`npm run curso`). Sin él, el de la raíz (turco).
+const CURSO: Option<&str> = option_env!("LA_CURSO");
+
+/// La carpeta del curso de este ejecutable dentro de `p`: `p` mismo o `p/cursos/<id>`.
+fn curso_en(p: PathBuf) -> Option<PathBuf> {
+    let Some(id) = CURSO else { return repo::es_repo(&p).then_some(p) };
+    let dentro = p.join("cursos").join(id);
+    [p, dentro].into_iter().find(|c| repo::es_repo(c) && repo::id_curso(c) == id)
+}
+
+/// Orden: variable LANGUAGE_ACADEMY_CURSO (o TURKISH_ACADEMY_REPO), ajuste guardado,
+/// carpeta actual o del ejecutable.
 fn localizar_repo(db: &db::Db) -> Option<PathBuf> {
     let candidatos = [
+        std::env::var_os("LANGUAGE_ACADEMY_CURSO").map(PathBuf::from),
         std::env::var_os("TURKISH_ACADEMY_REPO").map(PathBuf::from),
         db.ajuste("repo").ok().flatten().map(PathBuf::from),
     ];
     candidatos
         .into_iter()
         .flatten()
-        .find(|p| repo::es_repo(p))
-        .or_else(|| std::env::current_dir().ok().and_then(|d| repo::buscar_repo(&d)))
+        .find_map(curso_en)
+        .or_else(|| std::env::current_dir().ok().and_then(|d| repo::buscar_curso(&d, CURSO)))
         .or_else(|| {
             std::env::current_exe()
                 .ok()
-                .and_then(|e| e.parent().and_then(repo::buscar_repo))
+                .and_then(|e| e.parent().and_then(|d| repo::buscar_curso(d, CURSO)))
         })
 }
 
@@ -54,15 +66,23 @@ fn get_repo(app: State<App>) -> Option<String> {
 
 #[tauri::command]
 fn set_repo(app: State<App>, ruta: String) -> R<()> {
-    let p = PathBuf::from(&ruta);
-    if !repo::es_repo(&p) {
-        return Err(format!("{ruta} no parece el repositorio: faltan AGENTS.md o dias/"));
-    }
+    let Some(p) = curso_en(PathBuf::from(&ruta)) else {
+        return Err(match CURSO {
+            Some(id) => format!("{ruta} no tiene el curso {id}: falta cursos/{id}/ con curso.json y dias/"),
+            None => format!("{ruta} no parece una carpeta de curso: faltan curso.json o dias/"),
+        });
+    };
     let db = app.db.lock().unwrap();
-    db.fijar_ajuste("repo", &ruta).map_err(err)?;
+    db.fijar_ajuste("repo", &p.display().to_string()).map_err(err)?;
     db.importar_dominadas(&repo::leer_dominadas_archivo(&p)).map_err(err)?;
     *app.repo.lock().unwrap() = Some(p);
     Ok(())
+}
+
+/// curso.json del curso abierto: idioma objetivo y de origen, alfabeto, nombre de la app.
+#[tauri::command]
+fn get_curso(app: State<App>) -> R<serde_json::Value> {
+    Ok(repo::leer_curso(&app.repo()?))
 }
 
 #[tauri::command]
@@ -290,6 +310,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             get_repo,
             set_repo,
+            get_curso,
             list_dias,
             get_dia,
             get_imagen,
@@ -316,5 +337,5 @@ pub fn run() {
             srs_fijar_opciones
         ])
         .run(tauri::generate_context!())
-        .expect("error al arrancar Turkish Academy");
+        .expect("error al arrancar Language Academy");
 }

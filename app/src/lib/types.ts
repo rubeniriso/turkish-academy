@@ -148,3 +148,25 @@ export interface Gramatica {
   categorias: Categoria[];
   temas: Tema[];
 }
+
+/** curso.json (docs/curso.schema.json). */
+export interface Curso {
+  formato: string;
+  id: string;
+  nombre: string;
+  siglas?: string;
+  descripcion?: string;
+  objetivo: {
+    codigo: string;
+    nombre: string;
+    endonimo?: string;
+    escritura?: string;
+    direccion?: "ltr" | "rtl";
+    alfabeto?: string;
+    minusculas?: Record<string, string>;
+    equivalentes?: Record<string, string>;
+  };
+  origen: { codigo: string; nombre: string };
+  nivel: { inicio: string; meta: string };
+  app?: { identificador: string; binario: string };
+}

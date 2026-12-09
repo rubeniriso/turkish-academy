@@ -3,7 +3,7 @@
   // Una zona es el elemento más cercano con data-zona o la clase .card; si no hay, todo <main>.
   import { tick } from "svelte";
   import { afterNavigate } from "$app/navigation";
-  import { trLower } from "#lib/tr.ts";
+  import { lower } from "#lib/idioma.ts";
 
   let { raiz }: { raiz: HTMLElement | undefined } = $props();
 
@@ -56,7 +56,7 @@
     limpiar();
     const z = zonaViva();
     nombreZona = z ? etiqueta(z) : "";
-    const t = trLower(q);
+    const t = lower(q);
     if (!z || !t.trim()) return;
     const w = document.createTreeWalker(z, NodeFilter.SHOW_TEXT, {
       acceptNode: (n) => {
@@ -66,7 +66,7 @@
       },
     });
     for (let n = w.nextNode(); n; n = w.nextNode()) {
-      const texto = trLower(n.textContent ?? "");
+      const texto = lower(n.textContent ?? "");
       let i = texto.indexOf(t);
       while (i >= 0) {
         const r = document.createRange();

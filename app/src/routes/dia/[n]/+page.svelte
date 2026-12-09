@@ -1,10 +1,11 @@
 <script lang="ts">
+  import { curso } from "#lib/curso.svelte.ts";
   import { page } from "$app/state";
   import { onDestroy } from "svelte";
   import { api } from "#lib/api.ts";
   import { dominadas } from "#lib/dominadas.svelte.ts";
   import { repaso, tarjetaDe } from "#lib/repaso.svelte.ts";
-  import { trCompare } from "#lib/tr.ts";
+  import { comparar } from "#lib/idioma.ts";
   import type { Dia, DiaCorregido, Tema, Token } from "#lib/types.ts";
   import Texto from "#lib/components/Texto.svelte";
   import Ejercicios from "#lib/components/Ejercicios.svelte";
@@ -98,7 +99,7 @@
     document.body.classList.remove("popping");
   }
 
-  const vocab = $derived(dia ? [...dia.vocabulario].sort((a, b) => trCompare(a.lema, b.lema)) : []);
+  const vocab = $derived(dia ? [...dia.vocabulario].sort((a, b) => comparar(a.lema, b.lema)) : []);
   const porAprender = $derived(vocab.filter((v) => !dominadas.tiene(v.lema)).length);
   const glosa = $derived(new Map(vocab.map((v) => [v.lema, v.es])));
 
@@ -172,7 +173,7 @@
   {:else if paso === "historia"}
     <div class="reading">
       <div data-zona="Historia">
-        <article class="story" lang="tr" data-zona="Historia">
+        <article class="story" lang={curso.lang} data-zona="Historia">
           {#each dia.historia as b}
             {#if b.tipo === "parrafo"}
               <p><Texto tokens={b.tokens} onpalabra={abrirPop} enRepaso={repaso.lemas} /></p>
@@ -185,7 +186,7 @@
           {/each}
         </article>
         <details class="trad" data-zona="Traducción">
-          <summary>Traducción · léela cuando hayas entendido el turco</summary>
+          <summary>Traducción · léela cuando hayas entendido el {curso.objetivo}</summary>
           {#each dia.historia as b}{#if b.tipo === "parrafo" && b.es}<p>{b.es}</p>{/if}{/each}
         </details>
         <div class="finish">

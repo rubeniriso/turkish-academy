@@ -24,3 +24,5 @@ app/src-tauri/gen/schemas/
 .env.*
 !.env.example
 .claude/settings.local.json
+__pycache__/
+app/src-tauri/tauri.curso.json

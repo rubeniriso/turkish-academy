@@ -44,7 +44,7 @@ Un archivo por punto del currículo, con el mismo frontmatter que el turco (AGEN
 
 - Los puntos del nivel de partida y el siguiente, en `completo`: cómo se forma (tabla), usos, ejemplos y excepciones.
 - El resto puede nacer en `resumen` (qué es y un ejemplo). Se amplía cuando pasa a ser foco, antes de escribir ese día.
-- Explicación en el idioma de origen; ejemplos en el idioma objetivo, en cursiva.
+- Explicación en el idioma de origen; ejemplos en el idioma objetivo, en cursiva. Negrita dentro de una palabra en cursiva: cursiva con guion bajo (`_oku**duğum** kitap_`); lo comprueba `npm run gramatica`.
 
 ## 4. Niveles del alumno → `analitica/` y `programa/estado.json`
 

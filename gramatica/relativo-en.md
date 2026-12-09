@@ -7,4 +7,4 @@ nivel: B1
 estado: resumen
 ---
 
-El que hace la acción: *otobüste bekle**yen** adam* el hombre que espera en el autobús; *gel**en** misafirler* los invitados que vienen.
+El que hace la acción: _otobüste bekle**yen** adam_ el hombre que espera en el autobús; _gel**en** misafirler_ los invitados que vienen.

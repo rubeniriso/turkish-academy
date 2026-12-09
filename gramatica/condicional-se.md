@@ -7,7 +7,7 @@ nivel: B1
 estado: resumen
 ---
 
-**-se/-sa** + persona: *Zaman**ım** ol**ursa** gel**irim**.* Si tengo tiempo, vengo.
+**-se/-sa** + persona: _Zaman**ım** ol**ursa** gel**irim**._ Si tengo tiempo, vengo.
 
 - Real (aoristo + se): *gelirsen*, *yağmur yağarsa*.
 - Deseo: *keşke* + *-se*: *Keşke erken kalksam.* Ojalá me levantara temprano.

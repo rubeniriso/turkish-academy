@@ -9,5 +9,5 @@ estado: resumen
 **Con**, o **en** un medio de transporte. Puede ir suelto (*ile*) o pegado (*-le/-la*, *-yle/-yla* tras vocal).
 
 - *Sena **ile** / Sena'**yla** geldim.* Vine con Sena.
-- *Otobüs**le** gidiyorum.* Voy en autobús.
-- *Çay**la** ekmek.* Té y pan.
+- _Otobüs**le** gidiyorum._ Voy en autobús.
+- _Çay**la** ekmek._ Té y pan.

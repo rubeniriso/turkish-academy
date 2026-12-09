@@ -118,7 +118,7 @@ Cada día lleva una guía que se lee entre la historia y los ejercicios. Va en `
 - Incluye cada sufijo que aparece en el drill. Si el foco es armonía y sufijos, la guía lleva armonía vocálica, consonantes y cada caso que se practica (locativo, ablativo, dativo, acusativo…).
 - La gramática vive en `gramatica/`, un archivo por tema, con `titulo`, `categoria`, `orden`, `foco` (el nombre del punto en `progreso.json`), `nivel` y `estado` (`completo` o `resumen`). Las categorías están en `gramatica/categorias.json`. La app las enseña en la sección Gramática.
 - Cuando un tema en `resumen` pasa a ser foco, se amplía a `completo` antes de escribir el día: cómo se forma (tabla), usos, ejemplos sacados de las historias y excepciones.
-- Explicación en español, ejemplos en turco en cursiva.
+- Explicación en español, ejemplos en turco en cursiva. Si el ejemplo resalta un sufijo en negrita dentro de la palabra, la cursiva va con guion bajo: `_oku**duğum** kitap_`, no `*oku**duğum** kitap*` (con asteriscos la app enseña los `**`). `npm run gramatica` (en `app/`) lo comprueba y la CI también.
 
 ## Corrección por JSON (app de escritorio)
 

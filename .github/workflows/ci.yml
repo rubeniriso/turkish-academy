@@ -43,6 +43,7 @@ jobs:
         with:
           workspaces: app/src-tauri
       - run: npm install
+      - run: npm run gramatica
       - run: npm run check
       - run: npm run build
       - run: cargo test

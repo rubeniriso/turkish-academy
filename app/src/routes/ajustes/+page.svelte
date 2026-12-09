@@ -61,7 +61,7 @@
   <h3>Carpeta del curso</h3>
   {#if api.enTauri}
     <div class="fila">
-      <input bind:value={ruta} placeholder="/home/ruben/language-academy" />
+      <input bind:value={ruta} placeholder="/home/ruben/turkish-academy" />
       <button class="btn" onclick={elegir}>Elegir…</button>
       <button class="btn primary" onclick={guardar} disabled={!ruta || ruta === repo}>Guardar</button>
     </div>

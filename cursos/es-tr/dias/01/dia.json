@@ -9,7 +9,7 @@
  "nivel_cefr": "A1",
  "frases": 32,
  "intro_es": [
-  "Rubén İspanyol, Sena Türk. Birlikte Madrid’de, evde yaşıyorlar. Bu sabah gün iyi ve Sena plaja gitmek istiyor. Konuşma bunun üzerine: dün ne konuştular, anne ne dedi, tren haritada nerede, evdeki ağaç neden bugün yetmiyor.",
+  "Rubén İspanyol, Sena Türk. Birlikte Madrid’de, evde yaşıyorlar. Bu sabah hava güzel: *Hoy hace buen día*. DLE havayı böyle yazar. Sena plaja gitmek istiyor. Konuşma bunun üzerine: dün ne konuştular, anne ne dedi, tren haritada nerede, evdeki ağaç neden bugün yetmiyor.",
   "İspanyolcada bu günde duyulan şey yazıdadır. *ñ*, *n*’den ayrı harftir: *español*, *España*. Tilde, vurgu kuralın dediği yerde değilse konur: *día*, *días*, *árbol*, *hablé*, *habló*. Soru sözcüğü de tilde alır: *qué*, *quién*, *dónde*, *cómo*.",
   "*tú* «sen»dir; *tu* «senin»dir (*tu madre*). *porque* tek kelimedir, tilde almaz, «çünkü» der. *¿Por qué?* iki kelimedir ve «neden?» diye sorar. Soru cümlesi *¿* ile açılır. Her satır bir konuşma sırasıdır; baştaki ad kimin konuştuğunu söyler."
  ],
@@ -115,9 +115,20 @@
      "t": " "
     },
     {
-     "t": "el",
-     "lema": "el",
-     "es": "tanımlı, eril"
+     "t": "hace",
+     "lema": "hacer",
+     "es": "hava …",
+     "gram": "kişisiz",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "buen",
+     "lema": "bueno",
+     "es": "iyi",
+     "vocab": true
     },
     {
      "t": " "
@@ -130,28 +141,10 @@
      "vocab": true
     },
     {
-     "t": " "
-    },
-    {
-     "t": "está",
-     "lema": "estar",
-     "es": "bulunuyor, bir hâlde",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "bien",
-     "lema": "bien",
-     "es": "iyi",
-     "vocab": true
-    },
-    {
      "t": "."
     }
    ],
-   "es": "Rubén ve Sena Madrid’de birlikte yaşıyor. Evdeler. Bugün gün iyi."
+   "es": "Rubén ve Sena Madrid’de birlikte yaşıyor. Evdeler. Bugün hava güzel."
   },
   {
    "tipo": "parrafo",
@@ -167,7 +160,8 @@
     {
      "t": "Buenos",
      "lema": "bueno",
-     "es": "günaydın"
+     "es": "günaydın",
+     "vocab": true
     },
     {
      "t": " "
@@ -226,7 +220,8 @@
     {
      "t": "Buenos",
      "lema": "bueno",
-     "es": "günaydın"
+     "es": "günaydın",
+     "vocab": true
     },
     {
      "t": " "
@@ -601,9 +596,20 @@
      "t": " "
     },
     {
-     "t": "el",
-     "lema": "el",
-     "es": "tanımlı, eril"
+     "t": "hace",
+     "lema": "hacer",
+     "es": "hava …",
+     "gram": "kişisiz",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "buen",
+     "lema": "bueno",
+     "es": "iyi",
+     "vocab": true
     },
     {
      "t": " "
@@ -613,24 +619,6 @@
      "lema": "día",
      "es": "gün",
      "gram": "tilde",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "está",
-     "lema": "estar",
-     "es": "bulunuyor, bir hâlde",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "bien",
-     "lema": "bien",
-     "es": "iyi",
      "vocab": true
     },
     {
@@ -732,7 +720,7 @@
      "t": "."
     }
    ],
-   "es": "Sena — Çünkü gün iyi ve plaj hoşuma gidiyor. Dün plajı seninle konuştum."
+   "es": "Sena — Çünkü hava güzel ve plaj hoşuma gidiyor. Dün plajı seninle konuştum."
   },
   {
    "tipo": "parrafo",
@@ -1653,6 +1641,10 @@
    "es": "iyi"
   },
   {
+   "lema": "bueno",
+   "es": "iyi"
+  },
+  {
    "lema": "casa",
    "es": "ev"
   },
@@ -1780,7 +1772,7 @@
      "enunciado": "dia",
      "tipo": "tilde",
      "respuesta": "día",
-     "explicacion": "DLE günü día yazar. Vurgu i’dedir; kuralın beklediği hecede olmadığı için tilde konur. Hikâyede: Hoy el día está bien."
+     "explicacion": "DLE günü día yazar. Vurgu i’dedir; kuralın beklediği hecede olmadığı için tilde konur. Havada da öyle: Hoy hace buen día."
     },
     {
      "id": "s_dias",
@@ -1870,11 +1862,11 @@
     },
     {
      "id": "t_dia",
-     "enunciado": "«Porque el dia está bien y me gusta la playa.» Yazımı düzelt.",
+     "enunciado": "«Porque hace buen dia y me gusta la playa.» Yazımı düzelt.",
      "tipo": "tilde",
-     "respuesta": "Porque el día está bien y me gusta la playa.",
-     "explicacion": "día, i’de tilde. Sena’nın nedeni budur: gün iyi ve plaj hoşuna gidiyor.",
-     "frase": "Porque el [dia] está bien y me gusta la playa."
+     "respuesta": "Porque hace buen día y me gusta la playa.",
+     "explicacion": "día, i’de tilde. Hava «hace buen día» diye söylenir. Sena’nın nedeni budur: hava güzel ve plaj hoşuna gidiyor.",
+     "frase": "Porque hace buen [dia] y me gusta la playa."
     },
     {
      "id": "t_arbol",
@@ -1954,9 +1946,9 @@
      "enunciado": "Sena quiere ir a la playa…",
      "tipo": "comprensión",
      "respuesta": "a",
-     "explicacion": "Nedeni: Porque el día está bien y me gusta la playa.",
+     "explicacion": "Nedeni: Porque hace buen día y me gusta la playa.",
      "opciones": [
-      "porque el día está bien y me gusta la playa",
+      "porque hace buen día y me gusta la playa",
       "porque el tren habló",
       "porque no vive en Madrid",
       "porque el mapa está en el árbol"

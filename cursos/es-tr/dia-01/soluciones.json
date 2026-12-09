@@ -4,7 +4,7 @@
     "tipo": "tilde",
     "bloque": "sufijo",
     "enunciado": "dia",
-    "explicacion": "DLE günü día yazar. Vurgu i’dedir; kuralın beklediği hecede olmadığı için tilde konur. Hikâyede: Hoy el día está bien."
+    "explicacion": "DLE günü día yazar. Vurgu i’dedir; kuralın beklediği hecede olmadığı için tilde konur. Havada da öyle: Hoy hace buen día."
   },
   "s_dias": {
     "respuesta": "días",
@@ -84,11 +84,11 @@
     "explicacion": "«Neden?» iki kelimedir: por ve qué. qué tilde alır. porque tek kelime olurdu ve «çünkü» derdi."
   },
   "t_dia": {
-    "respuesta": "Porque el día está bien y me gusta la playa.",
+    "respuesta": "Porque hace buen día y me gusta la playa.",
     "tipo": "tilde",
     "bloque": "transformacion",
-    "enunciado": "«Porque el dia está bien y me gusta la playa.» Yazımı düzelt.",
-    "explicacion": "día, i’de tilde. Sena’nın nedeni budur: gün iyi ve plaj hoşuna gidiyor."
+    "enunciado": "«Porque hace buen dia y me gusta la playa.» Yazımı düzelt.",
+    "explicacion": "día, i’de tilde. Hava «hace buen día» diye söylenir. Sena’nın nedeni budur: hava güzel ve plaj hoşuna gidiyor."
   },
   "t_arbol": {
     "respuesta": "En casa hay un árbol.",
@@ -146,8 +146,8 @@
     "tipo": "comprensión",
     "bloque": "comprension",
     "enunciado": "Sena quiere ir a la playa…",
-    "explicacion": "Nedeni: Porque el día está bien y me gusta la playa.",
-    "opciones": ["porque el día está bien y me gusta la playa", "porque el tren habló", "porque no vive en Madrid", "porque el mapa está en el árbol"]
+    "explicacion": "Nedeni: Porque hace buen día y me gusta la playa.",
+    "opciones": ["porque hace buen día y me gusta la playa", "porque el tren habló", "porque no vive en Madrid", "porque el mapa está en el árbol"]
   },
   "preg_04": {
     "respuesta": "b",

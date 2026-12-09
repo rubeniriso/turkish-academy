@@ -34,6 +34,14 @@ En `cursos/es-tr` las historias son de una pareja. Rubén es español y Sena es 
 
 No crees generadores ni correctores nuevos en Python. La historia, la hoja y la corrección se escriben directamente en el repo. Los `.py` que ya existen se quedan y se pueden usar (`programa/crear_curso.py`, `programa/convertir_dia.py`); no se borra ninguno.
 
+## Historias
+
+En todas las historias, de cualquier curso, Sena y Rubén forman parte de la historia. No son personajes de paso. Rubén es español y Sena es turca, y viven juntos. Los dos actúan en la misma escena: hablan, deciden y hacen. Ninguno entra solo para una frase y se va.
+
+La escena y el hilo de las historias de turco salen de [Lenguia, turco A2](https://www.lenguia.com/stories/turkish/a2). Se conserva la escena y el hilo, y se reescribe al nivel vivo de `analitica/progreso.json`. No se copia el A2 de la web. Cada acción encaja en la escena. Las formas se comprueban en el TDK antes de publicarlas. Los días ya publicados no se reescriben ni se borran.
+
+El aoristo está en difícil. El día 6, cuando se escriba, sigue en ese foco: vocal alta del aoristo en verbos de varias sílabas y persona de la negación. De esa lista encaja [Açım ve Karar Vermek Çok Zor](https://www.lenguia.com/stories/turkish/i-am-hungry-what-should-i-eat): al anochecer la nevera está casi vacía y hay que decidir si se pide comida o se cocina con lo que hay. En la reescritura Sena y Rubén están los dos en la cocina, y el hilo va en aoristo, como lo que hacen esas noches.
+
 ## Antes de escribir el día
 
 Antes de escribir el día N, leer en este orden:

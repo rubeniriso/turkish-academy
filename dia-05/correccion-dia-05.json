@@ -95,13 +95,13 @@
     "tr_02": {
       "ok": false,
       "dada": "Anne kapıyı kapatar.",
-      "correcta": "Anne kapıyı kapatır.",
+      "correcta": "Annem kapıyı kapatır.",
       "tipo_error": "vocal de atrás",
-      "comentario": "kapat tiene dos sílabas y acaba en a, así que la vocal es la alta ı: kapatır, no kapatar."
+      "comentario": "kapat tiene dos sílabas y acaba en a, así que la vocal es la alta ı: kapatır, no kapatar. La historia dice Annem."
     },
     "tr_03": { "ok": true },
     "tr_04": { "ok": true },
-    "tr_05": { "ok": true },
+    "tr_05": { "ok": true, "dada": "Anne peynir koyar.." },
     "tr_06": {
       "ok": false,
       "dada": "Birlikte konuşarız.",
@@ -125,5 +125,5 @@
     "aoristo": { "antes": "medio", "despues": "difícil" }
   },
   "siguiente_foco": "aoristo",
-  "comentario_general": "36 de 47, un 7,7. El cierre es «lo uso con pausas», así que el aoristo no sube: baja de medio a difícil y el foco se queda. Ocho fallos son la vocal de los verbos de varias sílabas (getirir, kapatır, konuşuruz, no -er ni -ar). Tres fallos son la persona en la negación: gelmezsiniz, bakmazlar, gülümsemezsin. El punto de más de Anne peynir koyar no cuenta."
+  "comentario_general": "36 de 47, un 7,7. El cierre es «lo uso con pausas», así que el aoristo no sube: baja de medio a difícil y el foco se queda. Ocho fallos son la vocal de los verbos de varias sílabas (getirir, kapatır, konuşuruz, no -er ni -ar). Tres fallos son la persona en la negación: gelmezsiniz, bakmazlar, gülümsemezsin. El punto de más de Annem peynir koyar no cuenta."
 }

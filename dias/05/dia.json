@@ -78,9 +78,10 @@
      "t": ". "
     },
     {
-     "t": "Anne",
+     "t": "Annem",
      "lema": "anne",
-     "es": "madre"
+     "es": "mi madre",
+     "gram": "posesivo 1.ª sg."
     },
     {
      "t": " "
@@ -164,9 +165,10 @@
      "t": ". "
     },
     {
-     "t": "Anne",
+     "t": "Annem",
      "lema": "anne",
-     "es": "madre"
+     "es": "mi madre",
+     "gram": "posesivo 1.ª sg."
     },
     {
      "t": " "
@@ -233,9 +235,10 @@
      "t": ". "
     },
     {
-     "t": "Anne",
+     "t": "Annem",
      "lema": "anne",
-     "es": "madre"
+     "es": "mi madre",
+     "gram": "posesivo 1.ª sg."
     },
     {
      "t": " "
@@ -302,9 +305,10 @@
      "t": ". "
     },
     {
-     "t": "Anne",
+     "t": "Annem",
      "lema": "anne",
-     "es": "madre"
+     "es": "mi madre",
+     "gram": "posesivo 1.ª sg."
     },
     {
      "t": " "
@@ -493,9 +497,10 @@
      "t": ". "
     },
     {
-     "t": "Anne",
+     "t": "Annem",
      "lema": "anne",
-     "es": "madre"
+     "es": "mi madre",
+     "gram": "posesivo 1.ª sg."
     },
     {
      "t": " "
@@ -555,10 +560,9 @@
      "t": " "
     },
     {
-     "t": "durur",
-     "lema": "durmak",
-     "es": "está",
-     "gram": "aoristo",
+     "t": "var",
+     "lema": "var",
+     "es": "hay",
      "vocab": true
     },
     {
@@ -679,9 +683,10 @@
      "t": ". "
     },
     {
-     "t": "Anne",
+     "t": "Annem",
      "lema": "anne",
-     "es": "madre"
+     "es": "mi madre",
+     "gram": "posesivo 1.ª sg."
     },
     {
      "t": " "
@@ -729,9 +734,10 @@
      "t": ". "
     },
     {
-     "t": "Anne",
+     "t": "Annem",
      "lema": "anne",
-     "es": "madre"
+     "es": "mi madre",
+     "gram": "posesivo 1.ª sg."
     },
     {
      "t": " "
@@ -818,9 +824,10 @@
      "t": ". "
     },
     {
-     "t": "Anne",
+     "t": "Annem",
      "lema": "anne",
-     "es": "madre"
+     "es": "mi madre",
+     "gram": "posesivo 1.ª sg."
     },
     {
      "t": " «"
@@ -914,9 +921,10 @@
      "t": ". "
     },
     {
-     "t": "Anne",
+     "t": "Annem",
      "lema": "anne",
-     "es": "madre"
+     "es": "mi madre",
+     "gram": "posesivo 1.ª sg."
     },
     {
      "t": " «"
@@ -1073,10 +1081,6 @@
    "es": "quitarse"
   },
   {
-   "lema": "durmak",
-   "es": "estar, quedarse"
-  },
-  {
    "lema": "geçmek",
    "es": "pasar"
   },
@@ -1167,6 +1171,10 @@
   {
    "lema": "toplamak",
    "es": "recoger"
+  },
+  {
+   "lema": "var",
+   "es": "hay"
   },
   {
    "lema": "yeşil",
@@ -1452,12 +1460,12 @@
     },
     {
      "id": "tr_02",
-     "enunciado": "En «Anne kapıyı açar.», cambia açmak por kapatmak.",
+     "enunciado": "En «Annem kapıyı açar.», cambia açmak por kapatmak.",
      "tipo": "transformación",
-     "respuesta": "Anne kapıyı kapatır.",
+     "respuesta": "Annem kapıyı kapatır.",
      "explicacion": "aç es una sílaba: açar. kapat tiene dos sílabas y acaba en consonante, así que lleva la vocal alta ı: kapatır. kapıyı no cambia.",
      "raiz": "kapat",
-     "frase": "Anne kapıyı [açar]."
+     "frase": "Annem kapıyı [açar]."
     },
     {
      "id": "tr_03",
@@ -1479,12 +1487,12 @@
     },
     {
      "id": "tr_05",
-     "enunciado": "En «Anne peynir keser.», cambia kesmek por koymak.",
+     "enunciado": "En «Annem peynir keser.», cambia kesmek por koymak.",
      "tipo": "transformación",
-     "respuesta": "Anne peynir koyar.",
+     "respuesta": "Annem peynir koyar.",
      "explicacion": "kes acaba en e: keser. koy acaba en o, vocal de atrás, y es una sílaba: koyar.",
      "raiz": "koy",
-     "frase": "Anne peynir [keser]."
+     "frase": "Annem peynir [keser]."
     },
     {
      "id": "tr_06",
@@ -1555,13 +1563,13 @@
      "opciones": [
       "Evet, içer",
       "Hayır, içmem",
-      "Anne içer",
+      "Annem içer",
       "Kuş içer"
      ]
     },
     {
      "id": "preg_04",
-     "enunciado": "Bahçede ne durur?",
+     "enunciado": "Bahçede ne var?",
      "tipo": "comprensión",
      "respuesta": "b",
      "explicacion": "En el jardín hay un árbol. El pájaro viene y canta.",
@@ -1587,7 +1595,7 @@
     },
     {
      "id": "preg_06",
-     "enunciado": "Anne sofrada ne keser?",
+     "enunciado": "Annem sofrada ne keser?",
      "tipo": "comprensión",
      "respuesta": "b",
      "explicacion": "Corta queso. El pan lo coge Rubén.",
@@ -1605,7 +1613,7 @@
      "respuesta": "c",
      "explicacion": "Ben tabakları toplarım: los recoge Rubén.",
      "opciones": [
-      "Anne",
+      "Annem",
       "Kuş",
       "Rubén",
       "Kapı"

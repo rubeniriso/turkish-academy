@@ -12,6 +12,11 @@
   "es": "a mi madre",
   "gram": "posesivo · dativo"
  },
+ "annem": {
+  "lema": "anne",
+  "es": "mi madre",
+  "gram": "posesivo 1.ª sg."
+ },
  "giderim": {
   "lema": "gitmek",
   "es": "voy",
@@ -361,5 +366,9 @@
   "lema": "dönmek",
   "es": "vuelvo",
   "gram": "aoristo · 1.ª sg."
+ },
+ "var": {
+  "lema": "var",
+  "es": "hay"
  }
 }

@@ -288,10 +288,10 @@
     "vocal": "e"
   },
   "tr_02": {
-    "respuesta": "Anne kapıyı kapatır.",
+    "respuesta": "Annem kapıyı kapatır.",
     "tipo": "transformación",
     "bloque": "transformacion",
-    "enunciado": "En «Anne kapıyı açar.», cambia açmak por kapatmak.",
+    "enunciado": "En «Annem kapıyı açar.», cambia açmak por kapatmak.",
     "explicacion": "aç es una sílaba: açar. kapat tiene dos sílabas y acaba en consonante, así que lleva la vocal alta ı: kapatır. kapıyı no cambia.",
     "raiz": "kapat",
     "vocal": "a"
@@ -315,10 +315,10 @@
     "vocal": "a"
   },
   "tr_05": {
-    "respuesta": "Anne peynir koyar.",
+    "respuesta": "Annem peynir koyar.",
     "tipo": "transformación",
     "bloque": "transformacion",
-    "enunciado": "En «Anne peynir keser.», cambia kesmek por koymak.",
+    "enunciado": "En «Annem peynir keser.», cambia kesmek por koymak.",
     "explicacion": "kes acaba en e: keser. koy acaba en o, vocal de atrás, y es una sílaba: koyar.",
     "raiz": "koy",
     "vocal": "o"
@@ -385,7 +385,7 @@
     "opciones": [
       "Evet, içer",
       "Hayır, içmem",
-      "Anne içer",
+      "Annem içer",
       "Kuş içer"
     ]
   },
@@ -393,7 +393,7 @@
     "respuesta": "b",
     "tipo": "comprensión",
     "bloque": "comprension",
-    "enunciado": "Bahçede ne durur?",
+    "enunciado": "Bahçede ne var?",
     "explicacion": "En el jardín hay un árbol. El pájaro viene y canta.",
     "opciones": [
       "Bir kuş",
@@ -419,7 +419,7 @@
     "respuesta": "b",
     "tipo": "comprensión",
     "bloque": "comprension",
-    "enunciado": "Anne sofrada ne keser?",
+    "enunciado": "Annem sofrada ne keser?",
     "explicacion": "Corta queso. El pan lo coge Rubén.",
     "opciones": [
       "Ekmek",
@@ -435,7 +435,7 @@
     "enunciado": "Tabakları kim toplar?",
     "explicacion": "Ben tabakları toplarım: los recoge Rubén.",
     "opciones": [
-      "Anne",
+      "Annem",
       "Kuş",
       "Rubén",
       "Kapı"

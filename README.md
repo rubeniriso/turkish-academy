@@ -26,6 +26,9 @@ El día abre con una introducción en español. Después va la historia en dos c
 | `output/dia-03/` | Copia de lo que se entrega el día 3 |
 | `dia-03-2/` | Historia, práctica y soluciones del día 3.2, foco -iyor |
 | `output/dia-03-2/` | Copia de lo que se entrega el día 3.2 |
+| `dia-05-2/` | Historia, práctica y soluciones del día 5.2, foco aoristo |
+| `output/dia-05-2/` | Copia de lo que se entrega el día 5.2 |
+| `dias/05-2/dia.json` | El día 5.2 en el formato de la app |
 | `analitica/progreso.json` | Nivel de cada punto de lengua |
 | `analitica/fallos.json` | Tipos de error de las correcciones |
 | `AGENTS.md` | Cómo se escribe el día siguiente (Cursor y Claude) |

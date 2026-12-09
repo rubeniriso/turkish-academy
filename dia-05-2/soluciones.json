@@ -1,0 +1,479 @@
+{
+  "par_düşün_ben": {
+    "respuesta": "düşünürüm",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "düşünmek · ben",
+    "explicacion": "düşün tiene varias sílabas y acaba en ü, así que lleva la vocal alta ü. ben da düşünürüm, no düşünerim.",
+    "raiz": "düşün",
+    "vocal": "ü",
+    "verbo": "düşün",
+    "persona": "ben"
+  },
+  "par_düşün_sen": {
+    "respuesta": "düşünürsün",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "düşünmek · sen",
+    "explicacion": "düşün tiene varias sílabas y acaba en ü, así que lleva la vocal alta ü. sen da düşünürsün.",
+    "raiz": "düşün",
+    "vocal": "ü",
+    "verbo": "düşün",
+    "persona": "sen"
+  },
+  "par_düşün_o": {
+    "respuesta": "düşünür",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "düşünmek · o",
+    "explicacion": "düşün tiene varias sílabas y acaba en ü, así que lleva la vocal alta ü. o da düşünür. El TDK trae esta forma en un ejemplo de düşünmek.",
+    "raiz": "düşün",
+    "vocal": "ü",
+    "verbo": "düşün",
+    "persona": "o"
+  },
+  "par_düşün_biz": {
+    "respuesta": "düşünürüz",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "düşünmek · biz",
+    "explicacion": "düşün tiene varias sílabas y acaba en ü, así que lleva la vocal alta ü. biz da düşünürüz.",
+    "raiz": "düşün",
+    "vocal": "ü",
+    "verbo": "düşün",
+    "persona": "biz"
+  },
+  "par_düşün_siz": {
+    "respuesta": "düşünürsünüz",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "düşünmek · siz",
+    "explicacion": "düşün tiene varias sílabas y acaba en ü, así que lleva la vocal alta ü. siz da düşünürsünüz.",
+    "raiz": "düşün",
+    "vocal": "ü",
+    "verbo": "düşün",
+    "persona": "siz"
+  },
+  "par_düşün_onlar": {
+    "respuesta": "düşünürler",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "düşünmek · onlar",
+    "explicacion": "düşün tiene varias sílabas y acaba en ü, así que lleva la vocal alta ü. onlar da düşünürler.",
+    "raiz": "düşün",
+    "vocal": "ü",
+    "verbo": "düşün",
+    "persona": "onlar"
+  },
+  "par_getir_ben": {
+    "respuesta": "getiririm",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "getirmek · ben",
+    "explicacion": "getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i. ben da getiririm, no getirerim.",
+    "raiz": "getir",
+    "vocal": "i",
+    "verbo": "getir",
+    "persona": "ben"
+  },
+  "par_getir_sen": {
+    "respuesta": "getirirsin",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "getirmek · sen",
+    "explicacion": "getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i. sen da getirirsin.",
+    "raiz": "getir",
+    "vocal": "i",
+    "verbo": "getir",
+    "persona": "sen"
+  },
+  "par_getir_o": {
+    "respuesta": "getirir",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "getirmek · o",
+    "explicacion": "getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i. o da getirir, no getirer.",
+    "raiz": "getir",
+    "vocal": "i",
+    "verbo": "getir",
+    "persona": "o"
+  },
+  "par_getir_biz": {
+    "respuesta": "getiririz",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "getirmek · biz",
+    "explicacion": "getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i. biz da getiririz.",
+    "raiz": "getir",
+    "vocal": "i",
+    "verbo": "getir",
+    "persona": "biz"
+  },
+  "par_getir_siz": {
+    "respuesta": "getirirsiniz",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "getirmek · siz",
+    "explicacion": "getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i. siz da getirirsiniz.",
+    "raiz": "getir",
+    "vocal": "i",
+    "verbo": "getir",
+    "persona": "siz"
+  },
+  "par_getir_onlar": {
+    "respuesta": "getirirler",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "getirmek · onlar",
+    "explicacion": "getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i. onlar da getirirler.",
+    "raiz": "getir",
+    "vocal": "i",
+    "verbo": "getir",
+    "persona": "onlar"
+  },
+  "par_kızart_ben": {
+    "respuesta": "kızartırım",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "kızartmak · ben",
+    "explicacion": "kızart tiene varias sílabas y acaba en a, así que lleva la vocal alta ı. ben da kızartırım, no kızartarım. La t no pasa a d.",
+    "raiz": "kızart",
+    "vocal": "ı",
+    "verbo": "kızart",
+    "persona": "ben"
+  },
+  "par_kızart_sen": {
+    "respuesta": "kızartırsın",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "kızartmak · sen",
+    "explicacion": "kızart tiene varias sílabas y acaba en a, así que lleva la vocal alta ı. sen da kızartırsın. La t no pasa a d.",
+    "raiz": "kızart",
+    "vocal": "ı",
+    "verbo": "kızart",
+    "persona": "sen"
+  },
+  "par_kızart_o": {
+    "respuesta": "kızartır",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "kızartmak · o",
+    "explicacion": "kızart tiene varias sílabas y acaba en a, así que lleva la vocal alta ı. o da kızartır, no kızartar. La t no pasa a d.",
+    "raiz": "kızart",
+    "vocal": "ı",
+    "verbo": "kızart",
+    "persona": "o"
+  },
+  "par_kızart_biz": {
+    "respuesta": "kızartırız",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "kızartmak · biz",
+    "explicacion": "kızart tiene varias sílabas y acaba en a, así que lleva la vocal alta ı. biz da kızartırız. La t no pasa a d.",
+    "raiz": "kızart",
+    "vocal": "ı",
+    "verbo": "kızart",
+    "persona": "biz"
+  },
+  "par_kızart_siz": {
+    "respuesta": "kızartırsınız",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "kızartmak · siz",
+    "explicacion": "kızart tiene varias sílabas y acaba en a, así que lleva la vocal alta ı. siz da kızartırsınız. La t no pasa a d.",
+    "raiz": "kızart",
+    "vocal": "ı",
+    "verbo": "kızart",
+    "persona": "siz"
+  },
+  "par_kızart_onlar": {
+    "respuesta": "kızartırlar",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "kızartmak · onlar",
+    "explicacion": "kızart tiene varias sílabas y acaba en a, así que lleva la vocal alta ı. onlar da kızartırlar. La t no pasa a d.",
+    "raiz": "kızart",
+    "vocal": "ı",
+    "verbo": "kızart",
+    "persona": "onlar"
+  },
+  "par_aç_ben": {
+    "respuesta": "açarım",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "açmak · ben",
+    "explicacion": "aç es una sílaba y acaba en a, así que lleva -ar. ben da açarım, no açırım.",
+    "raiz": "aç",
+    "vocal": "a",
+    "verbo": "aç",
+    "persona": "ben"
+  },
+  "par_aç_sen": {
+    "respuesta": "açarsın",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "açmak · sen",
+    "explicacion": "aç es una sílaba y acaba en a, así que lleva -ar. sen da açarsın.",
+    "raiz": "aç",
+    "vocal": "a",
+    "verbo": "aç",
+    "persona": "sen"
+  },
+  "par_aç_o": {
+    "respuesta": "açar",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "açmak · o",
+    "explicacion": "aç es una sílaba y acaba en a, así que lleva -ar. o da açar. El TDK trae açar.",
+    "raiz": "aç",
+    "vocal": "a",
+    "verbo": "aç",
+    "persona": "o"
+  },
+  "par_aç_biz": {
+    "respuesta": "açarız",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "açmak · biz",
+    "explicacion": "aç es una sílaba y acaba en a, así que lleva -ar. biz da açarız.",
+    "raiz": "aç",
+    "vocal": "a",
+    "verbo": "aç",
+    "persona": "biz"
+  },
+  "par_aç_siz": {
+    "respuesta": "açarsınız",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "açmak · siz",
+    "explicacion": "aç es una sílaba y acaba en a, así que lleva -ar. siz da açarsınız.",
+    "raiz": "aç",
+    "vocal": "a",
+    "verbo": "aç",
+    "persona": "siz"
+  },
+  "par_aç_onlar": {
+    "respuesta": "açarlar",
+    "tipo": "paradigma de aoristo",
+    "bloque": "paradigma",
+    "enunciado": "açmak · onlar",
+    "explicacion": "aç es una sílaba y acaba en a, así que lleva -ar. onlar da açarlar.",
+    "raiz": "aç",
+    "vocal": "a",
+    "verbo": "aç",
+    "persona": "onlar"
+  },
+  "neg_soyle_biz": {
+    "respuesta": "söylemeyiz",
+    "tipo": "paradigma de aoristo",
+    "bloque": "sufijo",
+    "enunciado": "söylemek, biz, negativo",
+    "explicacion": "söyle acaba en e, así que la negación lleva e. biz es -meyiz, no -mez: söylemeyiz. El TDK trae söylerim en un ejemplo de söylemek.",
+    "raiz": "söyle",
+    "vocal": "e"
+  },
+  "neg_git_biz": {
+    "respuesta": "gitmeyiz",
+    "tipo": "paradigma de aoristo",
+    "bloque": "sufijo",
+    "enunciado": "gitmek, biz, negativo",
+    "explicacion": "git acaba en i, así que la negación lleva e. biz es -meyiz: gitmeyiz. Ante la m la t se queda.",
+    "raiz": "git",
+    "vocal": "i"
+  },
+  "neg_yap_onlar": {
+    "respuesta": "yapmazlar",
+    "tipo": "paradigma de aoristo",
+    "bloque": "sufijo",
+    "enunciado": "yapmak, onlar, negativo",
+    "explicacion": "yap acaba en a, así que la negación es -maz. onlar lleva -lar: yapmazlar, no yapmaz.",
+    "raiz": "yap",
+    "vocal": "a"
+  },
+  "neg_dusun_sen": {
+    "respuesta": "düşünmezsin",
+    "tipo": "paradigma de aoristo",
+    "bloque": "sufijo",
+    "enunciado": "düşünmek, sen, negativo",
+    "explicacion": "düşün acaba en ü, vocal de delante, así que la negación es -mez. sen lleva -sin: düşünmezsin, no düşünmez.",
+    "raiz": "düşün",
+    "vocal": "ü"
+  },
+  "neg_iste_ben": {
+    "respuesta": "istemem",
+    "tipo": "paradigma de aoristo",
+    "bloque": "sufijo",
+    "enunciado": "istemek, ben, negativo",
+    "explicacion": "iste acaba en e, así que la negación lleva e. ben es -mem, no -mezim: istemem.",
+    "raiz": "iste",
+    "vocal": "e"
+  },
+  "neg_gulumse_siz": {
+    "respuesta": "gülümsemezsiniz",
+    "tipo": "paradigma de aoristo",
+    "bloque": "sufijo",
+    "enunciado": "gülümsemek, siz, negativo",
+    "explicacion": "gülümse acaba en e, así que la negación es -mez. siz lleva -siniz: gülümsemezsiniz, no gülümsemez.",
+    "raiz": "gülümse",
+    "vocal": "e"
+  },
+  "neg_cik_biz": {
+    "respuesta": "çıkmayız",
+    "tipo": "paradigma de aoristo",
+    "bloque": "sufijo",
+    "enunciado": "çıkmak, biz, negativo",
+    "explicacion": "çık acaba en ı, vocal de atrás, así que la negación es -maz. biz es -mayız: çıkmayız.",
+    "raiz": "çık",
+    "vocal": "ı"
+  },
+  "tr_01": {
+    "respuesta": "Akşam saat sekizde işten eve döneriz.",
+    "tipo": "transformación",
+    "bloque": "transformacion",
+    "enunciado": "En «Akşam saat sekizde işten eve geliriz.», cambia gelmek por dönmek.",
+    "explicacion": "gel es excepción de una sílaba y lleva la vocal alta i: geliriz. dön es una sílaba y acaba en ö, así que lleva -er: döneriz. El TDK marca dönmek con -er. eve no cambia.",
+    "raiz": "dön",
+    "vocal": "ö"
+  },
+  "tr_02": {
+    "respuesta": "Rubén telefonu getirir.",
+    "tipo": "transformación",
+    "bloque": "transformacion",
+    "enunciado": "En «Rubén telefonu alır.», cambia almak por getirmek.",
+    "explicacion": "al es excepción de una sílaba y lleva la vocal alta ı: alır. getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i: getirir, no getirer. telefonu no cambia.",
+    "raiz": "getir",
+    "vocal": "i"
+  },
+  "tr_03": {
+    "respuesta": "Biz konuşuruz.",
+    "tipo": "transformación",
+    "bloque": "transformacion",
+    "enunciado": "En «Biz düşünürüz.», cambia düşünmek por konuşmak.",
+    "explicacion": "düşün acaba en ü y tiene varias sílabas: düşünürüz. konuş acaba en u y también tiene varias sílabas, así que la marca es -ur: konuşuruz, no konuşarız.",
+    "raiz": "konuş",
+    "vocal": "u"
+  },
+  "tr_04": {
+    "respuesta": "Her akşam makarna istemeyiz.",
+    "tipo": "transformación",
+    "bloque": "transformacion",
+    "enunciado": "En «Her akşam makarna yapmayız.», cambia yapmak por istemek.",
+    "explicacion": "yap acaba en a, vocal de atrás, y biz en la negación es -mayız: yapmayız. iste acaba en e, vocal de delante, y biz es -meyiz: istemeyiz. No es istemez.",
+    "raiz": "iste",
+    "vocal": "e"
+  },
+  "tr_05": {
+    "respuesta": "Rubén tavayı kullanır.",
+    "tipo": "transformación",
+    "bloque": "transformacion",
+    "enunciado": "En «Rubén tavayı getirir.», cambia getirmek por kullanmak.",
+    "explicacion": "getir acaba en i y lleva la vocal alta i: getirir. kullan tiene varias sílabas y acaba en a, así que lleva la vocal alta ı: kullanır, no kullanar. tavayı no cambia.",
+    "raiz": "kullan",
+    "vocal": "a"
+  },
+  "tr_06": {
+    "respuesta": "Rubén domatesi doğrar.",
+    "tipo": "transformación",
+    "bloque": "transformacion",
+    "enunciado": "En «Rubén domatesi keser.», cambia kesmek por doğramak.",
+    "explicacion": "kes es una sílaba y acaba en e: keser. El TDK marca kesmek con -er. doğra acaba en vocal, así que solo entra -r: doğrar. domatesi no cambia.",
+    "raiz": "doğra",
+    "vocal": "a"
+  },
+  "tr_07": {
+    "respuesta": "Sena ekmeği getirir.",
+    "tipo": "transformación",
+    "bloque": "transformacion",
+    "enunciado": "En «Sena ekmeği kızartır.», cambia kızartmak por getirmek.",
+    "explicacion": "kızart acaba en a y tiene varias sílabas, así que lleva la vocal alta ı: kızartır. getir acaba en i y lleva la vocal alta i: getirir. ekmeği no cambia: ekmek, -ği en el TDK.",
+    "raiz": "getir",
+    "vocal": "i"
+  },
+  "tr_08": {
+    "respuesta": "Rubén tabağı salona koyar.",
+    "tipo": "transformación",
+    "bloque": "transformacion",
+    "enunciado": "En «Rubén tabağı salona getirir.», cambia getirmek por koymak.",
+    "explicacion": "getir tiene varias sílabas: getirir. koy es una sílaba y acaba en o, así que lleva -ar: koyar. El TDK marca koymak con -ar y trae koyar. tabağı y salona no cambian.",
+    "raiz": "koy",
+    "vocal": "o"
+  },
+  "preg_01": {
+    "respuesta": "b",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "Akşam saat sekizde nereye gelirler?",
+    "explicacion": "Llegan a casa. Al restaurante no van.",
+    "opciones": ["Lokantaya", "Eve", "Pazara", "Ofise"]
+  },
+  "preg_02": {
+    "respuesta": "a",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "Dolapta ne durur?",
+    "explicacion": "Hay cajas vacías y un tomate. El huevo sale después, en la misma nevera.",
+    "opciones": ["Boş kutular ve bir domates", "Bir pizza", "Bir tavuk", "Bir sandviç"]
+  },
+  "preg_03": {
+    "respuesta": "c",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "Her akşam makarna yaparlar mı?",
+    "explicacion": "La frase es Her akşam makarna yapmayız.",
+    "opciones": ["Evet, yaparız", "Sena yer", "Hayır, yapmayız", "Rubén keser"]
+  },
+  "preg_04": {
+    "respuesta": "b",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "Yemek söylerler mi?",
+    "explicacion": "Miran el teléfono y no piden: Yemek söylemeyiz.",
+    "opciones": ["Evet, söyleriz", "Hayır, söylemeyiz", "Kebap söyleriz", "Pizza gelir"]
+  },
+  "preg_05": {
+    "respuesta": "a",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "Bu akşam ne yaparlar?",
+    "explicacion": "Sena dice Menemen yaparız. El sándwich también les apetece, pero esta noche es menemen.",
+    "opciones": ["Menemen", "Makarna", "Hamburger", "Kahve"]
+  },
+  "preg_06": {
+    "respuesta": "d",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "Sena dolapta ne bulur?",
+    "explicacion": "Al fondo de la nevera encuentra un paquete de aceitunas.",
+    "opciones": ["Peynir", "Ekmek", "Tuz", "Zeytin"]
+  },
+  "preg_07": {
+    "respuesta": "b",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "Ekmeği kim kızartır?",
+    "explicacion": "Sena ekmeği kızartır. Rubén remueve la comida.",
+    "opciones": ["Rubén", "Sena", "İkisi de keser", "Telefon"]
+  },
+  "preg_08": {
+    "respuesta": "c",
+    "tipo": "comprensión",
+    "bloque": "comprension",
+    "enunciado": "Yemekten sonra nerede kalırlar?",
+    "explicacion": "Se sientan en el salón, comen y se quedan allí: Biz salonda kalırız.",
+    "opciones": ["Mutfakta", "Lokantada", "Salonda", "İşte"]
+  },
+  "nota": {
+    "respuesta": null,
+    "tipo": "nota",
+    "bloque": "cierre",
+    "enunciado": "Nota de comprensión",
+    "explicacion": ""
+  },
+  "cierre": {
+    "respuesta": null,
+    "tipo": "cierre",
+    "bloque": "cierre",
+    "enunciado": "Cómo me veo",
+    "explicacion": ""
+  }
+}

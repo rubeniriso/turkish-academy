@@ -1,0 +1,2854 @@
+{
+ "formato": "turkish-academy/dia@1",
+ "dia": 5,
+ "fecha": "2026-12-09",
+ "titulo": "Ne yeriz",
+ "foco": "aoristo",
+ "tipo": "diálogo entre dos",
+ "tematica": "un día de trabajo",
+ "nivel_cefr": "B1",
+ "frases": 46,
+ "intro_es": [
+  "El día 5 sale con 36 de 47, un 7,7, y el cierre es «lo uso con pausas». El aoristo baja de medio a difícil y el foco se queda. Esto es práctica extra, el día 5.2. El día 5 no se toca.",
+  "La escena sale de una noche con la nevera casi vacía: hay que decidir si se pide comida o se cocina con lo que hay. Aquí no es un solo día ya pasado. Es lo que Sena y Rubén hacen esas noches, los dos en la cocina. Un plan que se repite va en aoristo: *Akşam eve geliriz*.",
+  "Lo que más falló es la vocal alta en los verbos de varias sílabas: *getirir*, no *getirer*; *düşünürüz*, no *düşüneriz*; *kızartır*, no *kızartar*. Y la persona de la negación: *söylemeyiz*, no *söylemez*; *düşünmezsin*, no *düşünmez*.",
+  "Si la raíz acaba en vocal, se añade solo *-r*: *ister*, *ekler*, *gülümser*. Si es una sílaba y acaba en consonante, *-ar/-er*: *açar*, *keser*, *yapar*, y *git-* ablanda la t, *gider*. Si tiene varias sílabas, vocal alta más *r*. *gel-*, *al-*, *dur-*, *bul-*, *kal-*, *ol-*, *ver-* y *gör-* son excepciones de una sílaba: *gelir*, *alır*, *durur*, *bulur*, *kalır*, *olur*, *verir*, *görür*. En la negación, *ben* es *-mam/-mem*: *istemem*. *biz* es *-mayız/-meyiz*. Ante esa m, la t de *git* se queda: *gitmeyiz*."
+ ],
+ "guia": [
+  "armonia-vocalica",
+  "consonantes",
+  "aoristo"
+ ],
+ "historia": [
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Akşam",
+     "lema": "akşam",
+     "es": "por la noche"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "saat",
+     "lema": "saat",
+     "es": "hora"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "sekizde",
+     "lema": "sekiz",
+     "es": "a las ocho",
+     "gram": "locativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "işten",
+     "lema": "iş",
+     "es": "del trabajo",
+     "gram": "ablativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "eve",
+     "lema": "ev",
+     "es": "a casa",
+     "gram": "dativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "geliriz",
+     "lema": "gelmek",
+     "es": "llegamos",
+     "gram": "aoristo · 1.ª pl. · excepción"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yorgun",
+     "lema": "yorgun",
+     "es": "cansado"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "olur",
+     "lema": "olmak",
+     "es": "está, se hace",
+     "gram": "aoristo · excepción"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "da",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yorgun",
+     "lema": "yorgun",
+     "es": "cansado"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "olur",
+     "lema": "olmak",
+     "es": "está, se hace",
+     "gram": "aoristo · excepción"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Karnımız",
+     "lema": "karın",
+     "es": "nuestro estómago",
+     "gram": "posesivo 1.ª pl. · TDK karın, -rnı"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "aç",
+     "lema": "aç",
+     "es": "hambriento"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "kalır",
+     "lema": "kalmak",
+     "es": "se queda",
+     "gram": "aoristo · excepción"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Lokantaya",
+     "lema": "lokanta",
+     "es": "al restaurante",
+     "gram": "dativo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "gitmeyiz",
+     "lema": "gitmek",
+     "es": "no vamos",
+     "gram": "aoristo negativo · 1.ª pl. · t se queda"
+    },
+    {
+     "t": ", "
+    },
+    {
+     "t": "çünkü",
+     "lema": "çünkü",
+     "es": "porque"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ikimiz",
+     "lema": "iki",
+     "es": "los dos",
+     "gram": "posesivo 1.ª pl."
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "de",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "evde",
+     "lema": "ev",
+     "es": "en casa",
+     "gram": "locativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "kalmak",
+     "lema": "kalmak",
+     "es": "quedarse"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "isteriz",
+     "lema": "istemek",
+     "es": "queremos",
+     "gram": "aoristo · 1.ª pl."
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Por la noche, a las ocho, llegamos a casa desde el trabajo. Rubén está cansado y Sena también. Nos quedamos con hambre. No vamos al restaurante, porque los dos queremos quedarnos en casa."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "mutfağa",
+     "lema": "mutfak",
+     "es": "a la cocina",
+     "gram": "dativo · k → ğ"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "geçer",
+     "lema": "geçmek",
+     "es": "pasa",
+     "gram": "aoristo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "dolabı",
+     "lema": "dolap",
+     "es": "la nevera",
+     "gram": "acusativo · TDK dolap, -bı",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "açar",
+     "lema": "açmak",
+     "es": "abre",
+     "gram": "aoristo"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "dolaba",
+     "lema": "dolap",
+     "es": "a la nevera",
+     "gram": "dativo · p → b",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "bakar",
+     "lema": "bakmak",
+     "es": "mira",
+     "gram": "aoristo"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Dolapta",
+     "lema": "dolap",
+     "es": "en la nevera",
+     "gram": "locativo · p sorda, t",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "boş",
+     "lema": "boş",
+     "es": "vacío",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "kutular",
+     "lema": "kutu",
+     "es": "cajas",
+     "gram": "plural",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "durur",
+     "lema": "durmak",
+     "es": "está",
+     "gram": "aoristo · excepción",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "bir",
+     "lema": "bir",
+     "es": "un"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "domates",
+     "lema": "domates",
+     "es": "tomate",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "durur",
+     "lema": "durmak",
+     "es": "está",
+     "gram": "aoristo · excepción",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " «"
+    },
+    {
+     "t": "Bu",
+     "lema": "bu",
+     "es": "este"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "akşam",
+     "lema": "akşam",
+     "es": "por la noche"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ne",
+     "lema": "ne",
+     "es": "qué"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yeriz",
+     "lema": "yemek",
+     "es": "comemos",
+     "gram": "aoristo · 1.ª pl."
+    },
+    {
+     "t": "?» "
+    },
+    {
+     "t": "der",
+     "lema": "demek",
+     "es": "dice",
+     "gram": "aoristo"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "de",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "aynı",
+     "lema": "aynı",
+     "es": "la misma"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "soruyu",
+     "lema": "soru",
+     "es": "la pregunta",
+     "gram": "acusativo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "sorar",
+     "lema": "sormak",
+     "es": "pregunta",
+     "gram": "aoristo",
+     "vocab": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Sena pasa a la cocina y abre la nevera. Rubén mira la nevera. En la nevera hay cajas vacías y hay un tomate. Sena dice: «¿Qué comemos esta noche?». Rubén hace la misma pregunta."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Mutfakta",
+     "lema": "mutfak",
+     "es": "en la cocina",
+     "gram": "locativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "makarna",
+     "lema": "makarna",
+     "es": "pasta",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "da",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "var",
+     "lema": "var",
+     "es": "hay"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Her",
+     "lema": "her",
+     "es": "cada"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "akşam",
+     "lema": "akşam",
+     "es": "por la noche"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "makarna",
+     "lema": "makarna",
+     "es": "pasta",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yapmayız",
+     "lema": "yapmak",
+     "es": "no hacemos",
+     "gram": "aoristo negativo · 1.ª pl."
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Dışarı",
+     "lema": "dışarı",
+     "es": "fuera",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "da",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "çıkmayız",
+     "lema": "çıkmak",
+     "es": "no salimos",
+     "gram": "aoristo negativo · 1.ª pl."
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "koltuğa",
+     "lema": "koltuk",
+     "es": "al sofá",
+     "gram": "dativo · TDK koltuk, -ğu",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "oturmak",
+     "lema": "oturmak",
+     "es": "sentarse"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ister",
+     "lema": "istemek",
+     "es": "quiere",
+     "gram": "aoristo"
+    },
+    {
+     "t": ", "
+    },
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "da",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ister",
+     "lema": "istemek",
+     "es": "quiere",
+     "gram": "aoristo"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Sonra",
+     "lema": "sonra",
+     "es": "luego"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "karnımız",
+     "lema": "karın",
+     "es": "nuestro estómago",
+     "gram": "posesivo 1.ª pl. · TDK karın, -rnı"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yine",
+     "lema": "yine",
+     "es": "otra vez"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "aç",
+     "lema": "aç",
+     "es": "hambriento"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "kalır",
+     "lema": "kalmak",
+     "es": "se queda",
+     "gram": "aoristo · excepción"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ikimiz",
+     "lema": "iki",
+     "es": "los dos",
+     "gram": "posesivo 1.ª pl."
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "mutfağa",
+     "lema": "mutfak",
+     "es": "a la cocina",
+     "gram": "dativo · k → ğ"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "döneriz",
+     "lema": "dönmek",
+     "es": "volvemos",
+     "gram": "aoristo · 1.ª pl."
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "En la cocina también hay pasta. No hacemos pasta cada noche. Tampoco salimos. Rubén quiere sentarse en el sofá, y Sena también. Luego nos entra otra vez el hambre y los dos volvemos a la cocina."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "telefonu",
+     "lema": "telefon",
+     "es": "el teléfono",
+     "gram": "acusativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "alır",
+     "lema": "almak",
+     "es": "coge",
+     "gram": "aoristo · excepción"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Telefonda",
+     "lema": "telefon",
+     "es": "en el teléfono",
+     "gram": "locativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "hamburger",
+     "lema": "hamburger",
+     "es": "hamburguesa",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "görürüz",
+     "lema": "görmek",
+     "es": "vemos",
+     "gram": "aoristo · 1.ª pl. · excepción"
+    },
+    {
+     "t": ", "
+    },
+    {
+     "t": "kebap",
+     "lema": "kebap",
+     "es": "kebab",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "görürüz",
+     "lema": "görmek",
+     "es": "vemos",
+     "gram": "aoristo · 1.ª pl. · excepción"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "pizza",
+     "lema": "pizza",
+     "es": "pizza",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "da",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "görürüz",
+     "lema": "görmek",
+     "es": "vemos",
+     "gram": "aoristo · 1.ª pl. · excepción"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Seçenek",
+     "lema": "seçenek",
+     "es": "opción",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "çok",
+     "lema": "çok",
+     "es": "muy, mucho"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "olur",
+     "lema": "olmak",
+     "es": "está, se hace",
+     "gram": "aoristo · excepción"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Biz",
+     "lema": "biz",
+     "es": "nosotros"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "düşünürüz",
+     "lema": "düşünmek",
+     "es": "pensamos",
+     "gram": "aoristo · 1.ª pl.",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Yemek",
+     "lema": "yemek",
+     "es": "comida"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "söylemeyiz",
+     "lema": "söylemek",
+     "es": "no pedimos",
+     "gram": "aoristo negativo · 1.ª pl.",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Zaman",
+     "lema": "zaman",
+     "es": "el tiempo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "geçer",
+     "lema": "geçmek",
+     "es": "pasa",
+     "gram": "aoristo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "karnımız",
+     "lema": "karın",
+     "es": "nuestro estómago",
+     "gram": "posesivo 1.ª pl. · TDK karın, -rnı"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "çok",
+     "lema": "çok",
+     "es": "muy, mucho"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "aç",
+     "lema": "aç",
+     "es": "hambriento"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "kalır",
+     "lema": "kalmak",
+     "es": "se queda",
+     "gram": "aoristo · excepción"
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Rubén coge el teléfono. En el teléfono vemos hamburguesa, vemos kebab y vemos pizza. Hay muchas opciones. Pensamos. No pedimos comida. Pasa el tiempo y nos entra mucha hambre."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Sonra",
+     "lema": "sonra",
+     "es": "luego"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "karar",
+     "lema": "karar",
+     "es": "decisión",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "veririz",
+     "lema": "vermek",
+     "es": "damos",
+     "gram": "aoristo · 1.ª pl. · excepción"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "evde",
+     "lema": "ev",
+     "es": "en casa",
+     "gram": "locativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yemek",
+     "lema": "yemek",
+     "es": "comida"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yaparız",
+     "lema": "yapmak",
+     "es": "hacemos",
+     "gram": "aoristo · 1.ª pl."
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Dolapta",
+     "lema": "dolap",
+     "es": "en la nevera",
+     "gram": "locativo · p sorda, t",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "bir",
+     "lema": "bir",
+     "es": "un"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yumurta",
+     "lema": "yumurta",
+     "es": "huevo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "var",
+     "lema": "var",
+     "es": "hay"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "o",
+     "lema": "o",
+     "es": "ese"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "domates",
+     "lema": "domates",
+     "es": "tomate",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "de",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "var",
+     "lema": "var",
+     "es": "hay"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " «"
+    },
+    {
+     "t": "Menemen",
+     "lema": "menemen",
+     "es": "menemen",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yaparız",
+     "lema": "yapmak",
+     "es": "hacemos",
+     "gram": "aoristo · 1.ª pl."
+    },
+    {
+     "t": "» "
+    },
+    {
+     "t": "der",
+     "lema": "demek",
+     "es": "dice",
+     "gram": "aoristo"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " «"
+    },
+    {
+     "t": "Ekmek",
+     "lema": "ekmek",
+     "es": "pan"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "de",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "var",
+     "lema": "var",
+     "es": "hay"
+    },
+    {
+     "t": ", "
+    },
+    {
+     "t": "peynir",
+     "lema": "peynir",
+     "es": "queso"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "de",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "var",
+     "lema": "var",
+     "es": "hay"
+    },
+    {
+     "t": "» "
+    },
+    {
+     "t": "der",
+     "lema": "demek",
+     "es": "dice",
+     "gram": "aoristo"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Peynirli",
+     "lema": "peynir",
+     "es": "con queso",
+     "gram": "-li"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "sandviç",
+     "lema": "sandviç",
+     "es": "sándwich",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "de",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "isteriz",
+     "lema": "istemek",
+     "es": "queremos",
+     "gram": "aoristo · 1.ª pl."
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ama",
+     "lema": "ama",
+     "es": "pero"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "bu",
+     "lema": "bu",
+     "es": "este"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "akşam",
+     "lema": "akşam",
+     "es": "por la noche"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "menemen",
+     "lema": "menemen",
+     "es": "menemen",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yaparız",
+     "lema": "yapmak",
+     "es": "hacemos",
+     "gram": "aoristo · 1.ª pl."
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Luego decidimos y cocinamos en casa. En la nevera hay un huevo y también está ese tomate. Sena dice: «Hacemos menemen». Rubén dice: «También hay pan y hay queso». También nos apetece un sándwich de queso, pero esta noche hacemos menemen."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yine",
+     "lema": "yine",
+     "es": "otra vez"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "dolaba",
+     "lema": "dolap",
+     "es": "a la nevera",
+     "gram": "dativo · p → b",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "bakar",
+     "lema": "bakmak",
+     "es": "mira",
+     "gram": "aoristo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "arkada",
+     "lema": "arka",
+     "es": "al fondo",
+     "gram": "locativo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "bir",
+     "lema": "bir",
+     "es": "un"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "paket",
+     "lema": "paket",
+     "es": "paquete",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "zeytin",
+     "lema": "zeytin",
+     "es": "aceituna"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "bulur",
+     "lema": "bulmak",
+     "es": "encuentra",
+     "gram": "aoristo · excepción",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "gülümser",
+     "lema": "gülümsemek",
+     "es": "sonríe",
+     "gram": "aoristo",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Zeytin",
+     "lema": "zeytin",
+     "es": "aceituna"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "domates",
+     "lema": "domates",
+     "es": "tomate",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "bu",
+     "lema": "bu",
+     "es": "este"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "akşam",
+     "lema": "akşam",
+     "es": "por la noche"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "iyi",
+     "lema": "iyi",
+     "es": "bien"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "durur",
+     "lema": "durmak",
+     "es": "está",
+     "gram": "aoristo · excepción",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "tavayı",
+     "lema": "tava",
+     "es": "la sartén",
+     "gram": "acusativo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "getirir",
+     "lema": "getirmek",
+     "es": "trae",
+     "gram": "aoristo",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Birlikte",
+     "lema": "birlikte",
+     "es": "juntos"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ocağın",
+     "lema": "ocak",
+     "es": "del fogón",
+     "gram": "genitivo · TDK ocak, -ğı",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "başına",
+     "lema": "baş",
+     "es": "junto a",
+     "gram": "dativo posesivo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "geçeriz",
+     "lema": "geçmek",
+     "es": "pasamos",
+     "gram": "aoristo · 1.ª pl."
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Sena mira otra vez la nevera y al fondo encuentra un paquete de aceitunas. Rubén sonríe. La aceituna y el tomate quedan bien esta noche. Rubén trae la sartén. Juntos nos ponemos al fogón."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "tavaya",
+     "lema": "tava",
+     "es": "a la sartén",
+     "gram": "dativo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "biraz",
+     "lema": "biraz",
+     "es": "un poco"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yağ",
+     "lema": "yağ",
+     "es": "aceite",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "koyar",
+     "lema": "koymak",
+     "es": "echa",
+     "gram": "aoristo"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "domatesi",
+     "lema": "domates",
+     "es": "el tomate",
+     "gram": "acusativo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "keser",
+     "lema": "kesmek",
+     "es": "corta",
+     "gram": "aoristo",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "tuz",
+     "lema": "tuz",
+     "es": "sal"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ekler",
+     "lema": "eklemek",
+     "es": "añade",
+     "gram": "aoristo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "kekik",
+     "lema": "kekik",
+     "es": "tomillo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "de",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ekler",
+     "lema": "eklemek",
+     "es": "añade",
+     "gram": "aoristo",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Sonra",
+     "lema": "sonra",
+     "es": "luego"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "zeytinin",
+     "lema": "zeytin",
+     "es": "de la aceituna",
+     "gram": "genitivo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "çekirdeğini",
+     "lema": "çekirdek",
+     "es": "su hueso",
+     "gram": "posesivo · acusativo · TDK çekirdek, -ği",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "çıkarır",
+     "lema": "çıkarmak",
+     "es": "quita",
+     "gram": "aoristo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "zeytini",
+     "lema": "zeytin",
+     "es": "la aceituna",
+     "gram": "acusativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "tavaya",
+     "lema": "tava",
+     "es": "a la sartén",
+     "gram": "dativo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "koyar",
+     "lema": "koymak",
+     "es": "echa",
+     "gram": "aoristo"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yemeği",
+     "lema": "yemek",
+     "es": "la comida",
+     "gram": "acusativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "karıştırır",
+     "lema": "karıştırmak",
+     "es": "remueve",
+     "gram": "aoristo",
+     "vocab": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Rubén echa un poco de aceite en la sartén. Rubén corta el tomate. Sena añade sal y también añade tomillo. Luego quita el hueso de la aceituna y echa la aceituna en la sartén. Rubén remueve la comida."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ekmeği",
+     "lema": "ekmek",
+     "es": "el pan",
+     "gram": "acusativo · TDK ekmek, -ği"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "kızartır",
+     "lema": "kızartmak",
+     "es": "tuesta",
+     "gram": "aoristo",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yemeği",
+     "lema": "yemek",
+     "es": "la comida",
+     "gram": "acusativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "yine",
+     "lema": "yine",
+     "es": "otra vez"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "karıştırır",
+     "lema": "karıştırmak",
+     "es": "remueve",
+     "gram": "aoristo",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Yemek",
+     "lema": "yemek",
+     "es": "comida"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "çabuk",
+     "lema": "çabuk",
+     "es": "enseguida",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "hazır",
+     "lema": "hazır",
+     "es": "listo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "olur",
+     "lema": "olmak",
+     "es": "está, se hace",
+     "gram": "aoristo · excepción"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Uzun",
+     "lema": "uzun",
+     "es": "largo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "beklemeyiz",
+     "lema": "beklemek",
+     "es": "no esperamos",
+     "gram": "aoristo negativo · 1.ª pl."
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "sipariş",
+     "lema": "sipariş",
+     "es": "pedido",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "de",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "söylemeyiz",
+     "lema": "söylemek",
+     "es": "no pedimos",
+     "gram": "aoristo negativo · 1.ª pl.",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "tabağı",
+     "lema": "tabak",
+     "es": "el plato",
+     "gram": "acusativo · TDK tabak, -ğı"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "doldurur",
+     "lema": "doldurmak",
+     "es": "llena",
+     "gram": "aoristo",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "tabağı",
+     "lema": "tabak",
+     "es": "el plato",
+     "gram": "acusativo · TDK tabak, -ğı"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "salona",
+     "lema": "salon",
+     "es": "al salón",
+     "gram": "dativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "getirir",
+     "lema": "getirmek",
+     "es": "trae",
+     "gram": "aoristo",
+     "vocab": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Sena tuesta el pan. Rubén vuelve a remover la comida. La comida está lista enseguida. No esperamos mucho y tampoco pedimos. Sena llena el plato. Rubén lleva el plato al salón."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Salonda",
+     "lema": "salon",
+     "es": "en el salón",
+     "gram": "locativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "otururuz",
+     "lema": "oturmak",
+     "es": "nos sentamos",
+     "gram": "aoristo · 1.ª pl."
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "televizyonu",
+     "lema": "televizyon",
+     "es": "la televisión",
+     "gram": "acusativo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "açar",
+     "lema": "açmak",
+     "es": "abre",
+     "gram": "aoristo"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ilk",
+     "lema": "ilk",
+     "es": "el primer"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "lokmayı",
+     "lema": "lokma",
+     "es": "el bocado",
+     "gram": "acusativo",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "alır",
+     "lema": "almak",
+     "es": "coge",
+     "gram": "aoristo · excepción"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "da",
+     "lema": "de",
+     "es": "también"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "alır",
+     "lema": "almak",
+     "es": "coge",
+     "gram": "aoristo · excepción"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Yemek",
+     "lema": "yemek",
+     "es": "comida"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "güzel",
+     "lema": "güzel",
+     "es": "buena"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "olur",
+     "lema": "olmak",
+     "es": "está, se hace",
+     "gram": "aoristo · excepción"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Karnımız",
+     "lema": "karın",
+     "es": "nuestro estómago",
+     "gram": "posesivo 1.ª pl. · TDK karın, -rnı"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "doyar",
+     "lema": "doymak",
+     "es": "se sacia",
+     "gram": "aoristo · TDK -ar",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ve",
+     "lema": "ve",
+     "es": "y"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "açlık",
+     "lema": "açlık",
+     "es": "el hambre",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "biter",
+     "lema": "bitmek",
+     "es": "se acaba",
+     "gram": "aoristo · TDK -er"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Biz",
+     "lema": "biz",
+     "es": "nosotros"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "salonda",
+     "lema": "salon",
+     "es": "en el salón",
+     "gram": "locativo"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "kalırız",
+     "lema": "kalmak",
+     "es": "nos quedamos",
+     "gram": "aoristo · 1.ª pl. · excepción"
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Nos sentamos en el salón y Sena enciende la televisión. Rubén da el primer bocado y Sena también. La comida está buena. Nos saciamos y el hambre se acaba. Nos quedamos en el salón."
+  }
+ ],
+ "vocabulario": [
+  {
+   "lema": "açlık",
+   "es": "hambre"
+  },
+  {
+   "lema": "arka",
+   "es": "detrás"
+  },
+  {
+   "lema": "boş",
+   "es": "vacío"
+  },
+  {
+   "lema": "bulmak",
+   "es": "encontrar"
+  },
+  {
+   "lema": "çabuk",
+   "es": "rápido"
+  },
+  {
+   "lema": "çekirdek",
+   "es": "hueso"
+  },
+  {
+   "lema": "çıkarmak",
+   "es": "quitar"
+  },
+  {
+   "lema": "dışarı",
+   "es": "fuera"
+  },
+  {
+   "lema": "dolap",
+   "es": "nevera"
+  },
+  {
+   "lema": "doldurmak",
+   "es": "llenar"
+  },
+  {
+   "lema": "domates",
+   "es": "tomate"
+  },
+  {
+   "lema": "doymak",
+   "es": "saciarse"
+  },
+  {
+   "lema": "durmak",
+   "es": "estar parado"
+  },
+  {
+   "lema": "düşünmek",
+   "es": "pensar"
+  },
+  {
+   "lema": "eklemek",
+   "es": "añadir"
+  },
+  {
+   "lema": "getirmek",
+   "es": "traer"
+  },
+  {
+   "lema": "gülümsemek",
+   "es": "sonreír"
+  },
+  {
+   "lema": "hamburger",
+   "es": "hamburguesa"
+  },
+  {
+   "lema": "karar",
+   "es": "decisión"
+  },
+  {
+   "lema": "karıştırmak",
+   "es": "remover"
+  },
+  {
+   "lema": "kebap",
+   "es": "kebab"
+  },
+  {
+   "lema": "kekik",
+   "es": "tomillo"
+  },
+  {
+   "lema": "kesmek",
+   "es": "cortar"
+  },
+  {
+   "lema": "kızartmak",
+   "es": "tostar"
+  },
+  {
+   "lema": "koltuk",
+   "es": "sofá"
+  },
+  {
+   "lema": "kutu",
+   "es": "caja"
+  },
+  {
+   "lema": "lokanta",
+   "es": "restaurante"
+  },
+  {
+   "lema": "lokma",
+   "es": "bocado"
+  },
+  {
+   "lema": "makarna",
+   "es": "pasta"
+  },
+  {
+   "lema": "menemen",
+   "es": "menemen"
+  },
+  {
+   "lema": "ocak",
+   "es": "fogón"
+  },
+  {
+   "lema": "paket",
+   "es": "paquete"
+  },
+  {
+   "lema": "pizza",
+   "es": "pizza"
+  },
+  {
+   "lema": "sandviç",
+   "es": "sándwich"
+  },
+  {
+   "lema": "seçenek",
+   "es": "opción"
+  },
+  {
+   "lema": "sipariş",
+   "es": "pedido"
+  },
+  {
+   "lema": "sormak",
+   "es": "preguntar"
+  },
+  {
+   "lema": "soru",
+   "es": "pregunta"
+  },
+  {
+   "lema": "söylemek",
+   "es": "pedir, decir"
+  },
+  {
+   "lema": "tava",
+   "es": "sartén"
+  },
+  {
+   "lema": "televizyon",
+   "es": "televisión"
+  },
+  {
+   "lema": "yağ",
+   "es": "aceite"
+  },
+  {
+   "lema": "yumurta",
+   "es": "huevo"
+  }
+ ],
+ "ejercicios": [
+  {
+   "bloque": "sufijo",
+   "titulo": "2 · Negación",
+   "instruccion": "Escribe la forma negativa. Es -maz/-mez, no -miyor. ben es -mam/-mem, no -mazım. biz es -mayız/-meyiz. siz lleva -siniz. onlar lleva -lar. Ante la m, la t de git se queda.",
+   "items": [
+    {
+     "id": "neg_soyle_biz",
+     "enunciado": "söylemek, biz, negativo",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "söylemeyiz",
+     "explicacion": "söyle acaba en e, así que la negación lleva e. biz es -meyiz, no -mez: söylemeyiz. El TDK trae söylerim en un ejemplo de söylemek.",
+     "raiz": "söyle"
+    },
+    {
+     "id": "neg_git_biz",
+     "enunciado": "gitmek, biz, negativo",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "gitmeyiz",
+     "explicacion": "git acaba en i, así que la negación lleva e. biz es -meyiz: gitmeyiz. Ante la m la t se queda.",
+     "raiz": "git"
+    },
+    {
+     "id": "neg_yap_onlar",
+     "enunciado": "yapmak, onlar, negativo",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "yapmazlar",
+     "explicacion": "yap acaba en a, así que la negación es -maz. onlar lleva -lar: yapmazlar, no yapmaz.",
+     "raiz": "yap"
+    },
+    {
+     "id": "neg_dusun_sen",
+     "enunciado": "düşünmek, sen, negativo",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "düşünmezsin",
+     "explicacion": "düşün acaba en ü, vocal de delante, así que la negación es -mez. sen lleva -sin: düşünmezsin, no düşünmez.",
+     "raiz": "düşün"
+    },
+    {
+     "id": "neg_iste_ben",
+     "enunciado": "istemek, ben, negativo",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "istemem",
+     "explicacion": "iste acaba en e, así que la negación lleva e. ben es -mem, no -mezim: istemem.",
+     "raiz": "iste"
+    },
+    {
+     "id": "neg_gulumse_siz",
+     "enunciado": "gülümsemek, siz, negativo",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "gülümsemezsiniz",
+     "explicacion": "gülümse acaba en e, así que la negación es -mez. siz lleva -siniz: gülümsemezsiniz, no gülümsemez.",
+     "raiz": "gülümse"
+    },
+    {
+     "id": "neg_cik_biz",
+     "enunciado": "çıkmak, biz, negativo",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "çıkmayız",
+     "explicacion": "çık acaba en ı, vocal de atrás, así que la negación es -maz. biz es -mayız: çıkmayız.",
+     "raiz": "çık"
+    }
+   ]
+  },
+  {
+   "bloque": "paradigma",
+   "titulo": "1 · Paradigma de aoristo",
+   "instruccion": "Escribe las seis personas. Vocal final: solo -r. Una sílaba: -ar/-er. Varias sílabas: vocal alta más r, como düşünürüz y kızartır, no düşüneriz ni kızartar. La persona sigue a esa vocal.",
+   "items": [
+    {
+     "id": "par_düşün_ben",
+     "enunciado": "düşünmek · ben",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "düşünürüm",
+     "explicacion": "düşün tiene varias sílabas y acaba en ü, así que lleva la vocal alta ü. ben da düşünürüm, no düşünerim.",
+     "raiz": "düşün"
+    },
+    {
+     "id": "par_düşün_sen",
+     "enunciado": "düşünmek · sen",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "düşünürsün",
+     "explicacion": "düşün tiene varias sílabas y acaba en ü, así que lleva la vocal alta ü. sen da düşünürsün.",
+     "raiz": "düşün"
+    },
+    {
+     "id": "par_düşün_o",
+     "enunciado": "düşünmek · o",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "düşünür",
+     "explicacion": "düşün tiene varias sílabas y acaba en ü, así que lleva la vocal alta ü. o da düşünür. El TDK trae esta forma en un ejemplo de düşünmek.",
+     "raiz": "düşün"
+    },
+    {
+     "id": "par_düşün_biz",
+     "enunciado": "düşünmek · biz",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "düşünürüz",
+     "explicacion": "düşün tiene varias sílabas y acaba en ü, así que lleva la vocal alta ü. biz da düşünürüz.",
+     "raiz": "düşün"
+    },
+    {
+     "id": "par_düşün_siz",
+     "enunciado": "düşünmek · siz",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "düşünürsünüz",
+     "explicacion": "düşün tiene varias sílabas y acaba en ü, así que lleva la vocal alta ü. siz da düşünürsünüz.",
+     "raiz": "düşün"
+    },
+    {
+     "id": "par_düşün_onlar",
+     "enunciado": "düşünmek · onlar",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "düşünürler",
+     "explicacion": "düşün tiene varias sílabas y acaba en ü, así que lleva la vocal alta ü. onlar da düşünürler.",
+     "raiz": "düşün"
+    },
+    {
+     "id": "par_getir_ben",
+     "enunciado": "getirmek · ben",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "getiririm",
+     "explicacion": "getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i. ben da getiririm, no getirerim.",
+     "raiz": "getir"
+    },
+    {
+     "id": "par_getir_sen",
+     "enunciado": "getirmek · sen",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "getirirsin",
+     "explicacion": "getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i. sen da getirirsin.",
+     "raiz": "getir"
+    },
+    {
+     "id": "par_getir_o",
+     "enunciado": "getirmek · o",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "getirir",
+     "explicacion": "getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i. o da getirir, no getirer.",
+     "raiz": "getir"
+    },
+    {
+     "id": "par_getir_biz",
+     "enunciado": "getirmek · biz",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "getiririz",
+     "explicacion": "getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i. biz da getiririz.",
+     "raiz": "getir"
+    },
+    {
+     "id": "par_getir_siz",
+     "enunciado": "getirmek · siz",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "getirirsiniz",
+     "explicacion": "getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i. siz da getirirsiniz.",
+     "raiz": "getir"
+    },
+    {
+     "id": "par_getir_onlar",
+     "enunciado": "getirmek · onlar",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "getirirler",
+     "explicacion": "getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i. onlar da getirirler.",
+     "raiz": "getir"
+    },
+    {
+     "id": "par_kızart_ben",
+     "enunciado": "kızartmak · ben",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "kızartırım",
+     "explicacion": "kızart tiene varias sílabas y acaba en a, así que lleva la vocal alta ı. ben da kızartırım, no kızartarım. La t no pasa a d.",
+     "raiz": "kızart"
+    },
+    {
+     "id": "par_kızart_sen",
+     "enunciado": "kızartmak · sen",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "kızartırsın",
+     "explicacion": "kızart tiene varias sílabas y acaba en a, así que lleva la vocal alta ı. sen da kızartırsın. La t no pasa a d.",
+     "raiz": "kızart"
+    },
+    {
+     "id": "par_kızart_o",
+     "enunciado": "kızartmak · o",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "kızartır",
+     "explicacion": "kızart tiene varias sílabas y acaba en a, así que lleva la vocal alta ı. o da kızartır, no kızartar. La t no pasa a d.",
+     "raiz": "kızart"
+    },
+    {
+     "id": "par_kızart_biz",
+     "enunciado": "kızartmak · biz",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "kızartırız",
+     "explicacion": "kızart tiene varias sílabas y acaba en a, así que lleva la vocal alta ı. biz da kızartırız. La t no pasa a d.",
+     "raiz": "kızart"
+    },
+    {
+     "id": "par_kızart_siz",
+     "enunciado": "kızartmak · siz",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "kızartırsınız",
+     "explicacion": "kızart tiene varias sílabas y acaba en a, así que lleva la vocal alta ı. siz da kızartırsınız. La t no pasa a d.",
+     "raiz": "kızart"
+    },
+    {
+     "id": "par_kızart_onlar",
+     "enunciado": "kızartmak · onlar",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "kızartırlar",
+     "explicacion": "kızart tiene varias sílabas y acaba en a, así que lleva la vocal alta ı. onlar da kızartırlar. La t no pasa a d.",
+     "raiz": "kızart"
+    },
+    {
+     "id": "par_aç_ben",
+     "enunciado": "açmak · ben",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "açarım",
+     "explicacion": "aç es una sílaba y acaba en a, así que lleva -ar. ben da açarım, no açırım.",
+     "raiz": "aç"
+    },
+    {
+     "id": "par_aç_sen",
+     "enunciado": "açmak · sen",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "açarsın",
+     "explicacion": "aç es una sílaba y acaba en a, así que lleva -ar. sen da açarsın.",
+     "raiz": "aç"
+    },
+    {
+     "id": "par_aç_o",
+     "enunciado": "açmak · o",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "açar",
+     "explicacion": "aç es una sílaba y acaba en a, así que lleva -ar. o da açar. El TDK trae açar.",
+     "raiz": "aç"
+    },
+    {
+     "id": "par_aç_biz",
+     "enunciado": "açmak · biz",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "açarız",
+     "explicacion": "aç es una sílaba y acaba en a, así que lleva -ar. biz da açarız.",
+     "raiz": "aç"
+    },
+    {
+     "id": "par_aç_siz",
+     "enunciado": "açmak · siz",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "açarsınız",
+     "explicacion": "aç es una sílaba y acaba en a, así que lleva -ar. siz da açarsınız.",
+     "raiz": "aç"
+    },
+    {
+     "id": "par_aç_onlar",
+     "enunciado": "açmak · onlar",
+     "tipo": "paradigma de aoristo",
+     "respuesta": "açarlar",
+     "explicacion": "aç es una sílaba y acaba en a, así que lleva -ar. onlar da açarlar.",
+     "raiz": "aç"
+    }
+   ]
+  },
+  {
+   "bloque": "transformacion",
+   "titulo": "3 · Transformación",
+   "instruccion": "Cambia solo el verbo indicado. El resto de la frase se queda. Mira si la raíz acaba en vocal, si es una sílaba o varias, y si es una excepción.",
+   "items": [
+    {
+     "id": "tr_01",
+     "enunciado": "En «Akşam saat sekizde işten eve geliriz.», cambia gelmek por dönmek.",
+     "tipo": "transformación",
+     "respuesta": "Akşam saat sekizde işten eve döneriz.",
+     "explicacion": "gel es excepción de una sílaba y lleva la vocal alta i: geliriz. dön es una sílaba y acaba en ö, así que lleva -er: döneriz. El TDK marca dönmek con -er. eve no cambia.",
+     "raiz": "dön",
+     "frase": "Akşam saat sekizde işten eve [geliriz]."
+    },
+    {
+     "id": "tr_02",
+     "enunciado": "En «Rubén telefonu alır.», cambia almak por getirmek.",
+     "tipo": "transformación",
+     "respuesta": "Rubén telefonu getirir.",
+     "explicacion": "al es excepción de una sílaba y lleva la vocal alta ı: alır. getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i: getirir, no getirer. telefonu no cambia.",
+     "raiz": "getir",
+     "frase": "Rubén telefonu [alır]."
+    },
+    {
+     "id": "tr_03",
+     "enunciado": "En «Biz düşünürüz.», cambia düşünmek por konuşmak.",
+     "tipo": "transformación",
+     "respuesta": "Biz konuşuruz.",
+     "explicacion": "düşün acaba en ü y tiene varias sílabas: düşünürüz. konuş acaba en u y también tiene varias sílabas, así que la marca es -ur: konuşuruz, no konuşarız.",
+     "raiz": "konuş",
+     "frase": "Biz [düşünürüz]."
+    },
+    {
+     "id": "tr_04",
+     "enunciado": "En «Her akşam makarna yapmayız.», cambia yapmak por istemek.",
+     "tipo": "transformación",
+     "respuesta": "Her akşam makarna istemeyiz.",
+     "explicacion": "yap acaba en a, vocal de atrás, y biz en la negación es -mayız: yapmayız. iste acaba en e, vocal de delante, y biz es -meyiz: istemeyiz. No es istemez.",
+     "raiz": "iste",
+     "frase": "Her akşam makarna [yapmayız]."
+    },
+    {
+     "id": "tr_05",
+     "enunciado": "En «Rubén tavayı getirir.», cambia getirmek por kullanmak.",
+     "tipo": "transformación",
+     "respuesta": "Rubén tavayı kullanır.",
+     "explicacion": "getir acaba en i y lleva la vocal alta i: getirir. kullan tiene varias sílabas y acaba en a, así que lleva la vocal alta ı: kullanır, no kullanar. tavayı no cambia.",
+     "raiz": "kullan",
+     "frase": "Rubén tavayı [getirir]."
+    },
+    {
+     "id": "tr_06",
+     "enunciado": "En «Rubén domatesi keser.», cambia kesmek por doğramak.",
+     "tipo": "transformación",
+     "respuesta": "Rubén domatesi doğrar.",
+     "explicacion": "kes es una sílaba y acaba en e: keser. El TDK marca kesmek con -er. doğra acaba en vocal, así que solo entra -r: doğrar. domatesi no cambia.",
+     "raiz": "doğra",
+     "frase": "Rubén domatesi [keser]."
+    },
+    {
+     "id": "tr_07",
+     "enunciado": "En «Sena ekmeği kızartır.», cambia kızartmak por getirmek.",
+     "tipo": "transformación",
+     "respuesta": "Sena ekmeği getirir.",
+     "explicacion": "kızart acaba en a y tiene varias sílabas, así que lleva la vocal alta ı: kızartır. getir acaba en i y lleva la vocal alta i: getirir. ekmeği no cambia: ekmek, -ği en el TDK.",
+     "raiz": "getir",
+     "frase": "Sena ekmeği [kızartır]."
+    },
+    {
+     "id": "tr_08",
+     "enunciado": "En «Rubén tabağı salona getirir.», cambia getirmek por koymak.",
+     "tipo": "transformación",
+     "respuesta": "Rubén tabağı salona koyar.",
+     "explicacion": "getir tiene varias sílabas: getirir. koy es una sílaba y acaba en o, así que lleva -ar: koyar. El TDK marca koymak con -ar y trae koyar. tabağı y salona no cambian.",
+     "raiz": "koy",
+     "frase": "Rubén tabağı salona [getirir]."
+    }
+   ]
+  },
+  {
+   "bloque": "comprension",
+   "titulo": "4 · Comprensión",
+   "instruccion": "Escribe la letra de la respuesta.",
+   "items": [
+    {
+     "id": "preg_01",
+     "enunciado": "Akşam saat sekizde nereye gelirler?",
+     "tipo": "comprensión",
+     "respuesta": "b",
+     "explicacion": "Llegan a casa. Al restaurante no van.",
+     "opciones": [
+      "Lokantaya",
+      "Eve",
+      "Pazara",
+      "Ofise"
+     ]
+    },
+    {
+     "id": "preg_02",
+     "enunciado": "Dolapta ne durur?",
+     "tipo": "comprensión",
+     "respuesta": "a",
+     "explicacion": "Hay cajas vacías y un tomate. El huevo sale después, en la misma nevera.",
+     "opciones": [
+      "Boş kutular ve bir domates",
+      "Bir pizza",
+      "Bir tavuk",
+      "Bir sandviç"
+     ]
+    },
+    {
+     "id": "preg_03",
+     "enunciado": "Her akşam makarna yaparlar mı?",
+     "tipo": "comprensión",
+     "respuesta": "c",
+     "explicacion": "La frase es Her akşam makarna yapmayız.",
+     "opciones": [
+      "Evet, yaparız",
+      "Sena yer",
+      "Hayır, yapmayız",
+      "Rubén keser"
+     ]
+    },
+    {
+     "id": "preg_04",
+     "enunciado": "Yemek söylerler mi?",
+     "tipo": "comprensión",
+     "respuesta": "b",
+     "explicacion": "Miran el teléfono y no piden: Yemek söylemeyiz.",
+     "opciones": [
+      "Evet, söyleriz",
+      "Hayır, söylemeyiz",
+      "Kebap söyleriz",
+      "Pizza gelir"
+     ]
+    },
+    {
+     "id": "preg_05",
+     "enunciado": "Bu akşam ne yaparlar?",
+     "tipo": "comprensión",
+     "respuesta": "a",
+     "explicacion": "Sena dice Menemen yaparız. El sándwich también les apetece, pero esta noche es menemen.",
+     "opciones": [
+      "Menemen",
+      "Makarna",
+      "Hamburger",
+      "Kahve"
+     ]
+    },
+    {
+     "id": "preg_06",
+     "enunciado": "Sena dolapta ne bulur?",
+     "tipo": "comprensión",
+     "respuesta": "d",
+     "explicacion": "Al fondo de la nevera encuentra un paquete de aceitunas.",
+     "opciones": [
+      "Peynir",
+      "Ekmek",
+      "Tuz",
+      "Zeytin"
+     ]
+    },
+    {
+     "id": "preg_07",
+     "enunciado": "Ekmeği kim kızartır?",
+     "tipo": "comprensión",
+     "respuesta": "b",
+     "explicacion": "Sena ekmeği kızartır. Rubén remueve la comida.",
+     "opciones": [
+      "Rubén",
+      "Sena",
+      "İkisi de keser",
+      "Telefon"
+     ]
+    },
+    {
+     "id": "preg_08",
+     "enunciado": "Yemekten sonra nerede kalırlar?",
+     "tipo": "comprensión",
+     "respuesta": "c",
+     "explicacion": "Se sientan en el salón, comen y se quedan allí: Biz salonda kalırız.",
+     "opciones": [
+      "Mutfakta",
+      "Lokantada",
+      "Salonda",
+      "İşte"
+     ]
+    }
+   ]
+  },
+  {
+   "bloque": "cierre",
+   "titulo": "5 · Cierre",
+   "instruccion": "Escribe la nota sobre 8 y una de estas frases: perdido, lo reconozco, lo uso con pausas, estoy a gusto.",
+   "items": [
+    {
+     "id": "nota",
+     "enunciado": "Nota de comprensión",
+     "tipo": "nota",
+     "respuesta": null,
+     "max": 8
+    },
+    {
+     "id": "cierre",
+     "enunciado": "Cómo me veo",
+     "tipo": "cierre",
+     "respuesta": null,
+     "opciones": [
+      "perdido",
+      "lo reconozco",
+      "lo uso con pausas",
+      "estoy a gusto"
+     ]
+    }
+   ]
+  }
+ ]
+}

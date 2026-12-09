@@ -1,0 +1,582 @@
+{
+ "akşam": {
+  "lema": "akşam",
+  "es": "por la noche"
+ },
+ "saat": {
+  "lema": "saat",
+  "es": "hora"
+ },
+ "sekizde": {
+  "lema": "sekiz",
+  "es": "a las ocho",
+  "gram": "locativo"
+ },
+ "işten": {
+  "lema": "iş",
+  "es": "del trabajo",
+  "gram": "ablativo"
+ },
+ "eve": {
+  "lema": "ev",
+  "es": "a casa",
+  "gram": "dativo"
+ },
+ "geliriz": {
+  "lema": "gelmek",
+  "es": "llegamos",
+  "gram": "aoristo · 1.ª pl. · excepción"
+ },
+ "rubén": {
+  "lema": "Rubén",
+  "es": "Rubén"
+ },
+ "yorgun": {
+  "lema": "yorgun",
+  "es": "cansado"
+ },
+ "olur": {
+  "lema": "olmak",
+  "es": "está, se hace",
+  "gram": "aoristo · excepción"
+ },
+ "ve": {
+  "lema": "ve",
+  "es": "y"
+ },
+ "sena": {
+  "lema": "Sena",
+  "es": "Sena"
+ },
+ "da": {
+  "lema": "de",
+  "es": "también"
+ },
+ "karnımız": {
+  "lema": "karın",
+  "es": "nuestro estómago",
+  "gram": "posesivo 1.ª pl. · TDK karın, -rnı"
+ },
+ "aç": {
+  "lema": "aç",
+  "es": "hambriento"
+ },
+ "kalır": {
+  "lema": "kalmak",
+  "es": "se queda",
+  "gram": "aoristo · excepción"
+ },
+ "lokantaya": {
+  "lema": "lokanta",
+  "es": "al restaurante",
+  "gram": "dativo"
+ },
+ "gitmeyiz": {
+  "lema": "gitmek",
+  "es": "no vamos",
+  "gram": "aoristo negativo · 1.ª pl. · t se queda"
+ },
+ "çünkü": {
+  "lema": "çünkü",
+  "es": "porque"
+ },
+ "ikimiz": {
+  "lema": "iki",
+  "es": "los dos",
+  "gram": "posesivo 1.ª pl."
+ },
+ "de": {
+  "lema": "de",
+  "es": "también"
+ },
+ "evde": {
+  "lema": "ev",
+  "es": "en casa",
+  "gram": "locativo"
+ },
+ "kalmak": {
+  "lema": "kalmak",
+  "es": "quedarse"
+ },
+ "isteriz": {
+  "lema": "istemek",
+  "es": "queremos",
+  "gram": "aoristo · 1.ª pl."
+ },
+ "mutfağa": {
+  "lema": "mutfak",
+  "es": "a la cocina",
+  "gram": "dativo · k → ğ"
+ },
+ "geçer": {
+  "lema": "geçmek",
+  "es": "pasa",
+  "gram": "aoristo"
+ },
+ "dolabı": {
+  "lema": "dolap",
+  "es": "la nevera",
+  "gram": "acusativo · TDK dolap, -bı"
+ },
+ "açar": {
+  "lema": "açmak",
+  "es": "abre",
+  "gram": "aoristo"
+ },
+ "dolaba": {
+  "lema": "dolap",
+  "es": "a la nevera",
+  "gram": "dativo · p → b"
+ },
+ "bakar": {
+  "lema": "bakmak",
+  "es": "mira",
+  "gram": "aoristo"
+ },
+ "dolapta": {
+  "lema": "dolap",
+  "es": "en la nevera",
+  "gram": "locativo · p sorda, t"
+ },
+ "boş": {
+  "lema": "boş",
+  "es": "vacío"
+ },
+ "kutular": {
+  "lema": "kutu",
+  "es": "cajas",
+  "gram": "plural"
+ },
+ "durur": {
+  "lema": "durmak",
+  "es": "está",
+  "gram": "aoristo · excepción"
+ },
+ "bir": {
+  "lema": "bir",
+  "es": "un"
+ },
+ "domates": {
+  "lema": "domates",
+  "es": "tomate"
+ },
+ "bu": {
+  "lema": "bu",
+  "es": "este"
+ },
+ "ne": {
+  "lema": "ne",
+  "es": "qué"
+ },
+ "yeriz": {
+  "lema": "yemek",
+  "es": "comemos",
+  "gram": "aoristo · 1.ª pl."
+ },
+ "der": {
+  "lema": "demek",
+  "es": "dice",
+  "gram": "aoristo"
+ },
+ "aynı": {
+  "lema": "aynı",
+  "es": "la misma"
+ },
+ "soruyu": {
+  "lema": "soru",
+  "es": "la pregunta",
+  "gram": "acusativo"
+ },
+ "sorar": {
+  "lema": "sormak",
+  "es": "pregunta",
+  "gram": "aoristo"
+ },
+ "mutfakta": {
+  "lema": "mutfak",
+  "es": "en la cocina",
+  "gram": "locativo"
+ },
+ "makarna": {
+  "lema": "makarna",
+  "es": "pasta"
+ },
+ "var": {
+  "lema": "var",
+  "es": "hay"
+ },
+ "ama": {
+  "lema": "ama",
+  "es": "pero"
+ },
+ "her": {
+  "lema": "her",
+  "es": "cada"
+ },
+ "yapmayız": {
+  "lema": "yapmak",
+  "es": "no hacemos",
+  "gram": "aoristo negativo · 1.ª pl."
+ },
+ "dışarı": {
+  "lema": "dışarı",
+  "es": "fuera"
+ },
+ "çıkmayız": {
+  "lema": "çıkmak",
+  "es": "no salimos",
+  "gram": "aoristo negativo · 1.ª pl."
+ },
+ "koltuğa": {
+  "lema": "koltuk",
+  "es": "al sofá",
+  "gram": "dativo · TDK koltuk, -ğu"
+ },
+ "oturmak": {
+  "lema": "oturmak",
+  "es": "sentarse"
+ },
+ "ister": {
+  "lema": "istemek",
+  "es": "quiere",
+  "gram": "aoristo"
+ },
+ "sonra": {
+  "lema": "sonra",
+  "es": "luego"
+ },
+ "yine": {
+  "lema": "yine",
+  "es": "otra vez"
+ },
+ "döneriz": {
+  "lema": "dönmek",
+  "es": "volvemos",
+  "gram": "aoristo · 1.ª pl."
+ },
+ "telefonu": {
+  "lema": "telefon",
+  "es": "el teléfono",
+  "gram": "acusativo"
+ },
+ "alır": {
+  "lema": "almak",
+  "es": "coge",
+  "gram": "aoristo · excepción"
+ },
+ "telefonda": {
+  "lema": "telefon",
+  "es": "en el teléfono",
+  "gram": "locativo"
+ },
+ "hamburger": {
+  "lema": "hamburger",
+  "es": "hamburguesa"
+ },
+ "görürüz": {
+  "lema": "görmek",
+  "es": "vemos",
+  "gram": "aoristo · 1.ª pl. · excepción"
+ },
+ "kebap": {
+  "lema": "kebap",
+  "es": "kebab"
+ },
+ "pizza": {
+  "lema": "pizza",
+  "es": "pizza"
+ },
+ "seçenek": {
+  "lema": "seçenek",
+  "es": "opción"
+ },
+ "çok": {
+  "lema": "çok",
+  "es": "muy, mucho"
+ },
+ "biz": {
+  "lema": "biz",
+  "es": "nosotros"
+ },
+ "düşünürüz": {
+  "lema": "düşünmek",
+  "es": "pensamos",
+  "gram": "aoristo · 1.ª pl."
+ },
+ "yemek": {
+  "lema": "yemek",
+  "es": "comida"
+ },
+ "söylemeyiz": {
+  "lema": "söylemek",
+  "es": "no pedimos",
+  "gram": "aoristo negativo · 1.ª pl."
+ },
+ "zaman": {
+  "lema": "zaman",
+  "es": "el tiempo"
+ },
+ "karar": {
+  "lema": "karar",
+  "es": "decisión"
+ },
+ "veririz": {
+  "lema": "vermek",
+  "es": "damos",
+  "gram": "aoristo · 1.ª pl. · excepción"
+ },
+ "yaparız": {
+  "lema": "yapmak",
+  "es": "hacemos",
+  "gram": "aoristo · 1.ª pl."
+ },
+ "yumurta": {
+  "lema": "yumurta",
+  "es": "huevo"
+ },
+ "o": {
+  "lema": "o",
+  "es": "ese"
+ },
+ "menemen": {
+  "lema": "menemen",
+  "es": "menemen"
+ },
+ "ekmek": {
+  "lema": "ekmek",
+  "es": "pan"
+ },
+ "peynir": {
+  "lema": "peynir",
+  "es": "queso"
+ },
+ "peynirli": {
+  "lema": "peynir",
+  "es": "con queso",
+  "gram": "-li"
+ },
+ "sandviç": {
+  "lema": "sandviç",
+  "es": "sándwich"
+ },
+ "arkada": {
+  "lema": "arka",
+  "es": "al fondo",
+  "gram": "locativo"
+ },
+ "paket": {
+  "lema": "paket",
+  "es": "paquete"
+ },
+ "zeytin": {
+  "lema": "zeytin",
+  "es": "aceituna"
+ },
+ "bulur": {
+  "lema": "bulmak",
+  "es": "encuentra",
+  "gram": "aoristo · excepción"
+ },
+ "gülümser": {
+  "lema": "gülümsemek",
+  "es": "sonríe",
+  "gram": "aoristo"
+ },
+ "iyi": {
+  "lema": "iyi",
+  "es": "bien"
+ },
+ "tavayı": {
+  "lema": "tava",
+  "es": "la sartén",
+  "gram": "acusativo"
+ },
+ "getirir": {
+  "lema": "getirmek",
+  "es": "trae",
+  "gram": "aoristo"
+ },
+ "birlikte": {
+  "lema": "birlikte",
+  "es": "juntos"
+ },
+ "ocağın": {
+  "lema": "ocak",
+  "es": "del fogón",
+  "gram": "genitivo · TDK ocak, -ğı"
+ },
+ "başına": {
+  "lema": "baş",
+  "es": "junto a",
+  "gram": "dativo posesivo"
+ },
+ "geçeriz": {
+  "lema": "geçmek",
+  "es": "pasamos",
+  "gram": "aoristo · 1.ª pl."
+ },
+ "tavaya": {
+  "lema": "tava",
+  "es": "a la sartén",
+  "gram": "dativo"
+ },
+ "biraz": {
+  "lema": "biraz",
+  "es": "un poco"
+ },
+ "yağ": {
+  "lema": "yağ",
+  "es": "aceite"
+ },
+ "koyar": {
+  "lema": "koymak",
+  "es": "echa",
+  "gram": "aoristo"
+ },
+ "domatesi": {
+  "lema": "domates",
+  "es": "el tomate",
+  "gram": "acusativo"
+ },
+ "keser": {
+  "lema": "kesmek",
+  "es": "corta",
+  "gram": "aoristo"
+ },
+ "tuz": {
+  "lema": "tuz",
+  "es": "sal"
+ },
+ "ekler": {
+  "lema": "eklemek",
+  "es": "añade",
+  "gram": "aoristo"
+ },
+ "kekik": {
+  "lema": "kekik",
+  "es": "tomillo"
+ },
+ "zeytinin": {
+  "lema": "zeytin",
+  "es": "de la aceituna",
+  "gram": "genitivo"
+ },
+ "çekirdeğini": {
+  "lema": "çekirdek",
+  "es": "su hueso",
+  "gram": "posesivo · acusativo · TDK çekirdek, -ği"
+ },
+ "çıkarır": {
+  "lema": "çıkarmak",
+  "es": "quita",
+  "gram": "aoristo"
+ },
+ "zeytini": {
+  "lema": "zeytin",
+  "es": "la aceituna",
+  "gram": "acusativo"
+ },
+ "yemeği": {
+  "lema": "yemek",
+  "es": "la comida",
+  "gram": "acusativo"
+ },
+ "karıştırır": {
+  "lema": "karıştırmak",
+  "es": "remueve",
+  "gram": "aoristo"
+ },
+ "ekmeği": {
+  "lema": "ekmek",
+  "es": "el pan",
+  "gram": "acusativo · TDK ekmek, -ği"
+ },
+ "kızartır": {
+  "lema": "kızartmak",
+  "es": "tuesta",
+  "gram": "aoristo"
+ },
+ "çabuk": {
+  "lema": "çabuk",
+  "es": "enseguida"
+ },
+ "hazır": {
+  "lema": "hazır",
+  "es": "listo"
+ },
+ "uzun": {
+  "lema": "uzun",
+  "es": "largo"
+ },
+ "beklemeyiz": {
+  "lema": "beklemek",
+  "es": "no esperamos",
+  "gram": "aoristo negativo · 1.ª pl."
+ },
+ "sipariş": {
+  "lema": "sipariş",
+  "es": "pedido"
+ },
+ "tabağı": {
+  "lema": "tabak",
+  "es": "el plato",
+  "gram": "acusativo · TDK tabak, -ğı"
+ },
+ "doldurur": {
+  "lema": "doldurmak",
+  "es": "llena",
+  "gram": "aoristo"
+ },
+ "salona": {
+  "lema": "salon",
+  "es": "al salón",
+  "gram": "dativo"
+ },
+ "salonda": {
+  "lema": "salon",
+  "es": "en el salón",
+  "gram": "locativo"
+ },
+ "otururuz": {
+  "lema": "oturmak",
+  "es": "nos sentamos",
+  "gram": "aoristo · 1.ª pl."
+ },
+ "televizyonu": {
+  "lema": "televizyon",
+  "es": "la televisión",
+  "gram": "acusativo"
+ },
+ "ilk": {
+  "lema": "ilk",
+  "es": "el primer"
+ },
+ "lokmayı": {
+  "lema": "lokma",
+  "es": "el bocado",
+  "gram": "acusativo"
+ },
+ "güzel": {
+  "lema": "güzel",
+  "es": "buena"
+ },
+ "doyar": {
+  "lema": "doymak",
+  "es": "se sacia",
+  "gram": "aoristo · TDK -ar"
+ },
+ "açlık": {
+  "lema": "açlık",
+  "es": "el hambre"
+ },
+ "biter": {
+  "lema": "bitmek",
+  "es": "se acaba",
+  "gram": "aoristo · TDK -er"
+ },
+ "kalırız": {
+  "lema": "kalmak",
+  "es": "nos quedamos",
+  "gram": "aoristo · 1.ª pl. · excepción"
+ }
+}

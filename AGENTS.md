@@ -38,9 +38,11 @@ No crees generadores ni correctores nuevos en Python. La historia, la hoja y la 
 
 En todas las historias, de cualquier curso, Sena y Rubén forman parte de la historia. No son personajes de paso. Rubén es español y Sena es turca, y viven juntos. Los dos actúan en la misma escena: hablan, deciden y hacen. Ninguno entra solo para una frase y se va.
 
+Las historias nuevas son unos cuatro párrafos más largas que las ya publicadas. El día 5 tiene cinco párrafos de historia. A partir de ahí, la historia lleva unos nueve. Los días ya publicados no se alargan ni se reescriben.
+
 La escena y el hilo de las historias de turco salen de [Lenguia, turco A2](https://www.lenguia.com/stories/turkish/a2). Se conserva la escena y el hilo, y se reescribe al nivel vivo de `analitica/progreso.json`. No se copia el A2 de la web. Cada acción encaja en la escena. Las formas se comprueban en el TDK antes de publicarlas. Los días ya publicados no se reescriben ni se borran.
 
-El aoristo está en difícil. El día 6, cuando se escriba, sigue en ese foco: vocal alta del aoristo en verbos de varias sílabas y persona de la negación. De esa lista encaja [Açım ve Karar Vermek Çok Zor](https://www.lenguia.com/stories/turkish/i-am-hungry-what-should-i-eat): al anochecer la nevera está casi vacía y hay que decidir si se pide comida o se cocina con lo que hay. En la reescritura Sena y Rubén están los dos en la cocina, y el hilo va en aoristo, como lo que hacen esas noches.
+El aoristo está en difícil. El extra 5.2 ya usa [Açım ve Karar Vermek Çok Zor](https://www.lenguia.com/stories/turkish/i-am-hungry-what-should-i-eat): al anochecer la nevera está casi vacía y Sena y Rubén deciden si piden comida o cocinan. El hilo va en aoristo. El día 6, cuando se escriba, sigue en ese foco (vocal alta del aoristo en verbos de varias sílabas y persona de la negación) y toma otra escena de la lista.
 
 ## Antes de escribir el día
 

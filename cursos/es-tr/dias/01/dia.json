@@ -2,16 +2,16 @@
  "formato": "turkish-academy/dia@1",
  "dia": 1,
  "fecha": "2026-12-09",
- "titulo": "Buenos días",
+ "titulo": "La playa",
  "foco": "sonidos",
  "tipo": "diálogo entre dos",
- "tematica": "presentarse",
+ "tematica": "casa y mañana",
  "nivel_cefr": "A1",
- "frases": 31,
+ "frases": 32,
  "intro_es": [
-  "İspanyolca Türkçe gibi eklerin ünlüsünü değiştirmez. Bu günde duyduğun şey yazıdadır: *ñ*, tilde ve soru işareti. *español* ve *España* içinde *ñ* vardır. *n* başka harftir.",
-  "Tilde, vurgu kuralın dediği yerde değilse konur. *día* ve *días* i’de vurgulanır. *árbol* ilk hecede vurgulanır. *hablé* ve *habló* son hecede vurgulanır. Soru sözcüğü de tilde alır: *qué*, *quién*, *dónde*, *cómo*. *tú* «sen»dir; *tu* «senin»dir.",
-  "*porque* tek kelimedir, tilde almaz, «çünkü» der. *¿Por qué?* iki kelimedir ve «neden?» diye sorar. Cümle soruysa yazıda *¿* ile açılır. Hikâyedeki cümleler DLE’de açılmış biçimlerle kuruldu: *Buenos días*, *día*, *días*, *árbol*, *hablé*, *habló*, *español*, *España*."
+  "Rubén İspanyol, Sena Türk. Birlikte Madrid’de, evde yaşıyorlar. Bu sabah gün iyi ve Sena plaja gitmek istiyor. Konuşma bunun üzerine: dün ne konuştular, anne ne dedi, tren haritada nerede, evdeki ağaç neden bugün yetmiyor.",
+  "İspanyolcada bu günde duyulan şey yazıdadır. *ñ*, *n*’den ayrı harftir: *español*, *España*. Tilde, vurgu kuralın dediği yerde değilse konur: *día*, *días*, *árbol*, *hablé*, *habló*. Soru sözcüğü de tilde alır: *qué*, *quién*, *dónde*, *cómo*.",
+  "*tú* «sen»dir; *tu* «senin»dir (*tu madre*). *porque* tek kelimedir, tilde almaz, «çünkü» der. *¿Por qué?* iki kelimedir ve «neden?» diye sorar. Soru cümlesi *¿* ile açılır. Her satır bir konuşma sırasıdır; baştaki ad kimin konuştuğunu söyler."
  ],
  "guia": [
   "sonidos"
@@ -21,7 +21,148 @@
    "tipo": "parrafo",
    "tokens": [
     {
-     "t": "— "
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "y",
+     "lema": "y",
+     "es": "ve"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "viven",
+     "lema": "vivir",
+     "es": "yaşıyorlar",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "juntos",
+     "lema": "junto",
+     "es": "birlikte",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "en",
+     "lema": "en",
+     "es": "-de, -da"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "Madrid",
+     "lema": "Madrid",
+     "es": "Madrid",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Están",
+     "lema": "estar",
+     "es": "bulunuyorlar",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "en",
+     "lema": "en",
+     "es": "-de, -da"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "casa",
+     "lema": "casa",
+     "es": "ev",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Hoy",
+     "lema": "hoy",
+     "es": "bugün",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "el",
+     "lema": "el",
+     "es": "tanımlı, eril"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "día",
+     "lema": "día",
+     "es": "gün",
+     "gram": "tilde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "está",
+     "lema": "estar",
+     "es": "bulunuyor, bir hâlde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "bien",
+     "lema": "bien",
+     "es": "iyi",
+     "vocab": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Rubén ve Sena Madrid’de birlikte yaşıyor. Evdeler. Bugün gün iyi."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " — "
     },
     {
      "t": "Buenos",
@@ -39,29 +180,88 @@
      "vocab": true
     },
     {
-     "t": ". "
+     "t": ", "
     },
     {
-     "t": "Yo",
-     "lema": "yo",
-     "es": "ben"
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
     },
     {
-     "t": " "
+     "t": ". ¿"
     },
     {
-     "t": "soy",
-     "lema": "ser",
-     "es": "-im",
+     "t": "Cómo",
+     "lema": "cómo",
+     "es": "nasıl",
+     "gram": "soru · tilde",
      "vocab": true
     },
     {
      "t": " "
     },
     {
-     "t": "Elena",
-     "lema": "Elena",
-     "es": "Elena",
+     "t": "estás",
+     "lema": "estar",
+     "es": "bir hâldesin",
+     "vocab": true
+    },
+    {
+     "t": "?"
+    }
+   ],
+   "es": "Rubén — Günaydın, Sena. Nasılsın?"
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " — "
+    },
+    {
+     "t": "Buenos",
+     "lema": "bueno",
+     "es": "günaydın"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "días",
+     "lema": "día",
+     "es": "günler",
+     "gram": "çoğul · tilde",
+     "vocab": true
+    },
+    {
+     "t": ", "
+    },
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Estoy",
+     "lema": "estar",
+     "es": "bir hâldeyim",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "bien",
+     "lema": "bien",
+     "es": "iyi",
      "vocab": true
     },
     {
@@ -83,25 +283,21 @@
      "vocab": true
     },
     {
-     "t": "? — "
+     "t": "?"
+    }
+   ],
+   "es": "Sena — Günaydın, Rubén. İyiyim, ya sen?"
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
     },
     {
-     "t": "Buenos",
-     "lema": "bueno",
-     "es": "günaydın"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "días",
-     "lema": "día",
-     "es": "günler",
-     "gram": "çoğul · tilde",
-     "vocab": true
-    },
-    {
-     "t": ". "
+     "t": " — "
     },
     {
      "t": "Yo",
@@ -112,18 +308,27 @@
      "t": " "
     },
     {
-     "t": "soy",
-     "lema": "ser",
-     "es": "-im",
+     "t": "también",
+     "lema": "también",
+     "es": "de, da",
      "vocab": true
     },
     {
      "t": " "
     },
     {
-     "t": "Ana",
-     "lema": "Ana",
-     "es": "Ana",
+     "t": "estoy",
+     "lema": "estar",
+     "es": "bir hâldeyim",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "bien",
+     "lema": "bien",
+     "es": "iyi",
      "vocab": true
     },
     {
@@ -140,9 +345,292 @@
      "t": " "
     },
     {
-     "t": "estudias",
-     "lema": "estudiar",
-     "es": "çalışıyorsun",
+     "t": "quieres",
+     "lema": "querer",
+     "es": "istiyorsun",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "hacer",
+     "lema": "hacer",
+     "es": "yapmak",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "hoy",
+     "lema": "hoy",
+     "es": "bugün",
+     "vocab": true
+    },
+    {
+     "t": "?"
+    }
+   ],
+   "es": "Rubén — Ben de iyiyim. Bugün ne yapmak istiyorsun?"
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " — "
+    },
+    {
+     "t": "Quiero",
+     "lema": "querer",
+     "es": "istiyorum",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ir",
+     "lema": "ir",
+     "es": "gitmek",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "a",
+     "lema": "a",
+     "es": "-e, -a (yön)"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "la",
+     "lema": "el",
+     "es": "tanımlı, dişil"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "playa",
+     "lema": "playa",
+     "es": "plaj",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "contigo",
+     "lema": "contigo",
+     "es": "seninle",
+     "vocab": true
+    },
+    {
+     "t": ". ¿"
+    },
+    {
+     "t": "Tú",
+     "lema": "tú",
+     "es": "sen",
+     "gram": "zamir · tilde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "también",
+     "lema": "también",
+     "es": "de, da",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "quieres",
+     "lema": "querer",
+     "es": "istiyorsun",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ir",
+     "lema": "ir",
+     "es": "gitmek",
+     "vocab": true
+    },
+    {
+     "t": "?"
+    }
+   ],
+   "es": "Sena — Seninle plaja gitmek istiyorum. Sen de gitmek istiyor musun?"
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " — "
+    },
+    {
+     "t": "Sí",
+     "lema": "sí",
+     "es": "evet",
+     "gram": "tilde"
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Me",
+     "lema": "me",
+     "es": "bana"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "gusta",
+     "lema": "gustar",
+     "es": "hoşuna gidiyor",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "la",
+     "lema": "el",
+     "es": "tanımlı, dişil"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "playa",
+     "lema": "playa",
+     "es": "plaj",
+     "vocab": true
+    },
+    {
+     "t": ". ¿"
+    },
+    {
+     "t": "Por",
+     "lema": "por",
+     "es": "neden (por qué)"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "qué",
+     "lema": "qué",
+     "es": "ne",
+     "gram": "soru · tilde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "quieres",
+     "lema": "querer",
+     "es": "istiyorsun",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ir",
+     "lema": "ir",
+     "es": "gitmek",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "hoy",
+     "lema": "hoy",
+     "es": "bugün",
+     "vocab": true
+    },
+    {
+     "t": "?"
+    }
+   ],
+   "es": "Rubén — Evet. Plaj hoşuma gidiyor. Neden bugün gitmek istiyorsun?"
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " — "
+    },
+    {
+     "t": "Porque",
+     "lema": "porque",
+     "es": "çünkü",
+     "gram": "tek kelime",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "el",
+     "lema": "el",
+     "es": "tanımlı, eril"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "día",
+     "lema": "día",
+     "es": "gün",
+     "gram": "tilde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "está",
+     "lema": "estar",
+     "es": "bulunuyor, bir hâlde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "bien",
+     "lema": "bien",
+     "es": "iyi",
      "vocab": true
     },
     {
@@ -157,10 +645,802 @@
      "t": " "
     },
     {
-     "t": "dónde",
+     "t": "me",
+     "lema": "me",
+     "es": "bana"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "gusta",
+     "lema": "gustar",
+     "es": "hoşuna gidiyor",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "la",
+     "lema": "el",
+     "es": "tanımlı, dişil"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "playa",
+     "lema": "playa",
+     "es": "plaj",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Ayer",
+     "lema": "ayer",
+     "es": "dün",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "hablé",
+     "lema": "hablar",
+     "es": "konuştum",
+     "gram": "geçmiş · ben · tilde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "contigo",
+     "lema": "contigo",
+     "es": "seninle",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "de",
+     "lema": "de",
+     "es": "-in, -den"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "la",
+     "lema": "el",
+     "es": "tanımlı, dişil"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "playa",
+     "lema": "playa",
+     "es": "plaj",
+     "vocab": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Sena — Çünkü gün iyi ve plaj hoşuma gidiyor. Dün plajı seninle konuştum."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " — "
+    },
+    {
+     "t": "Sí",
+     "lema": "sí",
+     "es": "evet",
+     "gram": "tilde"
+    },
+    {
+     "t": ", "
+    },
+    {
+     "t": "ayer",
+     "lema": "ayer",
+     "es": "dün",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "hablé",
+     "lema": "hablar",
+     "es": "konuştum",
+     "gram": "geçmiş · ben · tilde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "contigo",
+     "lema": "contigo",
+     "es": "seninle",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Tu",
+     "lema": "tu",
+     "es": "senin",
+     "gram": "iyelik"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "madre",
+     "lema": "madre",
+     "es": "anne",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "también",
+     "lema": "también",
+     "es": "de, da",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "habló",
+     "lema": "hablar",
+     "es": "konuştu",
+     "gram": "geçmiş · o · tilde",
+     "vocab": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Rubén — Evet, dün seninle konuştum. Annen de konuştu."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " — ¿"
+    },
+    {
+     "t": "Quién",
+     "lema": "quién",
+     "es": "kim",
+     "gram": "soru · tilde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "habló",
+     "lema": "hablar",
+     "es": "konuştu",
+     "gram": "geçmiş · o · tilde",
+     "vocab": true
+    },
+    {
+     "t": "?"
+    }
+   ],
+   "es": "Sena — Kim konuştu?"
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " — "
+    },
+    {
+     "t": "Tu",
+     "lema": "tu",
+     "es": "senin",
+     "gram": "iyelik"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "madre",
+     "lema": "madre",
+     "es": "anne",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Habló",
+     "lema": "hablar",
+     "es": "konuştu",
+     "gram": "geçmiş · o · tilde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "porque",
+     "lema": "porque",
+     "es": "çünkü",
+     "gram": "tek kelime",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "quiere",
+     "lema": "querer",
+     "es": "istiyor",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ir",
+     "lema": "ir",
+     "es": "gitmek",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "a",
+     "lema": "a",
+     "es": "-e, -a (yön)"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "la",
+     "lema": "el",
+     "es": "tanımlı, dişil"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "playa",
+     "lema": "playa",
+     "es": "plaj",
+     "vocab": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Rubén — Annen. Plaja gitmek istediği için konuştu."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " — "
+    },
+    {
+     "t": "Hoy",
+     "lema": "hoy",
+     "es": "bugün",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "quiero",
+     "lema": "querer",
+     "es": "istiyorum",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "ir",
+     "lema": "ir",
+     "es": "gitmek",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "contigo",
+     "lema": "contigo",
+     "es": "seninle",
+     "vocab": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Sena — Bugün seninle gitmek istiyorum."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " — "
+    },
+    {
+     "t": "Hay",
+     "lema": "hay",
+     "es": "var",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "un",
+     "lema": "un",
+     "es": "bir, eril"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "tren",
+     "lema": "tren",
+     "es": "tren",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "El",
+     "lema": "el",
+     "es": "tanımlı, eril"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "mapa",
+     "lema": "mapa",
+     "es": "harita",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "está",
+     "lema": "estar",
+     "es": "bulunuyor, bir hâlde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "aquí",
+     "lema": "aquí",
+     "es": "burada",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "y",
+     "lema": "y",
+     "es": "ve"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "la",
+     "lema": "el",
+     "es": "tanımlı, dişil"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "playa",
+     "lema": "playa",
+     "es": "plaj",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "está",
+     "lema": "estar",
+     "es": "bulunuyor, bir hâlde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "en",
+     "lema": "en",
+     "es": "-de, -da"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "el",
+     "lema": "el",
+     "es": "tanımlı, eril"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "mapa",
+     "lema": "mapa",
+     "es": "harita",
+     "vocab": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Rubén — Bir tren var. Harita burada ve plaj haritada."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " — ¿"
+    },
+    {
+     "t": "Dónde",
      "lema": "dónde",
      "es": "nerede",
      "gram": "soru · tilde"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "está",
+     "lema": "estar",
+     "es": "bulunuyor, bir hâlde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "el",
+     "lema": "el",
+     "es": "tanımlı, eril"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "tren",
+     "lema": "tren",
+     "es": "tren",
+     "vocab": true
+    },
+    {
+     "t": "?"
+    }
+   ],
+   "es": "Sena — Tren nerede?"
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " — "
+    },
+    {
+     "t": "El",
+     "lema": "el",
+     "es": "tanımlı, eril"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "tren",
+     "lema": "tren",
+     "es": "tren",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "está",
+     "lema": "estar",
+     "es": "bulunuyor, bir hâlde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "aquí",
+     "lema": "aquí",
+     "es": "burada",
+     "vocab": true
+    },
+    {
+     "t": ", "
+    },
+    {
+     "t": "en",
+     "lema": "en",
+     "es": "-de, -da"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "el",
+     "lema": "el",
+     "es": "tanımlı, eril"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "mapa",
+     "lema": "mapa",
+     "es": "harita",
+     "vocab": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Rubén — Tren burada, haritada."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " — "
+    },
+    {
+     "t": "En",
+     "lema": "en",
+     "es": "-de, -da"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "casa",
+     "lema": "casa",
+     "es": "ev",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "hay",
+     "lema": "hay",
+     "es": "var",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "un",
+     "lema": "un",
+     "es": "bir, eril"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "árbol",
+     "lema": "árbol",
+     "es": "ağaç",
+     "gram": "tilde",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "Me",
+     "lema": "me",
+     "es": "bana"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "gusta",
+     "lema": "gustar",
+     "es": "hoşuna gidiyor",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "el",
+     "lema": "el",
+     "es": "tanımlı, eril"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "árbol",
+     "lema": "árbol",
+     "es": "ağaç",
+     "gram": "tilde",
+     "vocab": true
+    },
+    {
+     "t": ", "
+    },
+    {
+     "t": "pero",
+     "lema": "pero",
+     "es": "ama",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "hoy",
+     "lema": "hoy",
+     "es": "bugün",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "quiero",
+     "lema": "querer",
+     "es": "istiyorum",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "la",
+     "lema": "el",
+     "es": "tanımlı, dişil"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "playa",
+     "lema": "playa",
+     "es": "plaj",
+     "vocab": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "es": "Sena — Evde bir ağaç var. Ağaç hoşuma gidiyor, ama bugün plajı istiyorum."
+  },
+  {
+   "tipo": "parrafo",
+   "tokens": [
+    {
+     "t": "Rubén",
+     "lema": "Rubén",
+     "es": "Rubén"
+    },
+    {
+     "t": " — "
+    },
+    {
+     "t": "Tú",
+     "lema": "tú",
+     "es": "sen",
+     "gram": "zamir · tilde",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "estudias",
+     "lema": "estudiar",
+     "es": "çalışıyorsun",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "español",
+     "lema": "español",
+     "es": "İspanyolca",
+     "gram": "ñ",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "porque",
+     "lema": "porque",
+     "es": "çünkü",
+     "gram": "tek kelime",
+     "vocab": true
     },
     {
      "t": " "
@@ -172,16 +1452,101 @@
      "vocab": true
     },
     {
-     "t": "?"
+     "t": " "
+    },
+    {
+     "t": "en",
+     "lema": "en",
+     "es": "-de, -da"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "España",
+     "lema": "España",
+     "es": "İspanya",
+     "gram": "ñ",
+     "vocab": true
+    },
+    {
+     "t": ". "
+    },
+    {
+     "t": "En",
+     "lema": "en",
+     "es": "-de, -da"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "la",
+     "lema": "el",
+     "es": "tanımlı, dişil"
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "playa",
+     "lema": "playa",
+     "es": "plaj",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "hablas",
+     "lema": "hablar",
+     "es": "konuşuyorsun",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "español",
+     "lema": "español",
+     "es": "İspanyolca",
+     "gram": "ñ",
+     "vocab": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "t": "conmigo",
+     "lema": "conmigo",
+     "es": "benimle",
+     "vocab": true
+    },
+    {
+     "t": "."
     }
    ],
-   "es": "— Günaydın. Ben Elena’yım, ya sen? — Günaydın. Ben Ana’yım. Ne çalışıyorsun ve nerede yaşıyorsun?"
+   "es": "Rubén — İspanyolca çalışıyorsun çünkü İspanya’da yaşıyorsun. Plajda benimle İspanyolca konuşuyorsun."
   },
   {
    "tipo": "parrafo",
    "tokens": [
     {
-     "t": "— "
+     "t": "Sena",
+     "lema": "Sena",
+     "es": "Sena"
+    },
+    {
+     "t": " — "
+    },
+    {
+     "t": "Sí",
+     "lema": "sí",
+     "es": "evet",
+     "gram": "tilde"
+    },
+    {
+     "t": ". "
     },
     {
      "t": "Estudio",
@@ -227,33 +1592,6 @@
      "vocab": true
     },
     {
-     "t": ". "
-    },
-    {
-     "t": "Estoy",
-     "lema": "estar",
-     "es": "bulunuyorum, bir hâldeyim",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "en",
-     "lema": "en",
-     "es": "-de, -da"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "España",
-     "lema": "España",
-     "es": "İspanya",
-     "gram": "ñ",
-     "vocab": true
-    },
-    {
      "t": " "
     },
     {
@@ -262,31 +1600,6 @@
      "es": "çünkü",
      "gram": "tek kelime",
      "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "me",
-     "lema": "me",
-     "es": "bana, beni"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "gusta",
-     "lema": "gustar",
-     "es": "hoşuna gidiyor",
-     "vocab": true
-    },
-    {
-     "t": ", "
-    },
-    {
-     "t": "y",
-     "lema": "y",
-     "es": "ve"
     },
     {
      "t": " "
@@ -301,948 +1614,28 @@
      "t": " "
     },
     {
-     "t": "en",
-     "lema": "en",
-     "es": "-de, -da"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "Madrid",
-     "lema": "Madrid",
-     "es": "Madrid",
-     "vocab": true
-    },
-    {
-     "t": ". ¿"
-    },
-    {
-     "t": "Por",
-     "lema": "por",
-     "es": "neden (por qué)"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "qué",
-     "lema": "qué",
-     "es": "ne",
-     "gram": "soru · tilde",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "vives",
-     "lema": "vivir",
-     "es": "yaşıyorsun",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "en",
-     "lema": "en",
-     "es": "-de, -da"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "Madrid",
-     "lema": "Madrid",
-     "es": "Madrid",
-     "vocab": true
-    },
-    {
-     "t": "? — "
-    },
-    {
-     "t": "Vivo",
-     "lema": "vivir",
-     "es": "yaşıyorum",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "en",
-     "lema": "en",
-     "es": "-de, -da"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "Madrid",
-     "lema": "Madrid",
-     "es": "Madrid",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "porque",
-     "lema": "porque",
-     "es": "çünkü",
-     "gram": "tek kelime",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "me",
-     "lema": "me",
-     "es": "bana, beni"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "gusta",
-     "lema": "gustar",
-     "es": "hoşuna gidiyor",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "el",
-     "lema": "el",
-     "es": "tanımlı, eril"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "día",
-     "lema": "día",
-     "es": "gün",
-     "gram": "tilde",
-     "vocab": true
-    },
-    {
-     "t": ". "
-    },
-    {
-     "t": "Una",
-     "lema": "un",
-     "es": "bir, dişil"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "semana",
-     "lema": "semana",
-     "es": "hafta",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "tiene",
-     "lema": "tener",
-     "es": "sahip",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "siete",
-     "lema": "siete",
-     "es": "yedi",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "días",
-     "lema": "día",
-     "es": "günler",
-     "gram": "çoğul · tilde",
-     "vocab": true
-    },
-    {
-     "t": ". "
-    },
-    {
-     "t": "Hay",
-     "lema": "hay",
-     "es": "var",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "un",
-     "lema": "un",
-     "es": "bir, eril"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "árbol",
-     "lema": "árbol",
-     "es": "ağaç",
-     "gram": "tilde",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "y",
-     "lema": "y",
-     "es": "ve"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "hay",
-     "lema": "hay",
-     "es": "var",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "un",
-     "lema": "un",
-     "es": "bir, eril"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "libro",
-     "lema": "libro",
-     "es": "kitap",
-     "vocab": true
-    },
-    {
-     "t": "."
-    }
-   ],
-   "es": "— İspanyolca çalışıyorum ve İspanyolca konuşuyorum. İspanya’dayım çünkü hoşuma gidiyor, ve Madrid’de yaşıyorum. Neden Madrid’de yaşıyorsun? — Madrid’de yaşıyorum çünkü gün hoşuma gidiyor. Bir haftada yedi gün vardır. Bir ağaç var ve bir kitap var."
-  },
-  {
-   "tipo": "parrafo",
-   "tokens": [
-    {
-     "t": "— ¿"
-    },
-    {
-     "t": "Qué",
-     "lema": "qué",
-     "es": "ne",
-     "gram": "soru · tilde",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "es",
-     "lema": "ser",
-     "es": "-dır",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "eso",
-     "lema": "eso",
-     "es": "o (şey)",
-     "vocab": true
-    },
-    {
-     "t": "? "
-    },
-    {
-     "t": "Eso",
-     "lema": "eso",
-     "es": "o (şey)",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "es",
-     "lema": "ser",
-     "es": "-dır",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "un",
-     "lema": "un",
-     "es": "bir, eril"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "libro",
-     "lema": "libro",
-     "es": "kitap",
-     "vocab": true
-    },
-    {
-     "t": ". "
-    },
-    {
-     "t": "Me",
-     "lema": "me",
-     "es": "bana, beni"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "gusta",
-     "lema": "gustar",
-     "es": "hoşuna gidiyor",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "el",
-     "lema": "el",
-     "es": "tanımlı, eril"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "libro",
-     "lema": "libro",
-     "es": "kitap",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "y",
-     "lema": "y",
-     "es": "ve"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "me",
-     "lema": "me",
-     "es": "bana, beni"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "gustan",
-     "lema": "gustar",
-     "es": "hoşuna gidiyor (çoğul)",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "los",
-     "lema": "el",
-     "es": "tanımlı, eril, çoğul"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "libros",
-     "lema": "libro",
-     "es": "kitaplar",
-     "gram": "çoğul",
-     "vocab": true
-    },
-    {
-     "t": ". "
-    },
-    {
-     "t": "Tengo",
-     "lema": "tener",
-     "es": "sahibim",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "un",
-     "lema": "un",
-     "es": "bir, eril"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "libro",
-     "lema": "libro",
-     "es": "kitap",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "y",
-     "lema": "y",
-     "es": "ve"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "tengo",
-     "lema": "tener",
-     "es": "sahibim",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "un",
-     "lema": "un",
-     "es": "bir, eril"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "mapa",
-     "lema": "mapa",
-     "es": "harita",
-     "vocab": true
-    },
-    {
-     "t": ". "
-    },
-    {
-     "t": "Tu",
-     "lema": "tu",
-     "es": "senin",
-     "gram": "iyelik"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "libro",
-     "lema": "libro",
-     "es": "kitap",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "está",
-     "lema": "estar",
-     "es": "bulunuyor",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
      "t": "aquí",
      "lema": "aquí",
      "es": "burada",
      "vocab": true
     },
     {
-     "t": ". — "
-    },
-    {
-     "t": "Hablé",
-     "lema": "hablar",
-     "es": "konuştum",
-     "gram": "geçmiş · ben · tilde",
-     "vocab": true
-    },
-    {
      "t": " "
     },
     {
-     "t": "con",
-     "lema": "con",
-     "es": "ile"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "Ana",
-     "lema": "Ana",
-     "es": "Ana",
-     "vocab": true
-    },
-    {
-     "t": ". "
-    },
-    {
-     "t": "Ana",
-     "lema": "Ana",
-     "es": "Ana",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "habló",
-     "lema": "hablar",
-     "es": "konuştu",
-     "gram": "geçmiş · o · tilde",
-     "vocab": true
-    },
-    {
-     "t": ". ¿"
-    },
-    {
-     "t": "Hablas",
-     "lema": "hablar",
-     "es": "konuşuyorsun",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "español",
-     "lema": "español",
-     "es": "İspanyolca",
-     "gram": "ñ",
-     "vocab": true
-    },
-    {
-     "t": "? "
-    },
-    {
-     "t": "Sí",
-     "lema": "sí",
-     "es": "evet",
-     "gram": "tilde"
-    },
-    {
-     "t": ", "
-    },
-    {
-     "t": "hablo",
-     "lema": "hablar",
-     "es": "konuşuyorum",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "español",
-     "lema": "español",
-     "es": "İspanyolca",
-     "gram": "ñ",
+     "t": "contigo",
+     "lema": "contigo",
+     "es": "seninle",
      "vocab": true
     },
     {
      "t": "."
     }
    ],
-   "es": "— Bu ne? Bu bir kitap. Kitap hoşuma gidiyor ve kitaplar hoşuma gidiyor. Bir kitabım var ve bir haritam var. Senin kitabın burada. — Ana ile konuştum. Ana konuştu. İspanyolca konuşuyor musun? Evet, İspanyolca konuşuyorum."
-  },
-  {
-   "tipo": "parrafo",
-   "tokens": [
-    {
-     "t": "— "
-    },
-    {
-     "t": "Quiero",
-     "lema": "querer",
-     "es": "istiyorum",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "ir",
-     "lema": "ir",
-     "es": "gitmek",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "a",
-     "lema": "a",
-     "es": "-e, -a (yön)"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "España",
-     "lema": "España",
-     "es": "İspanya",
-     "gram": "ñ",
-     "vocab": true
-    },
-    {
-     "t": ". "
-    },
-    {
-     "t": "Hay",
-     "lema": "hay",
-     "es": "var",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "un",
-     "lema": "un",
-     "es": "bir, eril"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "tren",
-     "lema": "tren",
-     "es": "tren",
-     "vocab": true
-    },
-    {
-     "t": ". ¿"
-    },
-    {
-     "t": "Quién",
-     "lema": "quién",
-     "es": "kim",
-     "gram": "soru · tilde",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "es",
-     "lema": "ser",
-     "es": "-dır",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "Ana",
-     "lema": "Ana",
-     "es": "Ana",
-     "vocab": true
-    },
-    {
-     "t": "? ¿"
-    },
-    {
-     "t": "Te",
-     "lema": "te",
-     "es": "seni"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "llamas",
-     "lema": "llamar",
-     "es": "adın …",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "Ana",
-     "lema": "Ana",
-     "es": "Ana",
-     "vocab": true
-    },
-    {
-     "t": "? — "
-    },
-    {
-     "t": "Sí",
-     "lema": "sí",
-     "es": "evet",
-     "gram": "tilde"
-    },
-    {
-     "t": ". "
-    },
-    {
-     "t": "Soy",
-     "lema": "ser",
-     "es": "-im",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "Ana",
-     "lema": "Ana",
-     "es": "Ana",
-     "vocab": true
-    },
-    {
-     "t": ", "
-    },
-    {
-     "t": "soy",
-     "lema": "ser",
-     "es": "-im",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "estudiante",
-     "lema": "estudiante",
-     "es": "öğrenci",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "y",
-     "lema": "y",
-     "es": "ve"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "vivo",
-     "lema": "vivir",
-     "es": "yaşıyorum",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "en",
-     "lema": "en",
-     "es": "-de, -da"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "Madrid",
-     "lema": "Madrid",
-     "es": "Madrid",
-     "vocab": true
-    },
-    {
-     "t": ". ¿"
-    },
-    {
-     "t": "Cómo",
-     "lema": "cómo",
-     "es": "nasıl",
-     "gram": "soru · tilde",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "estás",
-     "lema": "estar",
-     "es": "bir hâldesin",
-     "vocab": true
-    },
-    {
-     "t": "? — "
-    },
-    {
-     "t": "Estoy",
-     "lema": "estar",
-     "es": "bulunuyorum, bir hâldeyim",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "bien",
-     "lema": "bien",
-     "es": "iyi",
-     "vocab": true
-    },
-    {
-     "t": ". "
-    },
-    {
-     "t": "El",
-     "lema": "el",
-     "es": "tanımlı, eril"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "mapa",
-     "lema": "mapa",
-     "es": "harita",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "está",
-     "lema": "estar",
-     "es": "bulunuyor",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "aquí",
-     "lema": "aquí",
-     "es": "burada",
-     "vocab": true
-    },
-    {
-     "t": ". ¿"
-    },
-    {
-     "t": "Por",
-     "lema": "por",
-     "es": "neden (por qué)"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "qué",
-     "lema": "qué",
-     "es": "ne",
-     "gram": "soru · tilde",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "está",
-     "lema": "estar",
-     "es": "bulunuyor",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "aquí",
-     "lema": "aquí",
-     "es": "burada",
-     "vocab": true
-    },
-    {
-     "t": "? "
-    },
-    {
-     "t": "Porque",
-     "lema": "porque",
-     "es": "çünkü",
-     "gram": "tek kelime",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "quiero",
-     "lema": "querer",
-     "es": "istiyorum",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "ir",
-     "lema": "ir",
-     "es": "gitmek",
-     "vocab": true
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "a",
-     "lema": "a",
-     "es": "-e, -a (yön)"
-    },
-    {
-     "t": " "
-    },
-    {
-     "t": "España",
-     "lema": "España",
-     "es": "İspanya",
-     "gram": "ñ",
-     "vocab": true
-    },
-    {
-     "t": "."
-    }
-   ],
-   "es": "— İspanya’ya gitmek istiyorum. Bir tren var. Ana kim? Adın Ana mı? — Evet. Ben Ana’yım, öğrenciyim ve Madrid’de yaşıyorum. Nasılsın? — İyiyim. Harita burada. Neden burada? Çünkü İspanya’ya gitmek istiyorum."
+   "es": "Sena — Evet. İspanyolca çalışıyorum ve İspanyolca konuşuyorum çünkü burada seninle yaşıyorum."
   }
  ],
  "vocabulario": [
-  {
-   "lema": "Ana",
-   "es": "Ana"
-  },
   {
    "lema": "aquí",
    "es": "burada"
@@ -1252,24 +1645,32 @@
    "es": "ağaç"
   },
   {
+   "lema": "ayer",
+   "es": "dün"
+  },
+  {
    "lema": "bien",
    "es": "iyi"
+  },
+  {
+   "lema": "casa",
+   "es": "ev"
   },
   {
    "lema": "cómo",
    "es": "nasıl"
   },
   {
+   "lema": "conmigo",
+   "es": "benimle"
+  },
+  {
+   "lema": "contigo",
+   "es": "seninle"
+  },
+  {
    "lema": "día",
    "es": "gün"
-  },
-  {
-   "lema": "Elena",
-   "es": "Elena"
-  },
-  {
-   "lema": "eso",
-   "es": "o (şey)"
   },
   {
    "lema": "España",
@@ -1284,10 +1685,6 @@
    "es": "bulunmak, bir hâlde olmak"
   },
   {
-   "lema": "estudiante",
-   "es": "öğrenci"
-  },
-  {
    "lema": "estudiar",
    "es": "ders çalışmak"
   },
@@ -1300,20 +1697,28 @@
    "es": "konuşmak"
   },
   {
+   "lema": "hacer",
+   "es": "yapmak"
+  },
+  {
    "lema": "hay",
    "es": "var"
+  },
+  {
+   "lema": "hoy",
+   "es": "bugün"
   },
   {
    "lema": "ir",
    "es": "gitmek"
   },
   {
-   "lema": "libro",
-   "es": "kitap"
+   "lema": "junto",
+   "es": "birlikte"
   },
   {
-   "lema": "llamar",
-   "es": "adı olmak"
+   "lema": "madre",
+   "es": "anne"
   },
   {
    "lema": "Madrid",
@@ -1322,6 +1727,14 @@
   {
    "lema": "mapa",
    "es": "harita"
+  },
+  {
+   "lema": "pero",
+   "es": "ama"
+  },
+  {
+   "lema": "playa",
+   "es": "plaj"
   },
   {
    "lema": "porque",
@@ -1340,20 +1753,8 @@
    "es": "kim"
   },
   {
-   "lema": "semana",
-   "es": "hafta"
-  },
-  {
-   "lema": "ser",
-   "es": "olmak"
-  },
-  {
-   "lema": "siete",
-   "es": "yedi"
-  },
-  {
-   "lema": "tener",
-   "es": "sahip olmak"
+   "lema": "también",
+   "es": "de, da"
   },
   {
    "lema": "tren",
@@ -1379,49 +1780,49 @@
      "enunciado": "dia",
      "tipo": "tilde",
      "respuesta": "día",
-     "explicacion": "DLE günü día yazar. Vurgu i’dedir; kuralın beklediği hecede olmadığı için tilde konur. Çoğulu da aynı: días."
+     "explicacion": "DLE günü día yazar. Vurgu i’dedir; kuralın beklediği hecede olmadığı için tilde konur. Hikâyede: Hoy el día está bien."
     },
     {
      "id": "s_dias",
      "enunciado": "dias",
      "tipo": "tilde",
      "respuesta": "días",
-     "explicacion": "Çoğul da i’de vurgulanır: días. Selam Buenos días bu biçimi kullanır."
+     "explicacion": "Çoğul da i’de vurgulanır: días. Sabah selamı Buenos días bu biçimi kullanır."
     },
     {
      "id": "s_arbol",
      "enunciado": "arbol",
      "tipo": "tilde",
      "respuesta": "árbol",
-     "explicacion": "DLE ağacı árbol yazar. Vurgu ilk hecededir, tilde á üzerindedir."
+     "explicacion": "DLE ağacı árbol yazar. Vurgu ilk hecededir, tilde á üzerindedir. Evdeki ağaç: En casa hay un árbol."
     },
     {
      "id": "s_espanol",
      "enunciado": "espanol",
      "tipo": "ñ",
      "respuesta": "español",
-     "explicacion": "ñ, n’den ayrı harftir. Dilin adı español’dur, eril addır: hablo español."
+     "explicacion": "ñ, n’den ayrı harftir. Dilin adı español’dur, eril: hablo español."
     },
     {
      "id": "s_espana",
      "enunciado": "Espana",
      "tipo": "ñ",
      "respuesta": "España",
-     "explicacion": "Ülkenin adı España’dır: ñ ve büyük E. DLE madde başı España."
+     "explicacion": "Ülkenin adı España’dır: ñ ve büyük E. Sena orada yaşıyor: vives en España."
     },
     {
      "id": "s_tu",
      "enunciado": "tu (sen)",
      "tipo": "tú",
      "respuesta": "tú",
-     "explicacion": "«Sen» tú’dur, tilde alır. «Senin» tu’dur, tilde almaz: tu libro."
+     "explicacion": "«Sen» tú’dur, tilde alır: ¿y tú? «Senin» tu’dur, tilde almaz: tu madre."
     },
     {
      "id": "s_que",
      "enunciado": "que (soru)",
      "tipo": "tilde",
      "respuesta": "qué",
-     "explicacion": "Soru sözcüğü tilde alır: qué, quién, dónde, cómo. Düz bağlaç que tilde almaz; bu günde o bağlaç yok."
+     "explicacion": "Soru sözcüğü tilde alır: qué, quién, dónde, cómo. Rubén sorar: ¿Qué quieres hacer hoy?"
     },
     {
      "id": "s_porque",
@@ -1435,14 +1836,14 @@
      "enunciado": "hable (dün, ben)",
      "tipo": "tilde",
      "respuesta": "hablé",
-     "explicacion": "Geçmiş, birinci kişi, son hece vurgulu: hablé. Şimdiki birinci kişi hablo’dur, tilde almaz."
+     "explicacion": "Geçmiş, birinci kişi, son hece vurgulu: hablé. Sena der: Ayer hablé contigo."
     },
     {
      "id": "s_hablo",
      "enunciado": "hablo (dün, o)",
      "tipo": "tilde",
      "respuesta": "habló",
-     "explicacion": "Geçmiş, üçüncü kişi, son hece vurgulu: habló. hablo tilde almaz; o, şimdiki birinci kişidir."
+     "explicacion": "Geçmiş, üçüncü kişi, son hece vurgulu: habló. Anne konuştu: Tu madre también habló. hablo tilde almaz; o, şimdiki birinci kişidir."
     }
    ]
   },
@@ -1453,67 +1854,67 @@
    "items": [
     {
      "id": "t_que",
-     "enunciado": "«¿Que estudias y dónde vives?» Yazımı düzelt.",
+     "enunciado": "«¿Que quieres hacer hoy?» Yazımı düzelt.",
      "tipo": "tilde",
-     "respuesta": "¿Qué estudias y dónde vives?",
-     "explicacion": "Soru sözcüğü qué tilde alır. dónde zaten doğru: vurgu o’da.",
-     "frase": "¿[Que] estudias y dónde vives?"
+     "respuesta": "¿Qué quieres hacer hoy?",
+     "explicacion": "Soru sözcüğü qué tilde alır. Cümle Rubén’in sorusudur: bugün ne yapmak istiyorsun.",
+     "frase": "¿[Que] quieres hacer hoy?"
     },
     {
      "id": "t_porque_q",
-     "enunciado": "«¿Por que vives en Madrid?» Yazımı düzelt.",
+     "enunciado": "«¿Por que quieres ir hoy?» Yazımı düzelt.",
      "tipo": "porque",
-     "respuesta": "¿Por qué vives en Madrid?",
+     "respuesta": "¿Por qué quieres ir hoy?",
      "explicacion": "«Neden?» iki kelimedir: por ve qué. qué tilde alır. porque tek kelime olurdu ve «çünkü» derdi.",
-     "frase": "¿Por [que] vives en Madrid?"
+     "frase": "¿Por [que] quieres ir hoy?"
     },
     {
-     "id": "t_porque",
-     "enunciado": "«Estoy en España por que me gusta.» Yazımı düzelt.",
-     "tipo": "porque",
-     "respuesta": "Estoy en España porque me gusta.",
-     "explicacion": "«Çünkü» tek kelimedir, tilde almaz: porque. İki kelime por qué soru olur.",
-     "frase": "Estoy en España [por que] me gusta."
+     "id": "t_dia",
+     "enunciado": "«Porque el dia está bien y me gusta la playa.» Yazımı düzelt.",
+     "tipo": "tilde",
+     "respuesta": "Porque el día está bien y me gusta la playa.",
+     "explicacion": "día, i’de tilde. Sena’nın nedeni budur: gün iyi ve plaj hoşuna gidiyor.",
+     "frase": "Porque el [dia] está bien y me gusta la playa."
     },
     {
      "id": "t_arbol",
-     "enunciado": "«Hay un arbol y hay un libro.» Yazımı düzelt.",
+     "enunciado": "«En casa hay un arbol.» Yazımı düzelt.",
      "tipo": "tilde",
-     "respuesta": "Hay un árbol y hay un libro.",
-     "explicacion": "ağaç árbol: vurgu ilk hecede, tilde á. libro değişmez.",
-     "frase": "Hay un [arbol] y hay un libro."
-    },
-    {
-     "id": "t_dias",
-     "enunciado": "«Una semana tiene siete dias.» Yazımı düzelt.",
-     "tipo": "tilde",
-     "respuesta": "Una semana tiene siete días.",
-     "explicacion": "Çoğul días, i’de tilde. DLE örneği de yedi günü böyle yazar.",
-     "frase": "Una semana tiene siete [dias]."
+     "respuesta": "En casa hay un árbol.",
+     "explicacion": "ağaç árbol: vurgu ilk hecede, tilde á. Evde bir ağaç var; bugün yine de plaja gitmek istiyor.",
+     "frase": "En casa hay un [arbol]."
     },
     {
      "id": "t_tu",
-     "enunciado": "«Yo soy Elena, ¿y tu?» Yazımı düzelt.",
+     "enunciado": "«Estoy bien, ¿y tu?» Yazımı düzelt.",
      "tipo": "tú",
-     "respuesta": "Yo soy Elena, ¿y tú?",
-     "explicacion": "Burada «sen» soruluyor: tú, tilde var. tu «senin»dir ve ismin önüne gelir: tu libro.",
-     "frase": "Yo soy Elena, ¿y [tu]?"
+     "respuesta": "Estoy bien, ¿y tú?",
+     "explicacion": "Burada «sen» soruluyor: tú, tilde var. tu «senin»dir ve ismin önüne gelir: tu madre.",
+     "frase": "Estoy bien, ¿y [tu]?"
     },
     {
      "id": "t_hable",
-     "enunciado": "«Hable con Ana.» Yazımı düzelt.",
+     "enunciado": "«Ayer hable contigo de la playa.» Yazımı düzelt.",
      "tipo": "tilde",
-     "respuesta": "Hablé con Ana.",
-     "explicacion": "Dün ben konuştum: hablé. Son hece vurgulu, é tilde alır. hablo şimdiki zamandır.",
-     "frase": "[Hable] con Ana."
+     "respuesta": "Ayer hablé contigo de la playa.",
+     "explicacion": "Dün ben konuştum: hablé. Son hece vurgulu, é tilde alır. Plajı dün konuşmuşlardı.",
+     "frase": "Ayer [hable] contigo de la playa."
+    },
+    {
+     "id": "t_hablo",
+     "enunciado": "«Tu madre también hablo.» Yazımı düzelt.",
+     "tipo": "tilde",
+     "respuesta": "Tu madre también habló.",
+     "explicacion": "Anne konuştu: habló, üçüncü kişi, ó tilde alır. tu «senin»dir, tilde almaz.",
+     "frase": "Tu madre también [hablo]."
     },
     {
      "id": "t_espanol",
-     "enunciado": "«Estudio espanol y hablo espanol.» Yazımı düzelt.",
+     "enunciado": "«Tú estudias espanol porque vives en Espana.» Yazımı düzelt.",
      "tipo": "ñ",
-     "respuesta": "Estudio español y hablo español.",
-     "explicacion": "İki español de değişir. ñ ayrı harftir. Dilin adı eril: estudio español, hablo español.",
-     "frase": "Estudio [espanol] y hablo [espanol]."
+     "respuesta": "Tú estudias español porque vives en España.",
+     "explicacion": "español ve España: ikisinde de ñ var. n başka harftir. Dil eril addır; ülke adı büyük E ile yazılır.",
+     "frase": "Tú estudias [espanol] porque vives en [Espana]."
     }
    ]
   },
@@ -1524,80 +1925,80 @@
    "items": [
     {
      "id": "preg_01",
-     "enunciado": "¿Dónde vive Ana?",
+     "enunciado": "¿Dónde viven Rubén y Sena?",
      "tipo": "comprensión",
      "respuesta": "b",
-     "explicacion": "Ana der: Vivo en Madrid.",
+     "explicacion": "Birlikte Madrid’de yaşıyorlar: Viven juntos en Madrid.",
      "opciones": [
-      "en el libro",
+      "en la playa",
       "en Madrid",
-      "en el árbol",
-      "en el tren"
+      "en el tren",
+      "en el mapa"
      ]
     },
     {
      "id": "preg_02",
-     "enunciado": "¿Qué estudia Elena?",
+     "enunciado": "¿Qué quiere hacer Sena hoy?",
      "tipo": "comprensión",
      "respuesta": "a",
-     "explicacion": "Elena der: Estudio español.",
+     "explicacion": "Sena der: Quiero ir a la playa contigo.",
      "opciones": [
-      "español",
-      "un mapa",
-      "un tren",
-      "un árbol"
+      "ir a la playa",
+      "hablar con el árbol",
+      "vivir en el mapa",
+      "estudiar en el tren"
      ]
     },
     {
      "id": "preg_03",
-     "enunciado": "Una semana tiene…",
+     "enunciado": "Sena quiere ir a la playa…",
      "tipo": "comprensión",
      "respuesta": "a",
-     "explicacion": "Metin: Una semana tiene siete días.",
+     "explicacion": "Nedeni: Porque el día está bien y me gusta la playa.",
      "opciones": [
-      "siete días",
-      "un libro",
-      "un tren",
-      "un mapa"
+      "porque el día está bien y me gusta la playa",
+      "porque el tren habló",
+      "porque no vive en Madrid",
+      "porque el mapa está en el árbol"
      ]
     },
     {
      "id": "preg_04",
-     "enunciado": "Hay un árbol y hay…",
+     "enunciado": "¿Quién habló, además de Rubén y Sena?",
      "tipo": "comprensión",
-     "respuesta": "a",
-     "explicacion": "Metin: Hay un árbol y hay un libro.",
+     "respuesta": "b",
+     "explicacion": "Rubén der: Tu madre también habló.",
      "opciones": [
-      "un libro",
-      "un tren",
-      "un mapa",
-      "siete días"
+      "el tren",
+      "la madre de Sena",
+      "el árbol",
+      "el mapa"
      ]
     },
     {
      "id": "preg_05",
-     "enunciado": "¿Quién habló?",
+     "enunciado": "¿Dónde está el tren?",
      "tipo": "comprensión",
-     "respuesta": "b",
-     "explicacion": "Elena der: Ana habló.",
+     "respuesta": "a",
+     "explicacion": "Rubén der: El tren está aquí, en el mapa.",
      "opciones": [
-      "el libro",
-      "Ana",
-      "el mapa",
-      "el día"
+      "en el mapa",
+      "en el árbol",
+      "en la madre",
+      "en el día"
      ]
     },
     {
      "id": "preg_06",
-     "enunciado": "Elena está en España…",
+     "enunciado": "Sena habla español…",
      "tipo": "comprensión",
-     "respuesta": "b",
-     "explicacion": "«Çünkü» porque’dur, tek kelime. por qué soru olur.",
+     "respuesta": "a",
+     "explicacion": "Sena der: Hablo español porque vivo aquí contigo.",
      "opciones": [
-      "por qué me gusta",
-      "porque me gusta",
-      "por que me gusta",
-      "qué me gusta"
+      "porque vive aquí con Rubén",
+      "porque el árbol está en el mapa",
+      "porque la madre está en el tren",
+      "porque el día no está bien"
      ]
     }
    ]

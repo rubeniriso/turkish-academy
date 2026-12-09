@@ -1,13 +1,13 @@
 {
   "proyecto": "es-tr",
-  "frases_escritas": 31,
+  "frases_escritas": 32,
   "frases_meta": 1000,
   "dia_escrito": 1,
   "nivel_inicio": "A1",
   "nivel_meta": "B1",
   "foco_drill": "sonidos",
   "tipo_dia_1": "diálogo entre dos",
-  "tematica_dia_1": "presentarse",
+  "tematica_dia_1": "casa y mañana",
   "dia_siguiente": "No escribir el día 2 hasta corregir la hoja del día 1. El foco sigue siendo sonidos.",
   "focos_restantes": [
     "sonidos",

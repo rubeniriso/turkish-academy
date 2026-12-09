@@ -2,6 +2,10 @@
 
 Curso `es`, de A1 a B1. Lo que es inferencia y no sale de una fuente se marca *(inferido)*.
 
+## Personajes
+
+Las historias son de Rubén y Sena. Rubén es español. Sena es turca. Viven juntos. El día es una escena suya: la casa por la mañana, la playa, la montaña, un restaurante, cocinar, un plan. Las frases se siguen. El diálogo va un turno por párrafo y lleva el nombre de quien habla.
+
 ## 1. Escritura
 
 - Sistema de escritura y dirección: alfabeto latino, de izquierda a derecha. En `curso.json` el alfabeto es `abcdefghijklmnñopqrstuvwxyz`: 27 letras, con *ñ* detrás de *n*, y sin *ch* ni *ll* como letras *(ese orden es el de la Ortografía de la RAE de 2010; esa página no se abrió en esta sesión. Las tildes de *día*, *árbol*, *hablé* y *habló* sí salen de los artículos del DLE abiertos el 9 de diciembre de 2026)*.

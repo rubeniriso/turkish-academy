@@ -23,15 +23,14 @@
     "propuesta y plan"
   ],
   "tematicas": [
-    "presentarse",
     "casa y mañana",
-    "comer y quedar",
-    "ciudad y transporte",
-    "compras",
-    "familia",
-    "clase y trabajo",
-    "fin de semana",
-    "viaje corto"
+    "la playa",
+    "el restaurante",
+    "cocinar",
+    "la montaña",
+    "la ciudad",
+    "el fin de semana",
+    "un viaje corto"
   ],
   "puntos": [
     {"id": "sonidos", "foco": "sonidos", "titulo": "Sesler ve vurgu", "categoria": "sesler", "nivel": "A1"},

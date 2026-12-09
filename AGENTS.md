@@ -30,6 +30,8 @@ Los mismos tres comandos en Claude Code (`.claude/commands/`) y en Cursor con cu
 - `/nuevo-dia`: escribe el día siguiente ([docs/comandos/nuevo-dia.md](docs/comandos/nuevo-dia.md)).
 - `/nuevo-idioma <objetivo> <origen> <nivel>`: prepara un curso nuevo ([docs/comandos/nuevo-idioma.md](docs/comandos/nuevo-idioma.md)). El primer código es el idioma que se aprende; el segundo, el del alumno (`es tr A1` es español para un turco).
 
+En `cursos/es-tr` las historias son de una pareja. Rubén es español y Sena es turca. Viven juntos y hacen cosas de pareja: la casa, la playa, la montaña, un restaurante, cocinar, un plan. Cada historia es una escena con sentido interno. El diálogo va un turno por párrafo, con el nombre de quien habla. No se publica una frase solo porque la gramática cuadre.
+
 No crees generadores ni correctores nuevos en Python. La historia, la hoja y la corrección se escriben directamente en el repo. Los `.py` que ya existen se quedan y se pueden usar (`programa/crear_curso.py`, `programa/convertir_dia.py`); no se borra ninguno.
 
 ## Antes de escribir el día

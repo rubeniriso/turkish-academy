@@ -8,7 +8,7 @@ La repetición manda. Hay drill para memoria muscular: paradigmas de conjugació
 
 ## Nombre
 
-El proyecto se llama language-academy. El repositorio de GitHub es `rubeniriso/language-academy` (antes `turkish-academy`). El curso de turco conserva su nombre, Turkish Academy.
+El proyecto se llama Language Academy. El repositorio de GitHub sigue siendo `rubeniriso/turkish-academy`. El curso de turco conserva su nombre, Turkish Academy.
 
 ## Cursos e idiomas
 

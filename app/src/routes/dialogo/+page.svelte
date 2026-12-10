@@ -29,7 +29,7 @@
 
 <h1>Diálogo</h1>
 <p class="sub">
-  Temas para hablar con una persona nativa. Repaso {cefr} · armonía en {armonia ?? "…"} · foco <b>{foco ?? "…"}</b>.
+  Temas para hablar con Sena. Repaso {cefr} · armonía en {armonia ?? "…"} · foco <b>{foco ?? "…"}</b>.
 </p>
 
 {#if error}<p class="error">{error}</p>{/if}

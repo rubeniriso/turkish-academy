@@ -126,6 +126,8 @@ export interface PromptDialogo {
 export interface TurnoDialogo {
   quien: "nativa" | "yo";
   tr: string;
+  /** Traducción, oculta hasta que se pide. */
+  es?: string;
 }
 
 export interface TemaDialogo {

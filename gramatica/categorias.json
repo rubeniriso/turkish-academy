@@ -8,5 +8,6 @@
   { "id": "relativos", "titulo": "Participios y relativas", "descripcion": "El hombre que viene, el libro que leí." },
   { "id": "converbos", "titulo": "Converbos", "descripcion": "Al llegar, y luego, haciendo, mientras, sin." },
   { "id": "voz", "titulo": "Voz verbal", "descripcion": "Pasiva, causativa, reflexiva y recíproca." },
-  { "id": "comparacion", "titulo": "Comparación y postposiciones", "descripcion": "Más que, el más, según, hasta, desde, como." }
+  { "id": "comparacion", "titulo": "Comparación y postposiciones", "descripcion": "Más que, el más, según, hasta, desde, como." },
+  { "id": "conversacion", "titulo": "Conversación", "descripcion": "Conectores y adverbios para que una respuesta no se quede en una frase." }
 ]

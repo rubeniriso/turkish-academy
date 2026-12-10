@@ -424,7 +424,7 @@ mod tests {
         let p = leer_progreso(&repo()).unwrap();
         let puntos = p["progreso"]["puntos"].as_object().unwrap();
         let temas = d["temas"].as_array().unwrap();
-        assert_eq!(temas.len(), 10);
+        assert_eq!(temas.len(), 18);
         // El foco cambia con cada corrección: basta con que sea un punto del progreso.
         assert!(puntos.contains_key(p["estado"]["foco_drill"].as_str().unwrap()));
         let mut abiertos = 0;

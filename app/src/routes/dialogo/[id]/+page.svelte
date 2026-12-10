@@ -10,6 +10,7 @@
   let tema = $state<TemaVivo | null>(null);
   let cefr = $state("B1");
   let listo = $state(false);
+  let traduccion = $state(false);
 
   const id = $derived(page.params.id ?? "");
   const escala = $derived(prog?.progreso?.escala ?? ["desconocido", "difícil", "medio", "fácil", "dominado"]);
@@ -45,7 +46,7 @@
 
 {#if tema}
   <h1>{tema.titulo}</h1>
-  <p class="sub">{tema.ambito} · {cefr} · <b>{tema.punto}</b> en {tema.nivel ?? "—"}. La nativa pregunta. Tú respondes con lo que ya usas.</p>
+  <p class="sub">{tema.ambito} · {cefr} · <b>{tema.punto}</b> en {tema.nivel ?? "—"}. Sena pregunta. Tú respondes con lo que ya usas, y lo alargas con un <a href="/gramatica/conectores">conector</a>.</p>
 
   {#if tema.abierto}
     <div class="reading">
@@ -63,12 +64,18 @@
       </section>
       <div>
         <section class="card">
-          <h3>Un turno</h3>
+          <div class="cabeza">
+            <h3>Un turno</h3>
+            {#if (tema.turno ?? []).some((l) => l.es)}
+              <button class="chip" class:on={traduccion} type="button" onclick={() => (traduccion = !traduccion)}>Traducción</button>
+            {/if}
+          </div>
           <div class="turno">
             {#each tema.turno ?? [] as linea, i (i)}
               <div class="burbuja" class:yo={linea.quien === "yo"} class:nativa={linea.quien === "nativa"}>
-                <div class="quien">{linea.quien === "yo" ? "Rubén" : "Nativa"}</div>
+                <div class="quien">{linea.quien === "yo" ? "Rubén" : "Sena"}</div>
                 <p>{linea.tr}</p>
+                {#if traduccion && linea.es}<p class="es-linea">{linea.es}</p>{/if}
               </div>
             {/each}
           </div>
@@ -116,6 +123,9 @@
   .yo { background: var(--accent-soft); margin-left: 28px; }
   .quien { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
   .burbuja p { margin: 2px 0 0; font-family: var(--read); font-size: 17px; }
+  .burbuja .es-linea { font-family: inherit; font-size: 13px; color: var(--ink-2); }
+  .cabeza { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .cabeza h3 { margin: 0; }
   .nivel { margin-top: 16px; }
   .lv { display: grid; grid-template-columns: 120px 1fr 86px; gap: 10px; align-items: center; font-size: 13px; }
   .lv-name { color: var(--muted); text-align: right; }

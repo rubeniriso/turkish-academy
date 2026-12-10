@@ -327,140 +327,180 @@
     "vocal": "ı"
   },
   "tr_01": {
-    "respuesta": "Akşam saat sekizde işten eve döneriz.",
+    "respuesta": "Bazı akşamlar Sena ile Rubén işten eve çok yorgun gelirler.",
     "tipo": "transformación",
     "bloque": "transformacion",
-    "enunciado": "En «Akşam saat sekizde işten eve geliriz.», cambia gelmek por dönmek.",
-    "explicacion": "gel es excepción de una sílaba y lleva la vocal alta i: geliriz. dön es una sílaba y acaba en ö, así que lleva -er: döneriz. El TDK marca dönmek con -er. eve no cambia.",
-    "raiz": "dön",
-    "vocal": "ö"
+    "enunciado": "En «Bazı akşamlar Sena ile Rubén işten eve çok yorgun dönerler.», cambia dönmek por gelmek.",
+    "explicacion": "dön es una sílaba y lleva -er: dönerler. gel es excepción de una sílaba y lleva la vocal alta i: gelirler, no gelerler. eve no cambia: gelmek también pide dativo.",
+    "raiz": "gel",
+    "vocal": "e"
   },
   "tr_02": {
-    "respuesta": "Rubén telefonu getirir.",
+    "respuesta": "Sena mutfağa gider ve buzdolabını açar.",
     "tipo": "transformación",
     "bloque": "transformacion",
-    "enunciado": "En «Rubén telefonu alır.», cambia almak por getirmek.",
-    "explicacion": "al es excepción de una sílaba y lleva la vocal alta ı: alır. getir tiene varias sílabas y acaba en i, así que lleva la vocal alta i: getirir, no getirer. telefonu no cambia.",
-    "raiz": "getir",
+    "enunciado": "En «Sena mutfağa geçer ve buzdolabını açar.», cambia geçmek por gitmek.",
+    "explicacion": "geç es una sílaba y lleva -er: geçer. git también lleva -er, y la t pasa a d delante de vocal: gider. mutfağa no cambia: gitmek pide dativo.",
+    "raiz": "git",
     "vocal": "i"
   },
   "tr_03": {
-    "respuesta": "Biz konuşuruz.",
+    "respuesta": "Yarım saat konuşuruz, sonra yine yemek söylemeyiz.",
     "tipo": "transformación",
     "bloque": "transformacion",
-    "enunciado": "En «Biz düşünürüz.», cambia düşünmek por konuşmak.",
-    "explicacion": "düşün acaba en ü y tiene varias sílabas: düşünürüz. konuş acaba en u y también tiene varias sílabas, así que la marca es -ur: konuşuruz, no konuşarız.",
+    "enunciado": "En «Yarım saat düşünürüz, sonra yine yemek söylemeyiz.», cambia düşünmek por konuşmak.",
+    "explicacion": "düşün tiene varias sílabas y acaba en ü: düşünürüz. konuş tiene varias sílabas y acaba en u, así que lleva la vocal alta u: konuşuruz, no konuşarız. söylemeyiz no cambia.",
     "raiz": "konuş",
     "vocal": "u"
   },
   "tr_04": {
-    "respuesta": "Her akşam makarna istemeyiz.",
+    "respuesta": "Her akşam makarna yapmayız ki.",
     "tipo": "transformación",
     "bloque": "transformacion",
-    "enunciado": "En «Her akşam makarna yapmayız.», cambia yapmak por istemek.",
-    "explicacion": "yap acaba en a, vocal de atrás, y biz en la negación es -mayız: yapmayız. iste acaba en e, vocal de delante, y biz es -meyiz: istemeyiz. No es istemez.",
-    "raiz": "iste",
-    "vocal": "e"
+    "enunciado": "En «Her akşam makarna yemeyiz ki.», cambia yemek por yapmak.",
+    "explicacion": "ye acaba en e: la negación es -me, y biz lleva -yiz: yemeyiz. yap acaba en a: -ma y -yız: yapmayız. En la negación no hay vocal alta ni -ar: solo -maz/-mez, y biz es -mayız/-meyiz.",
+    "raiz": "yap",
+    "vocal": "a"
   },
   "tr_05": {
-    "respuesta": "Rubén tavayı kullanır.",
+    "respuesta": "Rubén tuzu ve pul biberi alır.",
     "tipo": "transformación",
     "bloque": "transformacion",
-    "enunciado": "En «Rubén tavayı getirir.», cambia getirmek por kullanmak.",
-    "explicacion": "getir acaba en i y lleva la vocal alta i: getirir. kullan tiene varias sílabas y acaba en a, así que lleva la vocal alta ı: kullanır, no kullanar. tavayı no cambia.",
-    "raiz": "kullan",
+    "enunciado": "En «Rubén tuzu ve pul biberi getirir.», cambia getirmek por almak.",
+    "explicacion": "getir tiene varias sílabas y acaba en i: getirir. al es excepción de una sílaba y lleva la vocal alta ı: alır, no alar. tuzu y biberi no cambian.",
+    "raiz": "al",
     "vocal": "a"
   },
   "tr_06": {
-    "respuesta": "Rubén domatesi doğrar.",
+    "respuesta": "Sena biberi ve domatesleri küçük küçük keser.",
     "tipo": "transformación",
     "bloque": "transformacion",
-    "enunciado": "En «Rubén domatesi keser.», cambia kesmek por doğramak.",
-    "explicacion": "kes es una sílaba y acaba en e: keser. El TDK marca kesmek con -er. doğra acaba en vocal, así que solo entra -r: doğrar. domatesi no cambia.",
-    "raiz": "doğra",
-    "vocal": "a"
+    "enunciado": "En «Sena biberi ve domatesleri küçük küçük doğrar.», cambia doğramak por kesmek.",
+    "explicacion": "doğra acaba en vocal y lleva solo -r: doğrar. kes es una sílaba, acaba en consonante y su vocal es e: keser.",
+    "raiz": "kes",
+    "vocal": "e"
   },
   "tr_07": {
-    "respuesta": "Sena ekmeği getirir.",
+    "respuesta": "Bu arada Rubén ekmeği keser ve ısıtır.",
     "tipo": "transformación",
     "bloque": "transformacion",
-    "enunciado": "En «Sena ekmeği kızartır.», cambia kızartmak por getirmek.",
-    "explicacion": "kızart acaba en a y tiene varias sílabas, así que lleva la vocal alta ı: kızartır. getir acaba en i y lleva la vocal alta i: getirir. ekmeği no cambia: ekmek, -ği en el TDK.",
-    "raiz": "getir",
-    "vocal": "i"
+    "enunciado": "En «Bu arada Rubén ekmeği keser ve kızartır.», cambia kızartmak por ısıtmak.",
+    "explicacion": "kızart tiene varias sílabas y acaba en a: kızartır. ısıt tiene varias sílabas y su última vocal es ı, así que lleva la vocal alta ı: ısıtır, no ısıtar. La t de ısıt se queda: solo unos pocos verbos de una sílaba, como git, la cambian a d.",
+    "raiz": "ısıt",
+    "vocal": "ı"
   },
   "tr_08": {
-    "respuesta": "Rubén tabağı salona koyar.",
+    "respuesta": "Sena yemeği yavaş yavaş pişirir.",
     "tipo": "transformación",
     "bloque": "transformacion",
-    "enunciado": "En «Rubén tabağı salona getirir.», cambia getirmek por koymak.",
-    "explicacion": "getir tiene varias sílabas: getirir. koy es una sílaba y acaba en o, así que lleva -ar: koyar. El TDK marca koymak con -ar y trae koyar. tabağı y salona no cambian.",
-    "raiz": "koy",
-    "vocal": "o"
+    "enunciado": "En «Sena yemeği yavaş yavaş karıştırır.», cambia karıştırmak por pişirmek.",
+    "explicacion": "karıştır tiene varias sílabas y acaba en ı: karıştırır. pişir tiene varias sílabas y acaba en i, así que lleva la vocal alta i: pişirir, no pişirer. yemeği no cambia: yemek, -ği en el TDK.",
+    "raiz": "pişir",
+    "vocal": "i"
   },
   "preg_01": {
     "respuesta": "b",
     "tipo": "comprensión",
     "bloque": "comprension",
-    "enunciado": "Akşam saat sekizde nereye gelirler?",
-    "explicacion": "Llegan a casa. Al restaurante no van.",
-    "opciones": ["Lokantaya", "Eve", "Pazara", "Ofise"]
+    "enunciado": "Sena ile Rubén işten eve nasıl dönerler?",
+    "explicacion": "Vuelven muy cansados: işten eve çok yorgun dönerler.",
+    "opciones": [
+      "Çok mutlu",
+      "Çok yorgun",
+      "Koşarak",
+      "Geç değil"
+    ]
   },
   "preg_02": {
     "respuesta": "a",
     "tipo": "comprensión",
     "bloque": "comprension",
-    "enunciado": "Dolapta ne durur?",
-    "explicacion": "Hay cajas vacías y un tomate. El huevo sale después, en la misma nevera.",
-    "opciones": ["Boş kutular ve bir domates", "Bir pizza", "Bir tavuk", "Bir sandviç"]
+    "enunciado": "Buzdolabında ne vardır?",
+    "explicacion": "Dentro hay unos huevos, dos tomates, un pimiento y media botella de leche.",
+    "opciones": [
+      "Birkaç yumurta, iki domates, bir biber ve süt",
+      "Bir pizza",
+      "Bir tavuk",
+      "Bir sandviç"
+    ]
   },
   "preg_03": {
     "respuesta": "c",
     "tipo": "comprensión",
     "bloque": "comprension",
-    "enunciado": "Her akşam makarna yaparlar mı?",
-    "explicacion": "La frase es Her akşam makarna yapmayız.",
-    "opciones": ["Evet, yaparız", "Sena yer", "Hayır, yapmayız", "Rubén keser"]
+    "enunciado": "Sena neden makarna istemez?",
+    "explicacion": "Sena dice: «Her akşam makarna yemeyiz ki». Hay pasta en el armario, pero no quiere pasta otra vez.",
+    "opciones": [
+      "Makarnayı hiç sevmez",
+      "Evde makarna yoktur",
+      "Her akşam makarna yemek istemez",
+      "Tava yoktur"
+    ]
   },
   "preg_04": {
     "respuesta": "b",
     "tipo": "comprensión",
     "bloque": "comprension",
     "enunciado": "Yemek söylerler mi?",
-    "explicacion": "Miran el teléfono y no piden: Yemek söylemeyiz.",
-    "opciones": ["Evet, söyleriz", "Hayır, söylemeyiz", "Kebap söyleriz", "Pizza gelir"]
+    "explicacion": "Miran la aplicación, pero no piden: Sena decide hacer menemen.",
+    "opciones": [
+      "Evet, pizza söylerler",
+      "Hayır, söylemezler",
+      "Evet, kebap söylerler",
+      "Lahmacun söylerler"
+    ]
   },
   "preg_05": {
     "respuesta": "a",
     "tipo": "comprensión",
     "bloque": "comprension",
     "enunciado": "Bu akşam ne yaparlar?",
-    "explicacion": "Sena dice Menemen yaparız. El sándwich también les apetece, pero esta noche es menemen.",
-    "opciones": ["Menemen", "Makarna", "Hamburger", "Kahve"]
+    "explicacion": "Sena dice: «Menemen yaparız».",
+    "opciones": [
+      "Menemen",
+      "Makarna",
+      "Hamburger",
+      "Pizza"
+    ]
   },
   "preg_06": {
     "respuesta": "d",
     "tipo": "comprensión",
     "bloque": "comprension",
-    "enunciado": "Sena dolapta ne bulur?",
-    "explicacion": "Al fondo de la nevera encuentra un paquete de aceitunas.",
-    "opciones": ["Peynir", "Ekmek", "Tuz", "Zeytin"]
+    "enunciado": "Sena buzdolabının arkasında ne bulur?",
+    "explicacion": "Al fondo de la nevera encuentra un tarro de aceitunas y un poco de queso blanco.",
+    "opciones": [
+      "Makarna",
+      "Ekmek",
+      "Pul biber",
+      "Zeytin ve beyaz peynir"
+    ]
   },
   "preg_07": {
     "respuesta": "b",
     "tipo": "comprensión",
     "bloque": "comprension",
     "enunciado": "Ekmeği kim kızartır?",
-    "explicacion": "Sena ekmeği kızartır. Rubén remueve la comida.",
-    "opciones": ["Rubén", "Sena", "İkisi de keser", "Telefon"]
+    "explicacion": "Rubén corta el pan y lo tuesta: Rubén ekmeği keser ve kızartır.",
+    "opciones": [
+      "Sena",
+      "Rubén",
+      "İkisi de",
+      "Kimse"
+    ]
   },
   "preg_08": {
     "respuesta": "c",
     "tipo": "comprensión",
     "bloque": "comprension",
-    "enunciado": "Yemekten sonra nerede kalırlar?",
-    "explicacion": "Se sientan en el salón, comen y se quedan allí: Biz salonda kalırız.",
-    "opciones": ["Mutfakta", "Lokantada", "Salonda", "İşte"]
+    "enunciado": "Menemeni nerede yerler?",
+    "explicacion": "Rubén lleva el menemen al salón y comen allí, de la sartén.",
+    "opciones": [
+      "Mutfakta",
+      "Lokantada",
+      "Salonda",
+      "İşte"
+    ]
   },
   "nota": {
     "respuesta": null,

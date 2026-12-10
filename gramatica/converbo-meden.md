@@ -7,4 +7,4 @@ nivel: B1
 estado: resumen
 ---
 
-*Kahvaltı yap**madan** çıktım.* Salí sin desayunar. *Uyu**madan** önce kitap okurum.* Antes de dormir leo.
+_Kahvaltı yap**madan** çıktım._ Salí sin desayunar. _Uyu**madan** önce kitap okurum._ Antes de dormir leo.

@@ -7,4 +7,4 @@ nivel: B1
 estado: resumen
 ---
 
-Invariable: *Kahvaltı yap**arken** radyo dinlerim.* Mientras desayuno escucho la radio. *Çocuk**ken*** de niño.
+Invariable: _Kahvaltı yap**arken** radyo dinlerim._ Mientras desayuno escucho la radio. _Çocuk**ken**_ de niño.

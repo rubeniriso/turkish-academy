@@ -7,5 +7,5 @@ nivel: A2
 estado: resumen
 ---
 
-- *-eyim/-ayım*: ¿Y si…? *Kapıyı kapat**ayım** mı?* ¿Cierro la puerta?
-- *-elim/-alım*: vamos a… *Gid**elim**!* ¡Vámonos!
+- *-eyim/-ayım*: ¿Y si…? _Kapıyı kapat**ayım** mı?_ ¿Cierro la puerta?
+- *-elim/-alım*: vamos a… _Gid**elim**!_ ¡Vámonos!

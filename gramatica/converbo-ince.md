@@ -7,4 +7,4 @@ nivel: B1
 estado: resumen
 ---
 
-*Eve gel**ince** çay içtim.* Al llegar a casa me tomé un té. Cuatro vías; tras vocal, **-yince**.
+_Eve gel**ince** çay içtim._ Al llegar a casa me tomé un té. Cuatro vías; tras vocal, **-yince**.

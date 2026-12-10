@@ -7,4 +7,4 @@ nivel: B1
 estado: resumen
 ---
 
-*bin**eceğim** otobüs* el autobús que voy a coger; *yap**acak** işim var* tengo cosas que hacer.
+_bin**eceğim** otobüs_ el autobús que voy a coger; _yap**acak** işim var_ tengo cosas que hacer.

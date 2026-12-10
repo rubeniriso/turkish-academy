@@ -7,4 +7,4 @@ nivel: B1
 estado: resumen
 ---
 
-Cómo se hace algo: *Gülümse**yerek** baktı.* Miró sonriendo. *Yürü**yerek** gidiyorum.* Voy andando.
+Cómo se hace algo: _Gülümse**yerek** baktı._ Miró sonriendo. _Yürü**yerek** gidiyorum._ Voy andando.

@@ -60,3 +60,11 @@ No es *-miyor*. Es **-maz / -mez**, y las dos primeras personas del singular y d
 *ben* es *-mam/-mem*, no *-mazım*. *biz* es *-mayız/-meyiz*. Ante la m, la t de *git-* se queda: *gitmem*, *gitmeyiz*.
 
 En la visita: *Kahve içmem*. *Ben kalmam*.
+
+La negación no mira las sílabas ni las excepciones: va siempre pegada a la raíz. *getir-* → *getirmez*, *karşılaştır-* → *karşılaştırmaz*, *al-* → *almaz*, *bil-* → *bilmez*. La marca -ir del afirmativo no entra: *getirmez*, no *getirirmez*.
+
+## Raíz que acaba en -ir, -ır, -ur
+
+Que la raíz acabe en *-ir* no quiere decir que ya lleve el aoristo. *getir-* es la raíz, y el aoristo añade otra *-ir*: *getirir*, *getiririm*. *getir* solo es el imperativo («trae») y *getirsin* es «que traiga». Lo mismo con *çıkar-* → *çıkarır* y *karıştır-* → *karıştırır*.
+
+En la noche de cine: *Ben korku filmi izlemem*. *Uzun yorumları okumayız*. *Biri seçer, öbürü itiraz etmez*.

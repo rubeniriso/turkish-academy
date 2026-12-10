@@ -1,13 +1,13 @@
 {
   "proyecto": "turkish-academy",
   "github": "rubeniriso/turkish-academy",
-  "frases_escritas": 287,
+  "frases_escritas": 334,
   "frases_meta": 1000,
-  "dia_escrito": 5,
+  "dia_escrito": 6,
   "foco_drill": "aoristo",
   "tipo_dia_1": "rutina de un personaje",
   "tematica_dia_1": "casa y mañana",
-  "dia_siguiente": "El día 5 está corregido: 7,7 y cierre «lo uso con pausas». El aoristo sigue en difícil. El extra 5.2 ya está escrito: la nevera de noche, Sena y Rubén, aoristo. El día 6 no está escrito. Cuando se escriba, el foco se queda: vocal alta del aoristo en verbos de varias sílabas (getirir, no getirer) y persona de la negación, con otra escena de Lenguia A2.",
+  "dia_siguiente": "El extra 5.2 está corregido: 8,1 y cierre «lo uso con pausas». El aoristo sigue en difícil. El día 6 está escrito: noche de cine, Sena y Rubén, aoristo negativo (escena de Lenguia A2 «Yeni Bir Film Nasıl Seçilir?»). No escribir el día 7 hasta corregir la hoja del día 6.",
   "focos_restantes": [
     "armonía vocálica",
     "-iyor",
@@ -52,5 +52,7 @@
   "tipo_dia_4": "descripción",
   "tematica_dia_4": "compras",
   "tipo_dia_5": "propuesta y plan",
-  "tematica_dia_5": "familia y visitas"
+  "tematica_dia_5": "familia y visitas",
+  "tipo_dia_6": "diálogo entre dos",
+  "tematica_dia_6": "fin de semana"
 }

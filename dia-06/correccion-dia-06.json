@@ -81,18 +81,18 @@
     },
     "par_uyu_sen": {
       "ok": true,
-      "comentario": "Bien. La clave del PDF decía uyumazsun: era un error de la clave, ya corregido. La persona sigue a la a de -maz: uyumazsın."
+      "comentario": "Bien. La clave decía uyumazsun y estaba mal; ya está corregida. La persona sigue a la a de -ma/-maz, no a la u de la raíz: uyumazsın."
     },
     "par_uyu_o": {
       "ok": true
     },
     "par_uyu_biz": {
       "ok": true,
-      "comentario": "Bien. La clave del PDF decía uyumazsun: era un error de la clave, ya corregido. La persona sigue a la a de -maz: uyumazsın."
+      "comentario": "Bien. La clave decía uyumayuz y estaba mal; ya está corregida. La persona sigue a la a de -ma/-maz, no a la u de la raíz: uyumayız."
     },
     "par_uyu_siz": {
       "ok": true,
-      "comentario": "Bien. La clave del PDF decía uyumazsun: era un error de la clave, ya corregido. La persona sigue a la a de -maz: uyumazsın."
+      "comentario": "Bien. La clave decía uyumazsunuz y estaba mal; ya está corregida. La persona sigue a la a de -ma/-maz, no a la u de la raíz: uyumazsınız."
     },
     "par_uyu_onlar": {
       "ok": true

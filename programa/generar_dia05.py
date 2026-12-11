@@ -250,7 +250,8 @@ def forma_aoristo(stem: str, persona: str, negativo: bool = False) -> str:
         return base + persona_pos(vocal, persona)
     lv = last_vowel(stem)
     ancha = "a" if lv in "aıou" else "e"
-    alta = gp.HIGH[lv]
+    # La persona sigue a la vocal de -maz/-mez, no a la de la raíz: uyumazsın.
+    alta = gp.HIGH[ancha]
     cola = {
         "ben": "m" + ancha + "m",
         "sen": "m" + ancha + "zs" + alta + "n",

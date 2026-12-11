@@ -233,11 +233,11 @@
     "persona": "ben"
   },
   "par_uyu_sen": {
-    "respuesta": "uyumazsun",
+    "respuesta": "uyumazsın",
     "tipo": "aoristo negativo",
     "bloque": "paradigma",
     "enunciado": "uyumak · sen",
-    "explicacion": "uyu acaba en u, así que la negación es -maz. sen va detrás de la z: uyumazsun.",
+    "explicacion": "uyu acaba en u, así que la negación es -maz. sen va detrás de la z: uyumazsın. La persona sigue a la a de -maz, no a la u de la raíz.",
     "raiz": "uyu",
     "vocal": "u",
     "verbo": "uyu",
@@ -255,22 +255,22 @@
     "persona": "o"
   },
   "par_uyu_biz": {
-    "respuesta": "uyumayuz",
+    "respuesta": "uyumayız",
     "tipo": "aoristo negativo",
     "bloque": "paradigma",
     "enunciado": "uyumak · biz",
-    "explicacion": "uyu acaba en u: -ma. biz pierde la z y lleva y: uyumayuz.",
+    "explicacion": "uyu acaba en u: -ma. biz pierde la z y lleva y: uyumayız. La vocal de la persona sigue a la a de -ma: ı, no u.",
     "raiz": "uyu",
     "vocal": "u",
     "verbo": "uyu",
     "persona": "biz"
   },
   "par_uyu_siz": {
-    "respuesta": "uyumazsunuz",
+    "respuesta": "uyumazsınız",
     "tipo": "aoristo negativo",
     "bloque": "paradigma",
     "enunciado": "uyumak · siz",
-    "explicacion": "uyu acaba en u, así que la negación es -maz. siz va detrás de la z: uyumazsunuz.",
+    "explicacion": "uyu acaba en u, así que la negación es -maz. siz va detrás de la z: uyumazsınız. La persona sigue a la a de -maz, no a la u de la raíz.",
     "raiz": "uyu",
     "vocal": "u",
     "verbo": "uyu",

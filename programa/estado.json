@@ -1,13 +1,13 @@
 {
   "proyecto": "turkish-academy",
   "github": "rubeniriso/turkish-academy",
-  "frases_escritas": 334,
+  "frases_escritas": 397,
   "frases_meta": 1000,
-  "dia_escrito": 6,
-  "foco_drill": "aoristo",
+  "dia_escrito": 7,
+  "foco_drill": "-di",
   "tipo_dia_1": "rutina de un personaje",
   "tematica_dia_1": "casa y mañana",
-  "dia_siguiente": "El extra 5.2 está corregido: 8,1 y cierre «lo uso con pausas». El aoristo sigue en difícil. El día 6 está escrito: noche de cine, Sena y Rubén, aoristo negativo (escena de Lenguia A2 «Yeni Bir Film Nasıl Seçilir?»). No escribir el día 7 hasta corregir la hoja del día 6.",
+  "dia_siguiente": "El día 6 está corregido: 9,8 y cierre «estoy a gusto», así que el aoristo sube a medio y el foco pasa a -di. El día 7 está escrito: Sena y Rubén pasan un día en un pueblo de montaña y pierden el último autobús (escena de Lenguia A2 «Küçük Bir Köy Gezisi»). No escribir el día 8 hasta corregir la hoja del día 7.",
   "focos_restantes": [
     "armonía vocálica",
     "-iyor",
@@ -54,5 +54,7 @@
   "tipo_dia_5": "propuesta y plan",
   "tematica_dia_5": "familia y visitas",
   "tipo_dia_6": "diálogo entre dos",
-  "tematica_dia_6": "fin de semana"
+  "tematica_dia_6": "fin de semana",
+  "tipo_dia_7": "relato de algo ya pasado",
+  "tematica_dia_7": "viaje corto"
 }
